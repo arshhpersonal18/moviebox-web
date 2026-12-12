@@ -9,7 +9,8 @@
   const APP_CONFIG = {
     version: '2.0.1',
     releaseDate: '2026-12-11',
-    apkSize: '11.45 MB (Release) · 17.09 MB (Debug)',
+    apkSize: '11.45 MB (Release)',
+    directApkUrl: 'https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.0.1/app-release.apk',
     sha256: 'D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164',
     requirements: [
       { label: 'Minimum Android', value: 'Android 8.0 Oreo (API 26)+' },
@@ -18,20 +19,6 @@
       { label: 'Permissions', value: 'android.permission.INTERNET only' },
       { label: 'Connectivity', value: 'Active Wi-Fi or mobile data' },
       { label: 'Free Storage', value: '~35 MB (app + image cache)' }
-    ],
-    servers: [
-      { id: 'vidlink', name: 'VidLink HD', movie: id => `https://vidlink.pro/movie/${id}`, tv: (id, s, e) => `https://vidlink.pro/tv/${id}/${s}/${e}` },
-      { id: 'vidsrc_to', name: 'VidSrc.to', movie: id => `https://vidsrc.to/embed/movie/${id}`, tv: (id, s, e) => `https://vidsrc.to/embed/tv/${id}/${s}/${e}` },
-      { id: 'vidrift', name: 'VidRift', movie: id => `https://embed.vidrift.net/embed/movie/${id}`, tv: (id, s, e) => `https://embed.vidrift.net/embed/tv/${id}/${s}/${e}` },
-      { id: 'embedwave', name: 'EmbedWave', movie: id => `https://embedwave.cc/embed/movie/${id}`, tv: (id, s, e) => `https://embedwave.cc/embed/tv/${id}/${s}/${e}` },
-      { id: 'vidsrc_pm', name: 'VidPrime', movie: id => `https://vidsrc.pm/embed/movie/${id}`, tv: (id, s, e) => `https://vidsrc.pm/embed/tv/${id}/${s}/${e}` },
-      { id: 'vidsrc_xyz', name: 'VidSrc.xyz', movie: id => `https://vidsrc.xyz/embed/movie/${id}`, tv: (id, s, e) => `https://vidsrc.xyz/embed/tv/${id}/${s}/${e}` },
-      { id: 'vidapi', name: 'VidAPI', movie: id => `https://vidapi.xyz/embed/movie/${id}`, tv: (id, s, e) => `https://vidapi.xyz/embed/tv/${id}/${s}/${e}` },
-      { id: 'autoembed', name: 'AutoEmbed', movie: id => `https://player.autoembed.cc/embed/movie/${id}`, tv: (id, s, e) => `https://player.autoembed.cc/embed/tv/${id}/${s}/${e}` },
-      { id: 'multiembed', name: 'MultiEmbed', movie: id => `https://multiembed.mov/?video_id=${id}&tmdb=1`, tv: (id, s, e) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}` },
-      { id: 'twoembed', name: '2Embed', movie: id => `https://www.2embed.cc/embed/${id}`, tv: (id, s, e) => `https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}` },
-      { id: 'moviesapi', name: 'MoviesAPI', movie: id => `https://moviesapi.club/movie/${id}`, tv: (id, s, e) => `https://moviesapi.club/tv/${id}-${s}-${e}` },
-      { id: 'nontongo', name: 'Nontongo', movie: id => `https://www.nontongo.win/embed/movie/${id}`, tv: (id, s, e) => `https://www.nontongo.win/embed/tv/${id}/${s}/${e}` }
     ]
   };
 
@@ -39,8 +26,8 @@
     home: { title: 'Home Screen', subtitle: 'MovieboxLogo + Trending, Popular & Genre Discovery', desc: 'Displays the Moviebox vector mark, Trending Today, Popular Movies, Top-Rated Series, Popular Series, and horizontal Movie/TV genre chips that open paginated genre grids.' },
     detail: { title: 'Movie & Series Details', subtitle: 'Backdrop, Runtime, Seasons, Cast & Similar Titles', desc: 'Shows full-bleed backdrop art, TMDB rating, year, runtime, Play Now and Save actions, full cast horizontal strip, TV season/episode picker, and similar title recommendations.' },
     search: { title: 'Search Interface', subtitle: 'Debounced Multi-Search & Local Query History', desc: 'Searches TMDB films and TV series as you type with instant poster grid results powered by BoxWithConstraints for both phones and tablets, plus recent local search chips.' },
-    player: { title: 'Player Interface', subtitle: 'Hardened WebView + 12 Switchable Streaming Engines', desc: 'In-app WebView with ad-popup blocking, third-party cookie support, mixed-content compatibility, reload button, error recovery overlay, landscape fullscreen lock, and a 12-server bottom strip.' },
-    settings: { title: 'Settings & Developer Screen', subtitle: 'Default Server, Local Privacy Controls & About', desc: 'Lets you pick your default streaming engine, clear watch history, recent searches, or favourites, and inspect developer details and live GitHub release status.' }
+    player: { title: 'Player Interface', subtitle: 'Hardened WebView + 6 Switchable Sources', desc: 'In-app WebView with ad-popup blocking, OpenSubtitles CC support, Picture-in-Picture (PiP), audio track switching, landscape fullscreen lock, and a 6-source decentralized mirror strip.' },
+    settings: { title: 'Settings & Developer Screen', subtitle: 'Default Mirror, Update Notifier & Local Privacy Controls', desc: 'Lets you pick your default mirror route, run Check for Updates for new signed APKs, clear watch history, recent searches, or favourites, and inspect developer info.' }
   };
 
   const html = document.documentElement;
@@ -65,8 +52,18 @@
   /* ---------- Live Clock & Network Status ---------- */
   const clockEl = document.getElementById('live-clock');
   if (clockEl) {
-    const fmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const tickClock = () => { clockEl.textContent = fmt.format(new Date()); };
+    const pad2 = n => String(n).padStart(2, '0');
+    let fmt = null;
+    try { fmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch {}
+    const tickClock = () => {
+      const now = new Date();
+      try {
+        clockEl.textContent = fmt ? fmt.format(now) : `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+      } catch {
+        clockEl.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+      }
+      clockEl.setAttribute('datetime', now.toISOString());
+    };
     tickClock();
     setInterval(tickClock, 1000);
   }
@@ -80,31 +77,13 @@
   addEventListener('offline', () => { syncNetwork(); showToast('Connection lost'); });
   syncNetwork();
 
-  /* ---------- Avengers: Doomsday Release Countdown ---------- */
-  (() => {
-    const target = new Date('2026-12-18T00:00:00').getTime();
-    const dEl = document.getElementById('cd-days');
-    const hEl = document.getElementById('cd-hours');
-    const mEl = document.getElementById('cd-mins');
-    const sEl = document.getElementById('cd-secs');
-    if (!dEl || !hEl || !mEl || !sEl) return;
-    const pad = n => String(n).padStart(2, '0');
-    const updateCd = () => {
-      const diff = Math.max(0, target - Date.now());
-      dEl.textContent = pad(Math.floor(diff / 86400000));
-      hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
-      sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
-    };
-    updateCd();
-    setInterval(updateCd, 1000);
-  })();
-
-  document.getElementById('doomsday-inspect')?.addEventListener('click', () => {
-    openMediaModal('movie', 1003596);
+  /* ---------- Dynamic Trending Now Spotlight ---------- */
+  let spotlightItem = { id: 1061474, type: 'movie', title: 'The Odyssey', year: '2026', poster: null };
+  document.getElementById('spotlight-inspect')?.addEventListener('click', () => {
+    openMediaModal(spotlightItem.type, spotlightItem.id);
   });
-  document.getElementById('doomsday-save')?.addEventListener('click', e => {
-    const added = toggleWatchlist({ id: 1003596, type: 'movie', title: 'Avengers: Doomsday', year: '2026', poster: null });
+  document.getElementById('spotlight-save')?.addEventListener('click', e => {
+    const added = toggleWatchlist(spotlightItem);
     e.currentTarget.textContent = added ? '✓ Saved to Watchlist' : '♡ Save to Watchlist';
   });
 
@@ -296,6 +275,18 @@
     if (e.key === 'ArrowLeft') rail.scrollBy({ left: -280, behavior: 'smooth' });
   });
 
+  document.querySelectorAll('.showcase__toggle [data-device]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isTablet = btn.dataset.device === 'tablet';
+      rail?.classList.toggle('is-tablet', isTablet);
+      document.querySelectorAll('.showcase__toggle [data-device]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
   /* ---------- Copy SHA & Web Crypto Local APK Verifier ---------- */
   const shaEl = document.getElementById('dl-sha');
   if (shaEl) {
@@ -311,10 +302,12 @@
 
   const shaInput = document.getElementById('sha-verify-input');
   const shaResult = document.getElementById('sha-verify-result');
-  shaInput?.addEventListener('change', async () => {
-    const file = shaInput.files?.[0];
+  const shaDropzone = document.getElementById('sha-dropzone');
+
+  async function verifyApkFile(file) {
     if (!file || !shaResult) return;
     shaResult.className = 'sha-verifier__result';
+    shaDropzone?.classList.remove('is-match', 'is-mismatch');
     shaResult.textContent = `Hashing ${file.name}…`;
     try {
       const buf = await file.arrayBuffer();
@@ -323,17 +316,29 @@
       const expected = (shaEl?.textContent || APP_CONFIG.sha256).trim().toUpperCase();
       if (hex === expected) {
         shaResult.classList.add('is-match');
+        shaDropzone?.classList.add('is-match');
         shaResult.textContent = `Verified ✓ Matches official release (${hex.slice(0, 12)}…)`;
         showToast('APK checksum verified ✓');
       } else {
         shaResult.classList.add('is-mismatch');
+        shaDropzone?.classList.add('is-mismatch');
         shaResult.textContent = `Mismatch ✕ Got ${hex.slice(0, 16)}…`;
         showToast('APK checksum mismatch');
       }
     } catch {
       shaResult.textContent = 'Could not hash file in this browser.';
     }
-  });
+  }
+
+  shaInput?.addEventListener('change', () => verifyApkFile(shaInput.files?.[0]));
+  if (shaDropzone) {
+    ['dragenter', 'dragover'].forEach(ev => shaDropzone.addEventListener(ev, e => { e.preventDefault(); shaDropzone.classList.add('is-dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => shaDropzone.addEventListener(ev, e => { e.preventDefault(); shaDropzone.classList.remove('is-dragover'); }));
+    shaDropzone.addEventListener('drop', e => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) verifyApkFile(file);
+    });
+  }
 
   /* ---------- Scroll, Pins, Reveals & Back-to-Top ---------- */
   const pins = [...document.querySelectorAll('[data-pin]')].map(sec => ({
@@ -506,6 +511,133 @@
     reqGrid.innerHTML = APP_CONFIG.requirements.map(r => `<div><dt>${r.label}</dt><dd>${r.value}</dd></div>`).join('');
   }
 
+  /* ---------- Compact QR Code SVG Generator (Byte mode, ECC-L) ---------- */
+  function renderQrSvg(text, container) {
+    if (!container) return;
+    const data = [...new TextEncoder().encode(text)];
+    // Capacities for Versions 1..8 (ECC-L byte mode)
+    const caps = [0, 17, 32, 53, 78, 106, 134, 154, 192];
+    const ecCounts = [0, 7, 10, 15, 20, 26, 18, 20, 24];
+    const dataBlocks = [0, 1, 1, 1, 1, 1, 2, 2, 2];
+    let ver = caps.findIndex((c, i) => i > 0 && c >= data.length);
+    if (ver < 1) return;
+    const size = ver * 4 + 17;
+    const m = Array.from({ length: size }, () => Array(size).fill(null));
+    const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+    const setMod = (r, c, v, res = true) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) { m[r][c] = v ? 1 : 0; if (res) reserved[r][c] = true; }
+    };
+    const drawFinder = (r0, c0) => {
+      for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+        const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+        const on = inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+        setMod(r0 + r, c0 + c, on);
+      }
+    };
+    drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+    for (let i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0); setMod(i, 6, i % 2 === 0); }
+    setMod(size - 8, 8, 1);
+
+    const alignPos = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42] }[ver];
+    if (alignPos) {
+      for (const r of alignPos) for (const c of alignPos) {
+        if (reserved[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+          setMod(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+        }
+      }
+    }
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) { reserved[8][i] = true; reserved[i][8] = true; }
+      if (i < 8) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
+    }
+
+    // Build bitstream
+    const totalCw = { 1: 26, 2: 44, 3: 70, 4: 100, 5: 134, 6: 172, 7: 196, 8: 242 }[ver];
+    const blocks = dataBlocks[ver], ecLen = ecCounts[ver], dataCw = totalCw - blocks * ecLen;
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(data.length, 8);
+    data.forEach(b => pushBits(b, 8));
+    for (let i = 0; i < 4 && bits.length < dataCw * 8; i++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    const bytes = [];
+    for (let i = 0; i < bits.length; i += 8) bytes.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+    const pads = [0xec, 0x11];
+    for (let i = 0; bytes.length < dataCw; i++) bytes.push(pads[i % 2]);
+
+    // GF(256) Reed-Solomon
+    const exp = Array(512).fill(0), log = Array(256).fill(0);
+    for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+    const gfMul = (a, b) => (a && b ? exp[log[a] + log[b]] : 0);
+    let gen = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = Array(gen.length + 1).fill(0);
+      for (let j = 0; j < gen.length; j++) { next[j] ^= gen[j]; next[j + 1] ^= gfMul(gen[j], exp[i]); }
+      gen = next;
+    }
+    const rsEncode = msg => {
+      const res = msg.concat(Array(ecLen).fill(0));
+      for (let i = 0; i < msg.length; i++) {
+        const c = res[i];
+        if (c) for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], c);
+      }
+      return res.slice(msg.length);
+    };
+
+    const blkSize = Math.floor(dataCw / blocks), extra = dataCw % blocks;
+    const dBlks = [], eBlks = [];
+    for (let i = 0, off = 0; i < blocks; i++) {
+      const len = blkSize + (i >= blocks - extra ? 1 : 0);
+      const b = bytes.slice(off, off + len);
+      off += len;
+      dBlks.push(b); eBlks.push(rsEncode(b));
+    }
+    const finalCw = [];
+    for (let i = 0; i < blkSize + (extra ? 1 : 0); i++) dBlks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+    for (let i = 0; i < ecLen; i++) eBlks.forEach(b => finalCw.push(b[i]));
+    const finalBits = [];
+    finalCw.forEach(b => { for (let i = 7; i >= 0; i--) finalBits.push((b >> i) & 1); });
+
+    let bi = 0, up = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++) {
+        const r = up ? size - 1 - i : i;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!reserved[r][c]) {
+            const bit = bi < finalBits.length ? finalBits[bi++] : 0;
+            m[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Format info for ECC-L (01) + Mask 0 (000) -> 01000 -> BCH 0x77c4 (masked 0x5412 => 111011111000100)
+    const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+    for (let i = 0; i < 15; i++) {
+      const v = fmtBits[i];
+      if (i < 6) m[8][i] = v;
+      else if (i < 8) m[8][i + 1] = v;
+      else m[8][size - 15 + i] = v;
+      if (i < 8) m[size - 1 - i][8] = v;
+      else if (i < 9) m[15 - i][8] = v;
+      else m[14 - i][8] = v;
+    }
+
+    let rects = '';
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (m[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
+    container.innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  }
+
+  const qrEl = document.getElementById('dl-qr');
+  renderQrSvg(APP_CONFIG.directApkUrl, qrEl);
+
   fetch('https://api.github.com/repos/arshhpersonal18/moviebox-app/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(rel => {
@@ -515,11 +647,20 @@
       document.getElementById('dl-title').textContent = `Moviebox ${ver} for Android`;
       if (rel.published_at) document.getElementById('dl-date').textContent = rel.published_at.slice(0, 10);
       const btn = document.getElementById('dl-btn');
-      if (btn && rel.html_url) btn.href = rel.html_url;
+      const btnLabel = document.getElementById('dl-btn-label');
+      const relBtn = document.getElementById('dl-releases-btn');
+      if (relBtn && rel.html_url) relBtn.href = rel.html_url;
       const apk = rel.assets?.find(a => a.name?.endsWith('.apk'));
       if (apk) {
-        document.getElementById('dl-size').textContent = (apk.size / (1024 * 1024)).toFixed(2) + ' MB';
-        if (btn && apk.browser_download_url) btn.href = apk.browser_download_url;
+        const sizeMb = (apk.size / (1024 * 1024)).toFixed(2);
+        document.getElementById('dl-size').textContent = `${sizeMb} MB`;
+        if (btn && apk.browser_download_url) {
+          btn.href = apk.browser_download_url;
+          renderQrSvg(apk.browser_download_url, qrEl);
+        }
+        if (btnLabel) btnLabel.textContent = `Download APK (v${ver} · ${sizeMb} MB)`;
+      } else if (btn && rel.html_url) {
+        btn.href = rel.html_url;
       }
       const badge = document.getElementById('dl-badge');
       const prevSeen = localStorage.getItem('mb_last_ver');
@@ -687,6 +828,11 @@
             ).join('')}</div>`
           : '';
 
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        const primaryCta = isAndroid
+          ? `<a class="btn btn--primary btn--small" href="moviebox://title/${type}/${id}">Open in App</a>`
+          : `<a class="btn btn--primary btn--small" href="#download" data-close-modal>Watch on Android App</a>`;
+
         modalContent.innerHTML =
           `<div class="modal__movie">` +
             `<img class="modal__poster" src="${poster}" alt="" />` +
@@ -697,7 +843,7 @@
               `<p class="modal__overview">${d.overview || 'No overview available.'}</p>` +
               (cast ? `<div class="modal__cast">${cast}</div>` : '') +
               `<div class="modal__actions">` +
-                `<a class="btn btn--primary btn--small" href="moviebox://title/${type}/${id}">Open in App</a>` +
+                primaryCta +
                 `<button class="btn btn--ghost btn--small" type="button" id="wl-toggle-btn">${saved ? '✓ Saved' : '♡ Save'}</button>` +
                 (trailer ? `<button class="btn btn--ghost btn--small" type="button" id="watch-trailer-btn" data-yt="${trailer.key}">▶ Watch Trailer</button>` : '') +
                 `<button class="btn btn--ghost btn--small" type="button" id="copy-share" data-share="${shareUrl}">Copy Share Link</button>` +
@@ -794,6 +940,30 @@
     });
   }
 
+  let spotlightPopulated = false;
+  function updateSpotlight(item) {
+    if (!item || spotlightPopulated) return;
+    spotlightPopulated = true;
+    const title = item.title || item.name || 'Trending Now';
+    const year = (item.release_date || item.first_air_date || '').slice(0, 4);
+    const score = item.vote_average ? Number(item.vote_average).toFixed(1) : '8.0';
+    spotlightItem = { id: item.id, type: item.media_type || 'movie', title, year, poster: item.poster_path };
+
+    const posterEl = document.getElementById('spotlight-poster');
+    const ratingEl = document.getElementById('spotlight-rating');
+    const titleEl = document.getElementById('spotlight-title');
+    const overviewEl = document.getElementById('spotlight-overview');
+    const metaEl = document.getElementById('spotlight-meta');
+    const saveBtn = document.getElementById('spotlight-save');
+
+    if (posterEl && item.poster_path) { posterEl.src = `${TMDB_IMG}/w500${item.poster_path}`; posterEl.alt = `${title} poster`; }
+    if (ratingEl) ratingEl.textContent = `★ ${score}`;
+    if (titleEl) titleEl.innerHTML = `Trending #1: <em>${title}</em>`;
+    if (overviewEl && item.overview) overviewEl.textContent = item.overview;
+    if (metaEl) metaEl.textContent = [year, `★ ${score} TMDB`, 'Ready to stream in Android App'].filter(Boolean).join(' · ');
+    if (saveBtn) saveBtn.textContent = isInWatchlist(spotlightItem.type, spotlightItem.id) ? '✓ Saved to Watchlist' : '♡ Save to Watchlist';
+  }
+
   function loadProgramme(append = false) {
     if (!programmeGrid) return;
     if (!append) { progState.page = 1; renderSkeletons(programmeGrid, 6); }
@@ -805,7 +975,11 @@
       if (progState.sort === 'vote_average.desc') params['vote_count.gte'] = '300';
     }
     tmdbFetch(path, params)
-      .then(data => renderPosters(programmeGrid, data.results || [], append))
+      .then(data => {
+        const results = data.results || [];
+        if (progState.feed === 'trending' && !progState.genre && results[0]) updateSpotlight(results[0]);
+        renderPosters(programmeGrid, results, append);
+      })
       .catch(() => { if (!append) programmeGrid.innerHTML = '<p style="color:var(--dim)">Unable to reach TMDB right now.</p>'; });
   }
 
@@ -920,29 +1094,6 @@
     else runSearch('');
   }
 
-  /* ---------- Server Compare, Deep Link & Copy ---------- */
-  const dlType = document.getElementById('dl-type');
-  const dlId = document.getElementById('dl-id');
-  const dlLink = document.getElementById('deeplink-btn');
-  const dlCopy = document.getElementById('deeplink-copy');
-  const serverList = document.getElementById('server-tool-list');
-  function updateServerTool() {
-    if (!dlType || !dlId || !dlLink || !serverList) return;
-    const t = dlType.value, id = Math.max(1, parseInt(dlId.value, 10) || 27205);
-    dlLink.href = `moviebox://title/${t}/${id}`;
-    serverList.innerHTML = APP_CONFIG.servers.map(s => {
-      const u = t === 'tv' ? s.tv(id, 1, 1) : s.movie(id);
-      return `<div class="server-chip"><span>${s.name}</span><a href="${u}" target="_blank" rel="noopener">Preview route ↗</a></div>`;
-    }).join('');
-  }
-  dlType?.addEventListener('change', updateServerTool);
-  dlId?.addEventListener('input', updateServerTool);
-  dlCopy?.addEventListener('click', () => {
-    navigator.clipboard?.writeText(dlLink.href);
-    showToast(`Copied ${dlLink.href}`);
-  });
-  updateServerTool();
-
   /* ---------- Shareable Watch-List (?list=...) ---------- */
   const listParam = new URLSearchParams(location.search).get('list');
   const sharedSec = document.getElementById('shared-list');
@@ -968,6 +1119,7 @@
     { label: 'App Showcase (5 Compose Screens)', action: () => location.hash = '#showcase' },
     { label: 'The Programme (Live TMDB)', action: () => location.hash = '#programme' },
     { label: 'Search TMDB Demo', action: () => { location.hash = '#search-demo'; setTimeout(() => searchInput?.focus(), 200); } },
+    { label: 'Under the Hood & Developer', action: () => location.hash = '#under-the-hood' },
     { label: 'Open Saved Watchlist Drawer (W)', action: () => watchlistDrawer?.togglePopover?.() },
     { label: 'Download APK & SHA-256 Verifier', action: () => location.hash = '#download' },
     { label: 'Installation Guide & Requirements', action: () => location.hash = '#install' },
