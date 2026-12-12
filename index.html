@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Moviebox — A free cinema in your pocket</title>
+  <meta name="description"
+    content="Moviebox is a free, open-source streaming app for Android. Full TMDB catalogue, multi-source player, no account and no subscription. Built in Kotlin by Arshit Gautam." />
+  <meta name="keywords"
+    content="Moviebox, Moviebox APK, free streaming app, Android movie app, open source streaming, Kotlin Jetpack Compose, TMDB catalogue, ad-free movie player, watch movies free Android" />
+  <meta name="author" content="Arshit Gautam" />
+  <meta name="creator" content="Arshit Gautam" />
+  <meta name="publisher" content="Moviebox" />
+  <meta name="application-name" content="Moviebox" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="distribution" content="global" />
+  <meta name="coverage" content="Worldwide" />
+  <meta name="geo.region" content="IN" />
+  <meta name="geo.placename" content="India" />
+  <meta name="geo.position" content="28.6139;77.2090" />
+  <meta name="ICBM" content="28.6139, 77.2090" />
+  <link rel="canonical" href="https://moviebox.vercel.app/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <meta name="theme-color" content="#07080A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moviebox" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://moviebox.vercel.app/" />
+  <meta property="og:title" content="Moviebox — A free cinema in your pocket" />
+  <meta property="og:description"
+    content="Free Android streaming app. Full catalogue, switchable streaming servers, zero sign-ups. Built in Kotlin by @arshhispro." />
+  <meta property="og:image" content="https://moviebox.vercel.app/assets/og.jpg" />
+  <meta property="og:image:alt" content="Moviebox — Free open-source Android cinema app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moviebox — A free cinema in your pocket" />
+  <meta name="twitter:description"
+    content="Free Android streaming app. Full TMDB catalogue, switchable streaming servers, zero sign-ups." />
+  <meta name="twitter:image" content="https://moviebox.vercel.app/assets/og.jpg" />
+  <meta name="twitter:image:alt" content="Moviebox — Free open-source Android cinema app" />
+  <meta name="twitter:creator" content="@arshhispro" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="speculationrules">
+  {
+    "prerender": [{ "source": "list", "urls": ["./"] }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Moviebox",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "2.0.1",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Arshit Gautam",
+      "sameAs": ["https://www.instagram.com/arshhispro/", "https://arshit-gautam.de5.net"]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="net-status" id="net-status" role="status" aria-live="polite" hidden>
+    You are offline — cached catalogue items remain browsable, live TMDB requests are paused.
+  </div>
+
+  <div class="preloader" id="preloader"
+       role="progressbar"
+       aria-label="Loading Moviebox"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="preloader__stage">
+      <div class="preloader__logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path class="logo-hex" d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z"
+                stroke="currentColor" stroke-width="2" stroke-linejoin="round" pathLength="100" />
+          <path class="logo-m" d="M14 31 V17 L24 26 L34 17 V31"
+                stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+          <path class="logo-diamond" d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div class="preloader__word" aria-hidden="true">
+        <span>M</span><span>o</span><span>v</span><span>i</span><span>e</span><span>b</span><span>o</span><span>x</span>
+      </div>
+
+      <div class="preloader__bar">
+        <div class="preloader__fill" id="preloader-fill"></div>
+      </div>
+
+      <div class="preloader__meta">
+        <span class="preloader__label" id="preloader-label">Booting projector</span>
+        <span class="preloader__pct" id="preloader-pct">0<span>%</span></span>
+      </div>
+    </div>
+
+    <div class="preloader__hint" aria-hidden="true">
+      <span class="preloader__hint-dot"></span>
+      <span>Moviebox 2.0 — preparing the reel</span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#programme">Programme</a>
+      <a href="#showcase">App</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="tools-wrap">
+        <button class="icon-btn" id="tools-btn" type="button" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="menu">
+          Tools <span id="watchlist-count" class="badge-count">0</span> ▾
+        </button>
+        <div class="tools-menu glass" id="tools-menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="watchlist-open">♡ Saved Watchlist <kbd>W</kbd></button>
+          <button type="button" role="menuitem" id="cmd-open">⌘ Command Palette <kbd>Ctrl+K</kbd></button>
+          <button type="button" role="menuitem" id="theme-toggle">◐ Toggle Theme <kbd>T</kbd></button>
+          <button type="button" role="menuitem" id="cinema-toggle" aria-pressed="false">☀ Cinema Dim Mode <kbd>C</kbd></button>
+          <hr class="tools-sep" />
+          <a role="menuitem" href="#search-demo">Search Demo</a>
+          <a role="menuitem" href="#features">Features</a>
+          <a role="menuitem" href="#install">Install Guide</a>
+          <a role="menuitem" href="#privacy">Privacy</a>
+          <a role="menuitem" href="#faq">FAQ</a>
+        </div>
+      </div>
+      <a class="btn btn--small nav__cta" href="#download" data-magnetic data-cursor="cta">Get the app</a>
+      <button class="burger" id="burger" type="button" commandfor="menu" command="toggle-popover" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" popover="manual" aria-label="Mobile navigation">
+    <nav aria-label="Mobile">
+      <a href="#showcase">App Showcase</a>
+      <a href="#programme">The Programme</a>
+      <a href="#search-demo">Search Demo</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install Guide</a>
+      <a href="#download">Download</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#developer">Journey</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn menu__cta" href="#download">Get the app</a>
+    </nav>
+  </div>
+
+  <aside class="drawer glass" id="watchlist-drawer" popover="manual" aria-label="Saved Watchlist">
+    <div class="drawer__head">
+      <div>
+        <h2 class="serif">Saved Watchlist</h2>
+        <p class="drawer__sub">Stored locally in your browser</p>
+      </div>
+      <button class="modal__close" type="button" id="watchlist-close" aria-label="Close watchlist">✕</button>
+    </div>
+    <div class="drawer__body" id="watchlist-items"></div>
+    <div class="drawer__foot">
+      <button class="btn btn--primary btn--small" type="button" id="watchlist-share">Copy Share URL</button>
+      <button class="btn btn--ghost btn--small" type="button" id="watchlist-clear">Clear</button>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <h1 class="hero__title" aria-label="Moviebox">
+          <span class="hero__line" aria-hidden="true"><span class="hero__w" style="--i:0">Movie</span><span
+              class="hero__w" style="--i:1">box</span></span>
+        </h1>
+        <p class="hero__sub serif" data-hero>An entire cinema in your pocket — browse it, search it, play it. No
+          account. No subscription. No ceremony.</p>
+        <div class="hero__cta" data-hero>
+          <a class="btn btn--primary" href="#download" data-magnetic data-cursor="cta">
+            Download for Android
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5" />
+              <path d="M5 19.5h14" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="#showcase">Preview the app</a>
+        </div>
+        <p class="hero__meta" data-hero>Android 8.0+ · Open Source Kotlin · Free forever · Press <kbd>Ctrl</kbd>+<kbd>K</kbd></p>
+        <div class="hero__status" data-hero>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>NOW SHOWING</span>
+          <time id="live-clock" aria-label="Current local time">--:--:--</time>
+        </div>
+      </div>
+
+      <div class="strip" aria-hidden="true" data-hero>
+        <div class="strip__rail">
+          <span class="strip__holes strip__holes--l"></span>
+          <div class="strip__reel">
+            <figure class="strip__frame" data-tilt style="--i:0">
+              <img src="assets/posters/odyssey.jpg" alt="The Odyssey poster" width="500" height="750" fetchpriority="high" decoding="async" elementtiming="hero-poster" />
+            </figure>
+            <figure class="strip__frame" data-tilt style="--i:1">
+              <img src="assets/posters/dune3.jpg" alt="Dune Part Three poster" width="500" height="750" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="strip__frame" data-tilt style="--i:2">
+              <img src="assets/posters/spiderman.jpg" alt="Spider-Man poster" width="500" height="750" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="strip__frame" data-tilt style="--i:3">
+              <img src="assets/posters/clayface.jpg" alt="Clayface poster" width="500" height="750" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <span class="strip__holes strip__holes--r"></span>
+        </div>
+      </div>
+
+      <p class="hero__scroll" aria-hidden="true" data-hero><span class="hero__scroll-line"></span>Scroll</p>
+    </section>
+
+    <section class="manifesto" id="intro">
+      <p class="manifesto__text serif" data-split>Films are not a feed. Moviebox treats the catalogue like a programme —
+        search it, open it, play it, and switch sources mid-title without losing your seat.</p>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section doomsday" id="doomsday">
+      <div class="doomsday__card glass" data-reveal>
+        <div class="doomsday__poster-wrap">
+          <img class="doomsday__poster" src="assets/posters/avengers.jpg" alt="Avengers: Doomsday poster" width="500" height="750" loading="lazy" decoding="async" />
+        </div>
+        <div class="doomsday__body">
+          <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">★</span>Event Release · Dec 18, 2026</p>
+          <h2 class="section__title serif">Be the first to experience <em>Doomsday.</em></h2>
+          <p class="doomsday__lede">Avengers: Doomsday arrives in theatres December 18, 2026. Save it to your watchlist, track the countdown, and stream across 12 engines on Moviebox the moment it drops.</p>
+          <div class="countdown" id="doomsday-countdown" aria-label="Countdown to Avengers: Doomsday release">
+            <div class="countdown__unit"><span id="cd-days" class="tabular">00</span><small>Days</small></div>
+            <div class="countdown__unit"><span id="cd-hours" class="tabular">00</span><small>Hours</small></div>
+            <div class="countdown__unit"><span id="cd-mins" class="tabular">00</span><small>Minutes</small></div>
+            <div class="countdown__unit"><span id="cd-secs" class="tabular">00</span><small>Seconds</small></div>
+          </div>
+          <div class="doomsday__actions">
+            <button class="btn btn--primary" type="button" id="doomsday-inspect" data-magnetic data-cursor="cta">Inspect Doomsday</button>
+            <button class="btn btn--ghost" type="button" id="doomsday-save">♡ Save to Watchlist</button>
+            <a class="btn btn--ghost" href="#download">Get Moviebox APK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section shared-list" id="shared-list" hidden>
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">★</span>Shared Watch-List</p>
+        <h2 class="section__title serif">Curated <em>programme.</em></h2>
+      </header>
+      <div class="poster-grid" id="shared-grid"></div>
+    </section>
+
+    <section class="section recent-sec" id="recent-sec" hidden>
+      <header class="section__head section__head--tight">
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">↺</span>Recently Viewed</p>
+        <h2 class="section__title serif">Back to your <em>seat.</em></h2>
+      </header>
+      <div class="recent-strip" id="recent-strip"></div>
+    </section>
+
+    <section class="section showcase" id="showcase">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">01</span>The App</p>
+        <h2 class="section__title serif">Inside <em>Moviebox 2.0</em></h2>
+        <p class="section__lede">Five native Jetpack Compose screens built for phones and tablets — click any screen or use <kbd>←</kbd> <kbd>→</kbd> keys to inspect.</p>
+      </header>
+
+      <div class="showcase__rail" role="region" aria-label="App screen gallery" tabindex="0" data-cursor="drag">
+        <button class="screen-card glass" type="button" data-screen="home" data-reveal style="--i:0">
+          <div class="phone-mock">
+            <div class="phone-mock__top">
+              <span class="phone-mock__logo"></span>
+              <span class="phone-mock__title">Moviebox</span>
+            </div>
+            <div class="phone-mock__label">TRENDING TODAY</div>
+            <div class="phone-mock__row">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="phone-mock__label">BROWSE BY GENRE</div>
+            <div class="phone-mock__tags">
+              <span>Action</span><span>Sci-Fi</span><span>Drama</span>
+            </div>
+            <div class="phone-mock__nav">
+              <span class="active">Home</span><span>Search</span><span>Saved</span><span>Settings</span>
+            </div>
+          </div>
+          <div class="screen-card__meta">
+            <h3>Home Screen</h3>
+            <p>Trending, popular &amp; genre discovery rows</p>
+          </div>
+        </button>
+
+        <button class="screen-card glass" type="button" data-screen="detail" data-reveal style="--i:1">
+          <div class="phone-mock">
+            <div class="phone-mock__hero">
+              <span class="phone-mock__badge">★ 8.4</span>
+            </div>
+            <div class="phone-mock__title-lg">Dune: Part Three</div>
+            <div class="phone-mock__sub">2026 · 155 min · Sci-Fi</div>
+            <div class="phone-mock__actions">
+              <span class="phone-mock__play">▶ Play Now</span>
+              <span class="phone-mock__save">♡ Save</span>
+            </div>
+            <div class="phone-mock__lines"><span></span><span></span></div>
+          </div>
+          <div class="screen-card__meta">
+            <h3>Movie Details</h3>
+            <p>Backdrop, runtime, cast &amp; similar titles</p>
+          </div>
+        </button>
+
+        <button class="screen-card glass" type="button" data-screen="search" data-reveal style="--i:2">
+          <div class="phone-mock">
+            <div class="phone-mock__searchbar">🔍 Search films &amp; series…</div>
+            <div class="phone-mock__label">MATCHING RESULTS</div>
+            <div class="phone-mock__grid">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <div class="phone-mock__nav">
+              <span>Home</span><span class="active">Search</span><span>Saved</span><span>Settings</span>
+            </div>
+          </div>
+          <div class="screen-card__meta">
+            <h3>Search Interface</h3>
+            <p>Debounced multi-search with local history</p>
+          </div>
+        </button>
+
+        <button class="screen-card glass" type="button" data-screen="player" data-reveal style="--i:3">
+          <div class="phone-mock">
+            <div class="phone-mock__topbar">
+              <span>←</span><span>Odyssey</span><span>↻</span><span>☰</span>
+            </div>
+            <div class="phone-mock__video">
+              <span class="phone-mock__playdot">▶</span>
+            </div>
+            <div class="phone-mock__sources" id="mock-sources">
+              <span class="active">VidLink HD</span><span>VidSrc.to</span><span>VidRift</span>
+            </div>
+          </div>
+          <div class="screen-card__meta">
+            <h3>Player Interface</h3>
+            <p>Fullscreen WebView with 12 switchable sources</p>
+          </div>
+        </button>
+
+        <button class="screen-card glass" type="button" data-screen="settings" data-reveal style="--i:4">
+          <div class="phone-mock">
+            <div class="phone-mock__title-lg">Settings</div>
+            <div class="phone-mock__label">DEFAULT STREAMING SERVER</div>
+            <div class="phone-mock__list">
+              <span class="active">● VidLink HD</span>
+              <span>○ VidSrc.to</span>
+              <span>○ VidPrime</span>
+            </div>
+            <div class="phone-mock__label">DEVELOPER &amp; ABOUT</div>
+            <div class="phone-mock__lines"><span></span></div>
+            <div class="phone-mock__nav">
+              <span>Home</span><span>Search</span><span>Saved</span><span class="active">Settings</span>
+            </div>
+          </div>
+          <div class="screen-card__meta">
+            <h3>Settings Screen</h3>
+            <p>Default server, local data &amp; developer info</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section programme" id="programme">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">02</span>Live Catalogue</p>
+        <h2 class="section__title serif">The programme, <em>right now.</em></h2>
+        <p class="section__lede">Live metadata and artwork from TMDB. Catalogue entries reflect TMDB listings; actual stream availability depends on third-party embed providers inside the Android player.</p>
+      </header>
+
+      <div class="programme__controls">
+        <div class="tabs" role="tablist" aria-label="Catalogue categories">
+          <button class="tab is-active" role="tab" aria-selected="true" data-feed="trending">Trending Movies</button>
+          <button class="tab" role="tab" aria-selected="false" data-feed="tv">Popular TV Series</button>
+          <button class="tab" role="tab" aria-selected="false" data-feed="top">Top-Rated Movies</button>
+          <button class="tab" role="tab" aria-selected="false" data-feed="upcoming">Upcoming Releases</button>
+        </div>
+
+        <div class="programme__filters">
+          <div class="genre-chips" id="genre-chips" role="group" aria-label="Filter by genre">
+            <button class="chip-btn is-active" type="button" data-genre="">All Genres</button>
+            <button class="chip-btn" type="button" data-genre="28">Action</button>
+            <button class="chip-btn" type="button" data-genre="878">Sci-Fi</button>
+            <button class="chip-btn" type="button" data-genre="53">Thriller</button>
+            <button class="chip-btn" type="button" data-genre="18">Drama</button>
+            <button class="chip-btn" type="button" data-genre="16">Animation</button>
+            <button class="chip-btn" type="button" data-genre="35">Comedy</button>
+          </div>
+          <label class="sr-only" for="programme-sort">Sort titles</label>
+          <select id="programme-sort" class="server-tool__select">
+            <option value="popularity.desc">Most Popular</option>
+            <option value="vote_average.desc">Highest Rated</option>
+            <option value="primary_release_date.desc">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="poster-grid" id="programme-grid" aria-live="polite"></div>
+      <div class="programme__more">
+        <button class="btn btn--ghost" id="programme-more" type="button">Load more titles</button>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section search-demo" id="search-demo">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">03</span>Search Demo</p>
+        <h2 class="section__title serif">Try the <em>catalogue</em> here.</h2>
+        <p class="section__lede">Search TMDB directly from your browser (shortcut <kbd>/</kbd>), inspect trailers &amp; cast details, or launch a title straight into Moviebox on Android.</p>
+      </header>
+
+      <search class="search-wrap">
+        <form class="searchbar glass" id="search-form">
+          <label class="sr-only" for="search-input">Search movies and TV series</label>
+          <input id="search-input" class="searchbar__input" type="search" inputmode="search" enterkeyhint="search"
+            required minlength="2"
+            placeholder="Search a film or series (e.g. Interstellar, Severance, Dune)…"
+            autocomplete="off" aria-autocomplete="list" aria-controls="search-suggest" />
+          <button class="btn btn--primary btn--small" type="submit" data-cursor="cta">Search</button>
+        </form>
+        <div class="search-suggest glass" id="search-suggest" role="listbox" hidden></div>
+      </search>
+
+      <p class="searchbar__status" id="search-status" aria-live="polite">Showing popular picks — type any title above to search TMDB live.</p>
+      <div class="poster-grid" id="search-grid"></div>
+
+      <div class="server-tool glass" id="server-compare" data-reveal>
+        <div class="server-tool__head">
+          <div>
+            <h3>Compare Streaming Engines &amp; Deep-Link Launcher</h3>
+            <p>Preview embed routes for any TMDB ID and open it directly in the installed Moviebox Android app.</p>
+          </div>
+          <div class="server-tool__inputs">
+            <label class="sr-only" for="dl-type">Media type</label>
+            <select id="dl-type" class="server-tool__select">
+              <option value="movie">Movie</option>
+              <option value="tv">TV Series</option>
+            </select>
+            <label class="sr-only" for="dl-id">TMDB ID</label>
+            <input id="dl-id" class="server-tool__id" type="number" value="27205" min="1" aria-label="TMDB ID" />
+            <a class="btn btn--primary btn--small" id="deeplink-btn" href="moviebox://title/movie/27205">Open in App</a>
+            <button class="btn btn--ghost btn--small" id="deeplink-copy" type="button">Copy URI</button>
+          </div>
+        </div>
+        <div class="server-tool__list" id="server-tool-list"></div>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section features" id="features">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">04</span>Features</p>
+        <h2 class="section__title serif">Everything you'd expect.<br /><em>Nothing you'd endure.</em></h2>
+      </header>
+
+      <ol class="rows">
+        <li class="row" data-reveal style="--i:0">
+          <span class="row__num serif" aria-hidden="true">01</span>
+          <div class="row__body">
+            <h3>Switch sources like channels</h3>
+            <p>Twelve streaming engines — including VidLink HD, VidAPI, VidSrc, AutoEmbed, MultiEmbed, and 2Embed — sit behind one player. Tap, switch, keep watching.</p>
+          </div>
+          <img class="row__art" src="assets/posters/avengers.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+        <li class="row" data-reveal style="--i:1">
+          <span class="row__num serif" aria-hidden="true">02</span>
+          <div class="row__body">
+            <h3>Search that keeps up</h3>
+            <p>Films and series searched as you type — debounced, instant, and it remembers your recent queries locally.</p>
+          </div>
+          <img class="row__art" src="assets/posters/hungergames.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+        <li class="row" data-reveal style="--i:2">
+          <span class="row__num serif" aria-hidden="true">03</span>
+          <div class="row__body">
+            <h3>Your seat is saved</h3>
+            <p>Watch history and favourites live on your device. Close the app mid-film; it's there when you come back.</p>
+          </div>
+          <img class="row__art" src="assets/posters/bank.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+        <li class="row" data-reveal style="--i:3">
+          <span class="row__num serif" aria-hidden="true">04</span>
+          <div class="row__body">
+            <h3>Browse like a programme</h3>
+            <p>Trending today, top rated of all time, genres by mood — the catalogue the way you actually think about it.</p>
+          </div>
+          <img class="row__art" src="assets/posters/homealone.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+        <li class="row" data-reveal style="--i:4">
+          <span class="row__num serif" aria-hidden="true">05</span>
+          <div class="row__body">
+            <h3>No account. No subscription.</h3>
+            <p>Nothing to sign up for, nothing to cancel. Open the app and the programme is already running.</p>
+          </div>
+          <img class="row__art" src="assets/posters/twofamilies.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+        <li class="row" data-reveal style="--i:5">
+          <span class="row__num serif" aria-hidden="true">06</span>
+          <div class="row__body">
+            <h3>Native where it counts</h3>
+            <p>Kotlin and Jetpack Compose for the interface, a hardened WebView engine for playback — built for both phones and tablets.</p>
+          </div>
+          <img class="row__art" src="assets/posters/manbag.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </li>
+      </ol>
+    </section>
+
+    <section class="pin" id="build" data-pin>
+      <div class="pin__stage">
+        <div class="pin__bg" aria-hidden="true" data-reveal>
+          <img src="assets/backdrop-odyssey.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        </div>
+        <div class="pin__inner">
+          <header class="section__head section__head--tight" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">05</span>The Build</p>
+            <h2 class="section__title serif">How it was made.</h2>
+          </header>
+          <ol class="steps">
+            <li class="step" data-step>
+              <span class="step__num serif" aria-hidden="true">01</span>
+              <div>
+                <h3>First, a website</h3>
+                <p>Moviebox began on the web — a React single-page app with a custom player and a fan-built catalogue. It worked. It also fought the phone.</p>
+              </div>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num serif" aria-hidden="true">02</span>
+              <div>
+                <h3>Then, a rewrite</h3>
+                <p>The whole thing was rebuilt in Kotlin with Jetpack Compose. Same catalogue, same player, none of the browser chrome.</p>
+              </div>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num serif" aria-hidden="true">03</span>
+              <div>
+                <h3>The catalogue</h3>
+                <p>Metadata and artwork stream from TMDB and cache on-device, so rows arrive instantly even on a cold start.</p>
+              </div>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num serif" aria-hidden="true">04</span>
+              <div>
+                <h3>The player</h3>
+                <p>Playback runs inside a popup-blocked, cookie-enabled WebView pointed at six streaming servers with fullscreen landscape lock and instant source switching.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download" id="download">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">06</span>Download &amp; Verify</p>
+        <h2 class="section__title serif">Take it with you.</h2>
+      </header>
+
+      <div class="panel glass" data-reveal>
+        <div class="panel__main">
+          <h3 class="panel__title" id="dl-title">Moviebox 2.0.1 for Android</h3>
+          <p class="panel__lede serif">The signed APK is published on GitHub Releases with full SHA-256 verification and source code.</p>
+          <div class="panel__cta-row">
+            <a class="btn btn--primary btn--lg" id="dl-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.0.1" target="_blank" rel="noopener" data-magnetic data-cursor="cta">
+              Download the APK
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View Source</a>
+          </div>
+          <p class="panel__note" id="dl-notes">Native Kotlin &amp; Jetpack Compose rewrite with 6-server streaming, deep links, popup blocking, and status-bar-free fullscreen UI.</p>
+          <p class="panel__badge" id="dl-badge" hidden></p>
+
+          <div class="sha-verifier">
+            <label class="btn btn--ghost btn--small" for="sha-verify-input">Verify downloaded APK locally</label>
+            <input id="sha-verify-input" type="file" accept=".apk" class="sr-only" />
+            <span class="sha-verifier__result" id="sha-verify-result" aria-live="polite">Select your .apk file to compute SHA-256 via Web Crypto.</span>
+          </div>
+        </div>
+        <dl class="panel__specs">
+          <div>
+            <dt>Version</dt>
+            <dd id="dl-version">2.0.1</dd>
+          </div>
+          <div>
+            <dt>Release Date</dt>
+            <dd id="dl-date">2026-12-11</dd>
+          </div>
+          <div>
+            <dt>APK Size</dt>
+            <dd id="dl-size">11.45 MB (Release)</dd>
+          </div>
+          <div>
+            <dt>Repository</dt>
+            <dd><a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">arshhpersonal18/moviebox-app</a></dd>
+          </div>
+          <div class="panel__spec-full">
+            <dt>SHA-256 Checksum</dt>
+            <dd class="mono" id="dl-sha" tabindex="0" role="button" title="Click to copy SHA-256">D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section install" id="install">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">07</span>Install &amp; Specs</p>
+        <h2 class="section__title serif">Five steps to <em>install.</em></h2>
+      </header>
+
+      <ol class="install__steps">
+        <li class="install__step glass" data-reveal style="--i:0">
+          <div class="install__illus" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M24 16v12m0 0l-5-5m5 5l5-5M16 34h16" stroke="#00D2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>1. Download the APK</h3>
+          <p>Grab the latest signed <code>app-release.apk</code> from the GitHub Releases page.</p>
+        </li>
+        <li class="install__step glass" data-reveal style="--i:1">
+          <div class="install__illus" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M10 14a4 4 0 0 1 4-4h8l4 4h12a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14z" stroke="currentColor" stroke-width="1.6"/><path d="M20 26l3 3 6-6" stroke="#00D2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>2. Open the file</h3>
+          <p>Tap the downloaded APK from your browser notifications or Android Files app.</p>
+        </li>
+        <li class="install__step glass" data-reveal style="--i:2">
+          <div class="install__illus" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 8L6 38h36L24 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 20v8m0 4h.01" stroke="#00D2FF" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>3. Review Android's prompt</h3>
+          <p>Android warns on apps outside the Play Store — verify the SHA-256 checksum if desired.</p>
+        </li>
+        <li class="install__step glass" data-reveal style="--i:3">
+          <div class="install__illus" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="18" width="32" height="12" rx="6" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="24" r="4" fill="#00D2FF"/></svg>
+          </div>
+          <h3>4. Allow from this source</h3>
+          <p>Toggle "Allow from this source" for your browser or file manager in Settings.</p>
+        </li>
+        <li class="install__step glass" data-reveal style="--i:4">
+          <div class="install__illus" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="12" y="6" width="24" height="36" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M21 20v8l7-4-7-4z" fill="#00D2FF"/></svg>
+          </div>
+          <h3>5. Install &amp; launch</h3>
+          <p>Tap Install, open Moviebox, and start browsing immediately with zero sign-up.</p>
+        </li>
+      </ol>
+
+      <div class="req-box glass" id="requirements" data-reveal>
+        <h3>System Requirements</h3>
+        <dl class="req-grid" id="req-grid"></dl>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section changelog" id="changelog">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">08</span>Changelog</p>
+        <h2 class="section__title serif">Release <em>history.</em></h2>
+      </header>
+
+      <div class="timeline">
+        <article class="release glass" data-reveal style="--i:0">
+          <div class="release__head">
+            <h3>Moviebox 2.0.1</h3>
+            <span class="release__tag">Latest · 2026-12-11</span>
+          </div>
+          <p class="release__lead">First official GitHub Release with hardened in-app streaming, deep links, logo &amp; icons, and fullscreen UI.</p>
+          <ul class="release__list">
+            <li>Fixed in-app streaming: blocked ad popups, enabled third-party cookies and mixed content, removed WebView <code>; wv</code> UA flag, and kept player redirects inside the app.</li>
+            <li>Added 6 curated streaming engines (VidLink HD, VidSrc.to, VidRift, EmbedWave, VidPrime, VidSrc.xyz) with retry and instant server switching.</li>
+            <li>Replaced nested <code>LazyVerticalGrid</code> with responsive <code>BoxWithConstraints</code> grid for phones and tablets.</li>
+            <li>Added <code>moviebox://title/...</code> deep linking, live release update checker in Settings, and hidden system status/action bars.</li>
+          </ul>
+          <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.0.1" target="_blank" rel="noopener">View v2.0.1 on GitHub →</a>
+        </article>
+
+        <article class="release glass" data-reveal style="--i:1">
+          <div class="release__head">
+            <h3>Moviebox 1.0.0</h3>
+            <span class="release__tag">Legacy Web Prototype</span>
+          </div>
+          <p class="release__lead">Initial React single-page web application with TMDB catalogue browsing.</p>
+          <ul class="release__list">
+            <li>Built TMDB trending, popular, genre discovery, and multi-search pages.</li>
+            <li>Curated initial multi-server embed switcher for movies and TV episodes.</li>
+          </ul>
+          <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Browse repository →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section privacy" id="privacy">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">09</span>Privacy &amp; Transparency</p>
+        <h2 class="section__title serif">What leaves your phone, <em>and what doesn't.</em></h2>
+        <p class="section__lede">Live session telemetry audit — TMDB API calls this visit: <strong id="tmdb-req-count" class="tabular">0</strong> · First-party analytics calls: <strong class="tabular">0</strong>.</p>
+      </header>
+
+      <div class="highlights">
+        <article class="highlight glass" data-reveal style="--i:0">
+          <h3>Stored locally only</h3>
+          <p>Favourites, watch history, recent search queries, and your default server choice are saved in Android <code>SharedPreferences</code> on your device — never uploaded.</p>
+        </article>
+        <article class="highlight glass" data-reveal style="--i:1">
+          <h3>Zero first-party analytics</h3>
+          <p>Moviebox includes no analytics SDKs, no crash-reporting trackers, no ad networks, and no user accounts.</p>
+        </article>
+        <article class="highlight glass" data-reveal style="--i:2">
+          <h3>TMDB API requests</h3>
+          <p>Catalogue metadata, search results, and poster URLs are fetched directly from <code>api.themoviedb.org</code> and <code>image.tmdb.org</code>.</p>
+        </article>
+        <article class="highlight glass" data-reveal style="--i:3">
+          <h3>Third-party embed providers</h3>
+          <p>Video streams load inside WebView from external embed hosts. Those third-party sites operate under their own privacy and cookie policies. Clear local data anytime in Settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section dev" id="developer">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">10</span>Developer Journey</p>
+        <h2 class="section__title serif">One person<br /><em>made all of this.</em></h2>
+      </header>
+
+      <div class="journey">
+        <div class="journey__step glass" data-reveal style="--i:0">
+          <h3>01 · The idea</h3>
+          <p>A simple concept: a calm, ad-free cinema programme in your pocket without subscriptions or feeds.</p>
+        </div>
+        <div class="journey__step glass" data-reveal style="--i:1">
+          <h3>02 · First prototype</h3>
+          <p>Started as a React SPA. Learned quickly that mobile browsers fight fullscreen video, orientation lock, and back-button navigation.</p>
+        </div>
+        <div class="journey__step glass" data-reveal style="--i:2">
+          <h3>03 · Native rewrite</h3>
+          <p>Rebuilt from scratch in Kotlin &amp; Jetpack Compose with Coil image caching, TMDB response caching, and native fullscreen WebView handling.</p>
+        </div>
+        <div class="journey__step glass" data-reveal style="--i:3">
+          <h3>04 · Moviebox 2.0</h3>
+          <p>Open-sourced on GitHub with hardened in-app streaming, tablet-ready grids, and verifiable APK releases.</p>
+        </div>
+      </div>
+
+      <div class="dev__grid">
+        <div class="dev__card glass" data-reveal>
+          <span class="dev__monogram serif" aria-hidden="true">AG</span>
+          <div class="dev__info">
+            <h3>Arshit Gautam</h3>
+            <p class="dev__role">Designer &amp; developer — the entire team</p>
+            <p class="dev__bio">Arshit designs, builds and ships Moviebox alone: the Compose interface, the playback engine, the catalogue layer and this site.</p>
+          </div>
+        </div>
+        <ul class="dev__links" data-reveal>
+          <li>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">
+              <span class="dev__link-label">Android Repository</span>
+              <span class="dev__link-handle">github.com/arshhpersonal18/moviebox-app</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">
+              <span class="dev__link-label">Website Repository</span>
+              <span class="dev__link-handle">github.com/arshhpersonal18/moviebox-web</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">
+              <span class="dev__link-label">Instagram</span>
+              <span class="dev__link-handle">@arshhispro</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">
+              <span class="dev__link-label">Portfolio</span>
+              <span class="dev__link-handle">arshit-gautam.de5.net</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="chapter-rule" aria-hidden="true"></div>
+
+    <section class="section faq" id="faq">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">11</span>FAQ</p>
+        <h2 class="section__title serif">Questions, answered.</h2>
+      </header>
+
+      <div class="faq__list">
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Is Moviebox safe?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Yes. The Android app is open source on GitHub, requests only the <code>INTERNET</code> permission, contains zero trackers or ad SDKs, and every release APK ships with a verifiable SHA-256 checksum.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">How do updates work?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>New versions are published as signed APKs on GitHub Releases. Download the newer APK and install it over your existing copy — your saved favourites and history stay intact.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Why does a movie sometimes fail to load?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Playback comes from third-party embed providers. If a provider is temporarily down or blocked by your ISP/DNS, tap another source in the bottom server strip or hit "Next server" on the error overlay.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Does it work without an internet connection?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>No. Moviebox streams metadata from TMDB and video from online embed providers, so an active Wi-Fi or mobile data connection is required.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">What happens to watch history after reinstalling?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Because Moviebox has no cloud accounts, watch history, favourites, and search queries are stored locally in <code>SharedPreferences</code>. Updating in place preserves them; uninstalling the app clears them.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Which Android devices are supported?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Any Android phone or tablet running Android 8.0 Oreo (API 26) or newer, across ARM64, ARMv7, and x86_64 architectures.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Is it really free?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Completely. No accounts, no subscriptions, no paywalls. Moviebox is an open-source personal project.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="reel" aria-hidden="true" data-reveal>
+      <div class="reel__track">
+        <div class="reel__set">
+          <img src="assets/posters/odyssey.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/avengers.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/dune3.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/spiderman.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/clayface.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/hungergames.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/homealone.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/bank.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/twofamilies.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/manbag.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </div>
+        <div class="reel__set" aria-hidden="true">
+          <img src="assets/posters/odyssey.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/avengers.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/dune3.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/spiderman.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/clayface.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/hungergames.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/homealone.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/bank.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/twofamilies.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+          <img src="assets/posters/manbag.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <dialog class="modal glass" id="modal" aria-labelledby="modal-title">
+    <button class="modal__close" type="button" aria-label="Close dialog" commandfor="modal" command="close" data-close-modal>✕</button>
+    <div class="modal__content" id="modal-content"></div>
+  </dialog>
+
+  <dialog class="palette glass" id="palette" aria-label="Command palette">
+    <div class="palette__head">
+      <input class="palette__input" id="palette-input" type="search" placeholder="Jump to section or action…" autocomplete="off" />
+      <button class="modal__close" type="button" aria-label="Close palette" data-close-palette>✕</button>
+    </div>
+    <ul class="palette__list" id="palette-list"></ul>
+    <p class="palette__hints">Shortcuts: <kbd>/</kbd> Search · <kbd>W</kbd> Watchlist · <kbd>T</kbd> Theme · <kbd>C</kbd> Cinema Dim · <kbd>Esc</kbd> Close</p>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <button class="back-top" id="back-top" type="button" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" class="back-top__track" />
+      <circle cx="20" cy="20" r="17" class="back-top__ring" pathLength="100" />
+    </svg>
+    <span>↑</span>
+  </button>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__word serif" aria-hidden="true">Moviebox</p>
+      <div class="footer__cols">
+        <nav aria-label="Footer">
+          <h3>On this page</h3>
+          <a href="#showcase">App Showcase</a>
+          <a href="#programme">The Programme</a>
+          <a href="#search-demo">Search Demo</a>
+          <a href="#download">Download</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav aria-label="Elsewhere">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">App Repo — GitHub</a>
+          <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo — GitHub</a>
+          <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Instagram — @arshhispro</a>
+          <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Portfolio — arshit-gautam.de5.net</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>© <time datetime="2026">2026</time> Moviebox — made by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</p>
+      <p class="footer__tmdb">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
