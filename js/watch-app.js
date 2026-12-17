@@ -1,8 +1,7 @@
 (() => {
   'use strict';
 
-  const TMDB_KEY = 'fdd170c9d7c8db200710d267d83d1100';
-  const TMDB_BASE = 'https://api.themoviedb.org/3';
+  const TMDB_PROXY = '/api/tmdb';
   const TMDB_IMG = 'https://image.tmdb.org/t/p';
   const FALLBACK_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23101216'/%3E%3Crect x='65' y='115' width='70' height='70' rx='12' fill='none' stroke='%2300D2FF' stroke-width='4'/%3E%3Cpath d='M92 135v30l24-15z' fill='%2300D2FF'/%3E%3C/svg%3E";
 
@@ -55,8 +54,8 @@
   }
 
   function tmdbFetch(path, params = {}) {
-    const qs = new URLSearchParams({ api_key: TMDB_KEY, language: 'en-US', ...params });
-    const url = `${TMDB_BASE}${path}?${qs.toString()}`;
+    const qs = new URLSearchParams({ path, language: 'en-US', ...params });
+    const url = `${TMDB_PROXY}?${qs.toString()}`;
     if (cache.has(url)) return cache.get(url);
     const p = fetch(url).then(r => {
       if (!r.ok) throw new Error(`TMDB ${r.status}`);

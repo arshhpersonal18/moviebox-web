@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Moviebox — A free cinema in your pocket</title>
+  <title>Moviebox · Cinema across Android, Windows and the web</title>
   <meta name="description"
-    content="Moviebox is a free, open-source streaming app for Android. Full TMDB catalogue, multi-source player, no account and no subscription. Built in Kotlin by Arshit Gautam." />
+    content="Moviebox is a free, open-source cinema client for Android, Windows and the browser. Browse TMDB, switch between 12 streaming sources, and keep your watchlist on your own device. No account." />
   <meta name="keywords"
-    content="Moviebox, Moviebox APK, free streaming app, Android movie app, open source streaming, Kotlin Jetpack Compose, TMDB catalogue, ad-free movie player, watch movies free Android" />
+    content="Moviebox, Moviebox APK, Moviebox Windows, Moviebox web player, free streaming app, open source streaming, Kotlin Jetpack Compose, Java desktop, TMDB catalogue, ad-free movie player" />
   <meta name="author" content="Arshit Gautam" />
   <meta name="creator" content="Arshit Gautam" />
   <meta name="publisher" content="Moviebox" />
@@ -30,20 +30,19 @@
   <meta property="og:site_name" content="Moviebox" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://moviebox.vercel.app/" />
-  <meta property="og:title" content="Moviebox — A free cinema in your pocket" />
+  <meta property="og:title" content="Moviebox · Cinema across Android, Windows and the web" />
   <meta property="og:description"
-    content="Free Android streaming app. Full catalogue, switchable streaming servers, zero sign-ups. Built in Kotlin by @arshhispro." />
+    content="Free, open-source cinema for Android, Windows and the browser. 12 switchable streaming sources, a local watchlist, and no account." />
   <meta property="og:image" content="https://moviebox.vercel.app/assets/og.jpg" />
-  <meta property="og:image:alt" content="Moviebox — Free open-source Android cinema app" />
+  <meta property="og:image:alt" content="Moviebox · open-source cinema for Android, Windows and the web" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Moviebox — A free cinema in your pocket" />
+  <meta name="twitter:title" content="Moviebox · Cinema across Android, Windows and the web" />
   <meta name="twitter:description"
-    content="Free Android streaming app. Full TMDB catalogue, switchable streaming servers, zero sign-ups." />
+    content="Free, open-source cinema for Android, Windows and the browser. 12 switchable streaming sources, local watchlist, no account." />
   <meta name="twitter:image" content="https://moviebox.vercel.app/assets/og.jpg" />
-  <meta name="twitter:image:alt" content="Moviebox — Free open-source Android cinema app" />
+  <meta name="twitter:image:alt" content="Moviebox · open-source cinema for Android, Windows and the web" />
   <meta name="twitter:creator" content="@arshhispro" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,9 +63,10 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Moviebox",
-    "operatingSystem": "Android 8.0+",
+    "operatingSystem": "Android 8.0+, Windows 10/11, Web",
     "applicationCategory": "MultimediaApplication",
     "softwareVersion": "2.0.1",
+    "downloadUrl": "https://moviebox.vercel.app/download.html",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
       "@type": "Person",
@@ -81,7 +81,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="net-status" id="net-status" role="status" aria-live="polite" hidden>
-    You are offline — cached catalogue items remain browsable, live TMDB requests are paused.
+    You are offline · cached catalogue items remain browsable, live TMDB requests are paused.
   </div>
 
   <div class="preloader" id="preloader"
@@ -115,7 +115,7 @@
 
     <div class="preloader__hint" aria-hidden="true">
       <span class="preloader__hint-dot"></span>
-      <span>Moviebox 2.0 — preparing the reel</span>
+      <span>Moviebox 2.0 · preparing the reel</span>
     </div>
   </div>
 
@@ -127,9 +127,9 @@
 
   <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
     <p class="top-banner__text">
-      <span class="top-banner__pill">WEB PLAYER LIVE</span>
-      Watch free in your browser — 12 streaming servers, TV episode drawer &amp; zero sign-in.
-      <a href="watch.html">Open Web Player</a>
+      <span class="top-banner__pill">NEW</span>
+      Moviebox 2.0.1 for Android is out: 12 streaming sources, update checks and tablet grids.
+      <a href="download.html#android">Get the APK</a>
     </p>
     <button type="button" class="top-banner__close" id="top-banner-close" aria-label="Dismiss announcement">✕</button>
   </div>
@@ -212,25 +212,22 @@
 
     <section class="hero" id="top">
       <div class="hero__copy">
-        <h1 class="hero__title" aria-label="Moviebox">
-          <span class="hero__line" aria-hidden="true"><span class="hero__w" style="--i:0">Movie</span><span
-              class="hero__w" style="--i:1">box</span></span>
+        <p class="hero__eyebrow" data-hero><span class="hero__eyebrow-dot" aria-hidden="true"></span>Android · Windows · Web</p>
+        <h1 class="hero__title" aria-label="Cinema, across your screens">
+          <span class="hero__line"><span class="hero__w" style="--i:0">Cinema,</span></span>
+          <span class="hero__line"><span class="hero__w" style="--i:1"><em>across your screens.</em></span></span>
         </h1>
-        <p class="hero__sub serif" data-hero>An entire cinema in your pocket — browse it, search it, play it. No
-          account. No subscription. No ceremony.</p>
+        <p class="hero__sub serif" data-hero>One catalogue, three ways to watch. Native apps for Android and Windows, plus a browser player that needs no install. Free, open source, no account.</p>
         <div class="hero__cta" data-hero>
-          <a class="btn btn--primary" href="watch.html" data-magnetic data-cursor="cta">
-            ▶ Open Web Player
+          <a class="btn btn--primary" href="download.html#android" data-magnetic data-cursor="cta">
+            Download for Android
           </a>
-          <a class="btn btn--ghost" href="download.html#pc">Windows PC (.exe)</a>
-          <a class="btn btn--ghost" href="download.html#android">Android APK</a>
+          <a class="btn btn--primary" href="download.html#pc" data-magnetic data-cursor="cta">
+            Download for Windows
+          </a>
+          <a class="btn btn--ghost" href="watch.html">Open web player</a>
         </div>
-        <p class="hero__meta" data-hero>Android 8.0+ · Open Source Kotlin · Free forever · Press <kbd>Ctrl</kbd>+<kbd>K</kbd></p>
-        <div class="hero__status" data-hero>
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>NOW SHOWING</span>
-          <time id="live-clock" aria-label="Current local time">--:--:--</time>
-        </div>
+        <p class="hero__meta" data-hero>Android 8.0+ · Windows 10/11 · Any modern browser · <kbd>Ctrl</kbd>+<kbd>K</kbd> to search</p>
       </div>
 
       <div class="strip" aria-hidden="true" data-hero>
@@ -258,7 +255,7 @@
     </section>
 
     <section class="manifesto" id="intro">
-      <p class="manifesto__text serif" data-split>Films are not a feed. Moviebox treats the catalogue like a programme —
+      <p class="manifesto__text serif" data-split>Films are not a feed. Moviebox treats the catalogue like a programme:
         search it, open it, play it, and switch sources mid-title without losing your seat.</p>
     </section>
 
@@ -273,7 +270,7 @@
         <div class="spotlight__body">
           <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">★</span>Trending Now · Live on Moviebox</p>
           <h2 class="section__title serif" id="spotlight-title">Stream what everyone is <em>watching.</em></h2>
-          <p class="spotlight__lede" id="spotlight-overview">Browse thousands of live films and series with multi-source redundancy, OpenSubtitles support, and zero sign-ups — ready to stream in the Moviebox Android app.</p>
+          <p class="spotlight__lede" id="spotlight-overview">Browse thousands of live films and series with multi-source redundancy and no sign-ups. Pick up the title in the Android app, the Windows client, or the web player.</p>
           <div class="spotlight__meta" id="spotlight-meta">Live TMDB Spotlight · Updated Daily</div>
           <div class="spotlight__actions">
             <button class="btn btn--primary" type="button" id="spotlight-watch" data-magnetic data-cursor="cta">▶ Watch Now</button>
@@ -306,7 +303,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">01</span>The App</p>
         <h2 class="section__title serif">Inside <em>Moviebox 2.0</em></h2>
-        <p class="section__lede">Five native Jetpack Compose screens built for phones and tablets — click any screen or use <kbd>←</kbd> <kbd>→</kbd> keys to inspect.</p>
+        <p class="section__lede">Five Android screens built with Jetpack Compose for phones and tablets. These are HTML recreations of the interface, not device captures. Click any screen or use <kbd>←</kbd> <kbd>→</kbd> keys to inspect.</p>
         <div class="showcase__toggle" role="group" aria-label="Device layout preview">
           <button class="chip-btn is-active" type="button" data-device="phone" aria-pressed="true">Phone UI</button>
           <button class="chip-btn" type="button" data-device="tablet" aria-pressed="false">Tablet Grid</button>
@@ -389,9 +386,9 @@
 
         <button class="screen-card glass" type="button" data-screen="player" data-reveal style="--i:3">
           <div class="phone-mock">
-            <div class="phone-mock__statusbar"><span>9:41</span><span>PiP · CC</span></div>
+            <div class="phone-mock__statusbar"><span>9:41</span><span>HD · CC</span></div>
             <div class="phone-mock__topbar">
-              <span>←</span><span>The Odyssey</span><span>CC</span><span>PiP</span>
+              <span>←</span><span>The Odyssey</span><span>CC</span><span>HD</span>
             </div>
             <div class="phone-mock__video phone-mock__video--img">
               <img src="assets/backdrop-odyssey.jpg" alt="" loading="lazy" decoding="async" />
@@ -406,7 +403,7 @@
           </div>
           <div class="screen-card__meta">
             <h3>Player Interface</h3>
-            <p>Fullscreen WebView with 6 switchable sources</p>
+            <p>Fullscreen WebView with 12 switchable sources</p>
           </div>
         </button>
 
@@ -442,15 +439,15 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">02</span>Live Catalogue</p>
         <h2 class="section__title serif">The programme, <em>right now.</em></h2>
-        <p class="section__lede">Live metadata and artwork from TMDB. Browse trending films, series, and upcoming releases directly from your browser.</p>
+        <p class="section__lede">Live metadata and artwork from TMDB. Browse trending films, series, and upcoming releases from your browser.</p>
       </header>
 
       <div class="preview-banner glass" role="note" data-reveal>
         <div class="preview-banner__copy">
           <span class="preview-banner__dot" aria-hidden="true"></span>
-          <p><strong>Catalogue Preview (Web)</strong> — Full Ad-Free Playback Exclusive to Android App</p>
+          <p><strong>Catalogue Preview</strong> · Live TMDB data. Open any title in the web player, or use the Android and Windows apps for the native experience.</p>
         </div>
-        <a class="btn btn--primary btn--small" href="#download">Get Android APK</a>
+        <a class="btn btn--primary btn--small" href="download.html">Choose a platform</a>
       </div>
 
       <div class="programme__controls">
@@ -492,7 +489,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">03</span>Search Demo</p>
         <h2 class="section__title serif">Try the <em>catalogue</em> here.</h2>
-        <p class="section__lede">Search TMDB directly from your browser (shortcut <kbd>/</kbd>), inspect trailers &amp; cast details, or save titles to your watchlist for Android playback.</p>
+        <p class="section__lede">Search the TMDB catalogue from your browser (shortcut <kbd>/</kbd>), inspect trailers &amp; cast details, or save titles to your watchlist for Android playback.</p>
       </header>
 
       <search class="search-wrap">
@@ -507,7 +504,7 @@
         <div class="search-suggest glass" id="search-suggest" role="listbox" hidden></div>
       </search>
 
-      <p class="searchbar__status" id="search-status" aria-live="polite">Showing popular picks — type any title above to search TMDB live.</p>
+      <p class="searchbar__status" id="search-status" aria-live="polite">Showing popular picks · type any title above to search TMDB live.</p>
       <div class="poster-grid" id="search-grid"></div>
     </section>
 
@@ -524,7 +521,7 @@
           <span class="row__num serif" aria-hidden="true">01</span>
           <div class="row__body">
             <h3>Multi-Source Redundancy</h3>
-            <p>Six curated streaming sources with decentralized mirror routing sit behind one player. Tap, switch, keep watching.</p>
+            <p>Twelve curated streaming sources with decentralized mirror routing sit behind one player. Tap, switch, keep watching.</p>
           </div>
           <img class="row__art" src="assets/posters/avengers.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
         </li>
@@ -532,7 +529,7 @@
           <span class="row__num serif" aria-hidden="true">02</span>
           <div class="row__body">
             <h3>Search that keeps up</h3>
-            <p>Films and series searched as you type — debounced, instant, and it remembers your recent queries locally.</p>
+            <p>Films and series searched as you type · debounced, instant, and it remembers your recent queries locally.</p>
           </div>
           <img class="row__art" src="assets/posters/hungergames.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
         </li>
@@ -548,7 +545,7 @@
           <span class="row__num serif" aria-hidden="true">04</span>
           <div class="row__body">
             <h3>Browse like a programme</h3>
-            <p>Trending today, top rated of all time, genres by mood — the catalogue the way you actually think about it.</p>
+            <p>Trending today, top rated of all time, genres by mood · the catalogue the way you actually think about it.</p>
           </div>
           <img class="row__art" src="assets/posters/homealone.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
         </li>
@@ -563,8 +560,8 @@
         <li class="row" data-reveal style="--i:5">
           <span class="row__num serif" aria-hidden="true">06</span>
           <div class="row__body">
-            <h3>Native where it counts</h3>
-            <p>Kotlin and Jetpack Compose for the interface, a hardened WebView engine for playback — built for both phones and tablets.</p>
+            <h3>Native on Android and Windows</h3>
+            <p>Kotlin and Jetpack Compose on Android, Java 21 on Windows, and a hardened WebView engine for playback. Phones, tablets and desktops are all first-class.</p>
           </div>
           <img class="row__art" src="assets/posters/manbag.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
         </li>
@@ -576,52 +573,53 @@
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">CC</span>
             <div>
-              <h4>Subtitles &amp; Multi-Language CC</h4>
-              <p>OpenSubtitles integration with multi-language closed captions inside supported streams.</p>
-              <span class="cap-badge cap-badge--yes">Supported</span>
+              <h4>Subtitles &amp; Closed Captions</h4>
+              <p>Available when the chosen streaming provider supplies them. Moviebox does not bundle a separate subtitle service.</p>
+              <span class="cap-badge cap-badge--info">Source-dependent</span>
             </div>
           </article>
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">PiP</span>
             <div>
-              <h4>Picture-in-Picture (PiP)</h4>
-              <p>Keep films playing in a floating window while replying to messages or browsing.</p>
-              <span class="cap-badge cap-badge--yes">Android 8.0+</span>
+              <h4>Picture-in-Picture</h4>
+              <p>Not implemented in the Android or Windows clients. Keep the app windowed if you need it visible while you work.</p>
+              <span class="cap-badge cap-badge--no">Not supported</span>
             </div>
           </article>
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">♫</span>
             <div>
-              <h4>Audio Track Switcher</h4>
-              <p>Switch between available dubs and original audio tracks directly from player controls.</p>
-              <span class="cap-badge cap-badge--yes">Supported</span>
+              <h4>Audio Tracks</h4>
+              <p>Switch dubs and original audio from the provider's own player controls when that source exposes them.</p>
+              <span class="cap-badge cap-badge--info">Source-dependent</span>
             </div>
           </article>
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">TV</span>
             <div>
               <h4>Chromecast &amp; Android TV</h4>
-              <p>Built for touch phones &amp; tablets; native Cast &amp; Android TV remote UI are not yet included.</p>
-              <span class="cap-badge cap-badge--info">Screen Mirroring Only</span>
+              <p>Built for touch phones and tablets. Native Cast, Android TV and TV remote UI are not included.</p>
+              <span class="cap-badge cap-badge--no">Not supported</span>
             </div>
           </article>
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">☁</span>
             <div>
-              <h4>Offline Playback Status</h4>
-              <p>Moviebox is a live streaming player — offline video downloads are not supported.</p>
-              <span class="cap-badge cap-badge--no">Streaming Only</span>
+              <h4>Offline Playback</h4>
+              <p>Moviebox is a live streaming player. Offline video downloads are not supported on any platform.</p>
+              <span class="cap-badge cap-badge--no">Streaming only</span>
             </div>
           </article>
           <article class="cap-card glass">
             <span class="cap-card__icon" aria-hidden="true">↻</span>
             <div>
-              <h4>In-App Update Notifier</h4>
-              <p>Built-in “Check for Updates” in Settings alerts you whenever a new signed APK ships.</p>
-              <span class="cap-badge cap-badge--yes">Built-in</span>
+              <h4>Update Notifier</h4>
+              <p>On Android, Settings checks GitHub Releases on launch and links to any newer signed APK. Windows updates are manual.</p>
+              <span class="cap-badge cap-badge--info">Android only</span>
             </div>
           </article>
         </div>
+        <p class="capabilities__more"><a href="features.html">Compare Android, Windows and the web side by side →</a></p>
       </div>
     </section>
 
@@ -636,7 +634,7 @@
       <div class="journey">
         <div class="journey__step glass" data-reveal style="--i:0">
           <h3>01 · Web to Native</h3>
-          <p>Started as a React SPA, then rebuilt from scratch in Kotlin &amp; Jetpack Compose so mobile fullscreen and back navigation never fight the browser.</p>
+          <p>Started as a React single-page app, then grew into native clients: Kotlin &amp; Jetpack Compose on Android and a Java 21 desktop app on Windows. The browser player stayed as the no-install option.</p>
         </div>
         <div class="journey__step glass" data-reveal style="--i:1">
           <h3>02 · Smart Catalogue</h3>
@@ -644,11 +642,11 @@
         </div>
         <div class="journey__step glass" data-reveal style="--i:2">
           <h3>03 · Hardened Player</h3>
-          <p>Playback runs in a popup-blocked, cookie-enabled WebView with landscape lock and 6-source decentralized mirror routing.</p>
+          <p>Playback runs in a popup-blocked, cookie-enabled WebView with landscape lock and 12-source decentralized mirror routing.</p>
         </div>
         <div class="journey__step glass" data-reveal style="--i:3">
           <h3>04 · Open &amp; Verifiable</h3>
-          <p>Open-sourced on GitHub with tablet-ready BoxWithConstraints grids, built-in update checks, and SHA-256 verifiable APK releases.</p>
+          <p>Open-sourced on GitHub with tablet-ready BoxWithConstraints grids, built-in update checks, and SHA-256 verifiable releases for Android and Windows.</p>
         </div>
       </div>
 
@@ -657,7 +655,7 @@
           <span class="dev__monogram serif" aria-hidden="true">AG</span>
           <div class="dev__info">
             <h3>Arshit Gautam</h3>
-            <p class="dev__role">Designer &amp; developer — the entire team</p>
+            <p class="dev__role">Designer &amp; developer · the entire team</p>
             <p class="dev__bio">Arshit designs, builds and ships Moviebox alone: the Compose interface, the playback engine, the catalogue layer and this site.</p>
           </div>
         </div>
@@ -716,8 +714,19 @@
             <a class="btn btn--ghost" id="dl-releases-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.0.1" target="_blank" rel="noopener">GitHub Releases</a>
             <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View Source</a>
           </div>
-          <p class="panel__note" id="dl-notes">Native Kotlin &amp; Jetpack Compose build with 6-source mirror routing, popup blocking, Check for Updates in Settings, and status-bar-free fullscreen UI.</p>
+          <p class="panel__note" id="dl-notes">Native Kotlin &amp; Jetpack Compose build with 12-source mirror routing, popup blocking, Check for Updates in Settings, and status-bar-free fullscreen UI.</p>
           <p class="panel__badge" id="dl-badge" hidden></p>
+
+          <div class="panel__platforms">
+            <a class="platform-pill" href="download.html#pc">
+              <strong>Windows 10/11</strong>
+              <span>MovieboxInstaller.exe · ~53 MB · v1.0.0</span>
+            </a>
+            <a class="platform-pill" href="watch.html">
+              <strong>Web player</strong>
+              <span>No install · any modern browser</span>
+            </a>
+          </div>
 
           <div class="sha-dropzone" id="sha-dropzone">
             <div class="sha-dropzone__icon" id="sha-check-icon" aria-hidden="true">
@@ -728,10 +737,10 @@
             </div>
             <div class="sha-dropzone__body">
               <div class="sha-dropzone__title">Local Web Crypto SHA-256 Verifier</div>
-              <p class="sha-verifier__result" id="sha-verify-result" aria-live="polite">Drop your downloaded <code>.apk</code> here or select a file to verify its checksum offline.</p>
+              <p class="sha-verifier__result" id="sha-verify-result" aria-live="polite">Drop your downloaded <code>.apk</code> or <code>.exe</code> here, or select a file to verify its checksum offline.</p>
             </div>
-            <label class="btn btn--ghost btn--small" for="sha-verify-input">Select APK</label>
-            <input id="sha-verify-input" type="file" accept=".apk" class="sr-only" />
+            <label class="btn btn--ghost btn--small" for="sha-verify-input">Select file</label>
+            <input id="sha-verify-input" type="file" accept=".apk,.exe" class="sr-only" />
           </div>
         </div>
         <div class="panel__side">
@@ -773,7 +782,8 @@
     <section class="section install" id="install">
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">07</span>Install &amp; Specs</p>
-        <h2 class="section__title serif">Five steps to <em>install.</em></h2>
+        <h2 class="section__title serif">Install in <em>five steps.</em></h2>
+        <p class="section__lede">Android takes five steps below. Windows is a single installer: run <code>MovieboxInstaller.exe</code> and launch Moviebox from the Start menu or system tray.</p>
       </header>
 
       <ol class="install__steps">
@@ -796,7 +806,7 @@
             <svg viewBox="0 0 48 48" fill="none"><path d="M24 8L6 38h36L24 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 20v8m0 4h.01" stroke="#00D2FF" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
           <h3>3. Review Android's prompt</h3>
-          <p>Android warns on apps outside the Play Store — verify the SHA-256 checksum if desired.</p>
+          <p>Android warns on apps outside the Play Store · verify the SHA-256 checksum if desired.</p>
         </li>
         <li class="install__step glass" data-reveal style="--i:3">
           <div class="install__illus" aria-hidden="true">
@@ -815,8 +825,20 @@
       </ol>
 
       <div class="req-box glass" id="requirements" data-reveal>
-        <h3>System Requirements</h3>
+        <h3>Android System Requirements</h3>
         <dl class="req-grid" id="req-grid"></dl>
+      </div>
+
+      <div class="req-box glass" data-reveal>
+        <h3>Windows System Requirements</h3>
+        <dl class="req-grid">
+          <div><dt>Operating system</dt><dd>Windows 10 / 11 (64-bit)</dd></div>
+          <div><dt>Runtime</dt><dd>Java 21 bundled, nothing to install separately</dd></div>
+          <div><dt>Installer</dt><dd>MovieboxInstaller.exe · ~53 MB</dd></div>
+          <div><dt>Install location</dt><dd>%LocalAppData%\Programs\Moviebox</dd></div>
+          <div><dt>Local data</dt><dd>%APPDATA%\MovieboxJava\store.json</dd></div>
+          <div><dt>Installer mode</dt><dd>Per-user install</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -837,7 +859,7 @@
           <p class="release__lead">First official GitHub Release with hardened in-app streaming, deep links, logo &amp; icons, and fullscreen UI.</p>
           <ul class="release__list">
             <li>Fixed in-app streaming: blocked ad popups, enabled third-party cookies and mixed content, removed WebView <code>; wv</code> UA flag, and kept player redirects inside the app.</li>
-            <li>Added 6 curated streaming sources with decentralized mirror routing, retry, and instant switching.</li>
+            <li>Added 12 curated streaming sources with decentralized mirror routing, retry, and instant switching.</li>
             <li>Replaced nested <code>LazyVerticalGrid</code> with responsive <code>BoxWithConstraints</code> grid for phones and tablets.</li>
             <li>Added built-in <strong>Check for Updates</strong> notifier in Settings, deep-link support, and hidden system status/action bars.</li>
           </ul>
@@ -846,15 +868,29 @@
 
         <article class="release glass" data-reveal style="--i:1">
           <div class="release__head">
-            <h3>Moviebox 1.0.0</h3>
+            <h3>Moviebox for Windows 1.0.0</h3>
+            <span class="release__tag">Desktop · v1.0.0</span>
+          </div>
+          <p class="release__lead">Standalone Java 21 desktop client with a bundled runtime, system tray controls and its own local store.</p>
+          <ul class="release__list">
+            <li>Bundled <code>MovieboxInstaller.exe</code> (~53 MB) installs per user to <code>%LocalAppData%\Programs\Moviebox</code>.</li>
+            <li>Same 12 streaming sources and TMDB catalogue as Android, with watch history saved to <code>%APPDATA%\MovieboxJava\store.json</code>.</li>
+            <li>Requires Windows 10 or 11 (64-bit). Java does not need to be installed separately.</li>
+          </ul>
+          <a class="release__link" href="download.html#pc" target="_blank" rel="noopener">Download for Windows →</a>
+        </article>
+
+        <article class="release glass" data-reveal style="--i:2">
+          <div class="release__head">
+            <h3>Moviebox Web 1.0</h3>
             <span class="release__tag">Legacy Web Prototype</span>
           </div>
-          <p class="release__lead">Initial React single-page web application with TMDB catalogue browsing.</p>
+          <p class="release__lead">Initial single-page web application with TMDB catalogue browsing.</p>
           <ul class="release__list">
             <li>Built TMDB trending, popular, genre discovery, and multi-search pages.</li>
             <li>Curated initial multi-server embed switcher for movies and TV episodes.</li>
           </ul>
-          <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Browse repository →</a>
+          <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Browse repository →</a>
         </article>
       </div>
     </section>
@@ -864,22 +900,22 @@
     <section class="section privacy" id="privacy">
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">09</span>Privacy &amp; Transparency</p>
-        <h2 class="section__title serif">What leaves your phone, <em>and what doesn't.</em></h2>
-        <p class="section__lede">Live session telemetry audit — TMDB API calls this visit: <strong id="tmdb-req-count" class="tabular">0</strong> · First-party analytics calls: <strong class="tabular">0</strong>.</p>
+        <h2 class="section__title serif">What leaves your device, <em>and what doesn't.</em></h2>
+        <p class="section__lede">Live session telemetry audit · TMDB API calls this visit: <strong id="tmdb-req-count" class="tabular">0</strong> · First-party analytics calls: <strong class="tabular">0</strong>.</p>
       </header>
 
       <div class="highlights">
         <article class="highlight glass" data-reveal style="--i:0">
           <h3>Stored locally only</h3>
-          <p>Favourites, watch history, recent search queries, and your default server choice are saved in Android <code>SharedPreferences</code> on your device — never uploaded.</p>
+          <p>Favourites, watch history, recent searches and your default server stay on your device: Android <code>SharedPreferences</code>, <code>%APPDATA%\MovieboxJava\store.json</code> on Windows, or browser <code>localStorage</code>. Nothing is uploaded.</p>
         </article>
         <article class="highlight glass" data-reveal style="--i:1">
           <h3>Zero first-party analytics</h3>
           <p>Moviebox includes no analytics SDKs, no crash-reporting trackers, no ad networks, and no user accounts.</p>
         </article>
         <article class="highlight glass" data-reveal style="--i:2">
-          <h3>TMDB API requests</h3>
-          <p>Catalogue metadata, search results, and poster URLs are fetched directly from <code>api.themoviedb.org</code> and <code>image.tmdb.org</code>.</p>
+          <h3>Third-party requests</h3>
+          <p>Catalogue requests go through Moviebox's serverless proxy, which calls TMDB; no API key is shipped to the browser. Posters load from <code>image.tmdb.org</code>. The site also loads Inter and Instrument Serif from Google Fonts, and update checks go through the release proxy to GitHub.</p>
         </article>
         <article class="highlight glass" data-reveal style="--i:3">
           <h3>Third-party embed providers</h3>
@@ -912,7 +948,7 @@
             <span class="qa__icon" aria-hidden="true"></span>
           </summary>
           <div class="qa__a">
-            <p>Moviebox includes a built-in <strong>Check for Updates</strong> notifier inside Settings so you're alerted whenever a new signed APK is published on GitHub Releases. Download the newer APK and install it over your existing copy — your saved favourites and history stay intact.</p>
+            <p>On Android, Settings checks GitHub Releases on launch and shows a link when a newer signed APK exists. Download it and install over your existing copy; favourites and history stay intact. On Windows, downloads are manual from the download page or GitHub Releases.</p>
           </div>
         </details>
         <details class="qa" data-reveal>
@@ -949,6 +985,24 @@
           </summary>
           <div class="qa__a">
             <p>Any Android phone or tablet running Android 8.0 Oreo (API 26) or newer, across ARM64, ARMv7, and x86_64 architectures.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Is Moviebox available for Windows and the browser?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Yes. The Windows client ships as a single <code>MovieboxInstaller.exe</code> with Java 21 bundled (Windows 10/11, 64-bit). The web player runs in any modern browser with no install. All three use the same 12 streaming sources and TMDB catalogue.</p>
+          </div>
+        </details>
+        <details class="qa" data-reveal>
+          <summary class="qa__q">
+            <span class="serif">Do subtitles, audio tracks or Picture-in-Picture work?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="qa__a">
+            <p>Subtitles and audio tracks are provided by whichever third-party stream you pick, so they vary by source. Moviebox does not bundle its own subtitle service. Picture-in-Picture is not implemented in the Android or Windows clients.</p>
           </div>
         </details>
         <details class="qa" data-reveal>
@@ -1047,7 +1101,7 @@
       </div>
     </div>
     <div class="footer-enhanced__bottom">
-      <span>© <time datetime="2026">2026</time> Moviebox — Open Source by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</span>
+      <span>© <time datetime="2026">2026</time> Moviebox · Open Source by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</span>
       <span>Moviebox does not host any media files. Uses the TMDB API (not endorsed or certified by TMDB).</span>
     </div>
   </footer>

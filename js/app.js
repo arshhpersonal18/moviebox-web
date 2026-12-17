@@ -1,8 +1,7 @@
 (() => {
   'use strict';
 
-  const TMDB_KEY = 'fdd170c9d7c8db200710d267d83d1100';
-  const TMDB_BASE = 'https://api.themoviedb.org/3';
+  const TMDB_PROXY = '/api/tmdb';
   const TMDB_IMG = 'https://image.tmdb.org/t/p';
   const FALLBACK_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23101216'/%3E%3Crect x='65' y='115' width='70' height='70' rx='12' fill='none' stroke='%2300D2FF' stroke-width='4'/%3E%3Cpath d='M92 135v30l24-15z' fill='%2300D2FF'/%3E%3C/svg%3E";
 
@@ -19,14 +18,19 @@
       { label: 'Permissions', value: 'android.permission.INTERNET only' },
       { label: 'Connectivity', value: 'Active Wi-Fi or mobile data' },
       { label: 'Free Storage', value: '~35 MB (app + image cache)' }
-    ]
+    ],
+    windows: {
+      version: '1.0.0',
+      installerSize: '~53 MB',
+      sha256: '0112B036A57060ABDDC44E608C005568B1ED865846719CE0BD3F2C611F13722A'
+    }
   };
 
   const SCREEN_DATA = {
     home: { title: 'Home Screen', subtitle: 'MovieboxLogo + Trending, Popular & Genre Discovery', desc: 'Displays the Moviebox vector mark, Trending Today, Popular Movies, Top-Rated Series, Popular Series, and horizontal Movie/TV genre chips that open paginated genre grids.' },
     detail: { title: 'Movie & Series Details', subtitle: 'Backdrop, Runtime, Seasons, Cast & Similar Titles', desc: 'Shows full-bleed backdrop art, TMDB rating, year, runtime, Play Now and Save actions, full cast horizontal strip, TV season/episode picker, and similar title recommendations.' },
     search: { title: 'Search Interface', subtitle: 'Debounced Multi-Search & Local Query History', desc: 'Searches TMDB films and TV series as you type with instant poster grid results powered by BoxWithConstraints for both phones and tablets, plus recent local search chips.' },
-    player: { title: 'Player Interface', subtitle: 'Hardened WebView + 6 Switchable Sources', desc: 'In-app WebView with ad-popup blocking, OpenSubtitles CC support, Picture-in-Picture (PiP), audio track switching, landscape fullscreen lock, and a 6-source decentralized mirror strip.' },
+    player: { title: 'Player Interface', subtitle: 'Hardened WebView + 12 Switchable Sources', desc: 'Fullscreen in-app WebView with ad-popup blocking, landscape lock, and a 12-source mirror strip. Subtitles and audio tracks come from whichever provider you pick, and Picture-in-Picture is not implemented.' },
     settings: { title: 'Settings & Developer Screen', subtitle: 'Default Mirror, Update Notifier & Local Privacy Controls', desc: 'Lets you pick your default mirror route, run Check for Updates for new signed APKs, clear watch history, recent searches, or favourites, and inspect developer info.' }
   };
 
@@ -90,7 +94,7 @@
     e.currentTarget.textContent = added ? '✓ Saved to Watchlist' : '♡ Save to Watchlist';
   });
 
-  /* ---------- Cinematic Preloader (0 -> 100%, ~3.8s) ---------- */
+  /* ---------- Cinematic Preloader (0 -> 100%, under 1s) ---------- */
   (() => {
     const preloader = document.getElementById('preloader');
     const fill = document.getElementById('preloader-fill');
@@ -125,7 +129,7 @@
       { at: 92, text: 'Ready' }
     ];
 
-    const DURATION = 2400;
+    const DURATION = 900;
     const start = performance.now();
     let lastShown = -1;
     let lastLabelIdx = 0;
@@ -307,39 +311,47 @@
   const shaResult = document.getElementById('sha-verify-result');
   const shaDropzone = document.getElementById('sha-dropzone');
 
-  async function verifyApkFile(file) {
+  async function verifyFile(file) {
     if (!file || !shaResult) return;
     shaResult.className = 'sha-verifier__result';
     shaDropzone?.classList.remove('is-match', 'is-mismatch');
     shaResult.textContent = `Hashing ${file.name}…`;
+    const isExe = /\.exe$/i.test(file.name);
+    const expected = isExe
+      ? String(APP_CONFIG.windows?.sha256 || '').toUpperCase()
+      : (shaEl?.textContent || APP_CONFIG.sha256).trim().toUpperCase();
+    const label = isExe ? 'Windows installer' : 'APK';
     try {
       const buf = await file.arrayBuffer();
       const digest = await crypto.subtle.digest('SHA-256', buf);
       const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-      const expected = (shaEl?.textContent || APP_CONFIG.sha256).trim().toUpperCase();
+      if (!expected) {
+        shaResult.textContent = `SHA-256: ${hex}`;
+        return;
+      }
       if (hex === expected) {
         shaResult.classList.add('is-match');
         shaDropzone?.classList.add('is-match');
-        shaResult.textContent = `Verified ✓ Matches official release (${hex.slice(0, 12)}…)`;
-        showToast('APK checksum verified ✓');
+        shaResult.textContent = `Verified ✓ ${label} matches the recorded release (${hex.slice(0, 12)}…)`;
+        showToast(`${label} checksum verified ✓`);
       } else {
         shaResult.classList.add('is-mismatch');
         shaDropzone?.classList.add('is-mismatch');
-        shaResult.textContent = `Mismatch ✕ Got ${hex.slice(0, 16)}…`;
-        showToast('APK checksum mismatch');
+        shaResult.textContent = `No match for the recorded ${label} checksum. Got ${hex.slice(0, 16)}…`;
+        showToast(`${label} checksum does not match`);
       }
     } catch {
       shaResult.textContent = 'Could not hash file in this browser.';
     }
   }
 
-  shaInput?.addEventListener('change', () => verifyApkFile(shaInput.files?.[0]));
+  shaInput?.addEventListener('change', () => verifyFile(shaInput.files?.[0]));
   if (shaDropzone) {
     ['dragenter', 'dragover'].forEach(ev => shaDropzone.addEventListener(ev, e => { e.preventDefault(); shaDropzone.classList.add('is-dragover'); }));
     ['dragleave', 'drop'].forEach(ev => shaDropzone.addEventListener(ev, e => { e.preventDefault(); shaDropzone.classList.remove('is-dragover'); }));
     shaDropzone.addEventListener('drop', e => {
       const file = e.dataTransfer?.files?.[0];
-      if (file) verifyApkFile(file);
+      if (file) verifyFile(file);
     });
   }
 
@@ -641,7 +653,7 @@
   const qrEl = document.getElementById('dl-qr');
   renderQrSvg(APP_CONFIG.directApkUrl, qrEl);
 
-  fetch('https://api.github.com/repos/arshhpersonal18/moviebox-app/releases/latest')
+  fetch('/api/release')
     .then(r => r.ok ? r.json() : null)
     .then(rel => {
       if (!rel?.tag_name) return;
@@ -680,8 +692,8 @@
   const reqCountEl = document.getElementById('tmdb-req-count');
 
   function tmdbFetch(path, params = {}) {
-    const qs = new URLSearchParams({ api_key: TMDB_KEY, language: 'en-US', ...params });
-    const url = `${TMDB_BASE}${path}?${qs.toString()}`;
+    const qs = new URLSearchParams({ path, language: 'en-US', ...params });
+    const url = `${TMDB_PROXY}?${qs.toString()}`;
     if (tmdbCache.has(url)) return tmdbCache.get(url);
     tmdbReqCount++;
     if (reqCountEl) reqCountEl.textContent = String(tmdbReqCount);
@@ -922,7 +934,7 @@
       const type = item.media_type || (item.first_air_date ? 'tv' : 'movie');
       const title = item.title || item.name || 'Untitled';
       const date = (item.release_date || item.first_air_date || '').slice(0, 4);
-      const rating = item.vote_average ? Number(item.vote_average).toFixed(1) : '—';
+      const rating = item.vote_average ? Number(item.vote_average).toFixed(1) : 'N/A';
       const p = item.poster_path;
       const src = p ? `${TMDB_IMG}/w342${p}` : FALLBACK_POSTER;
       const srcset = p ? `${TMDB_IMG}/w185${p} 185w, ${TMDB_IMG}/w342${p} 342w, ${TMDB_IMG}/w500${p} 500w` : '';
@@ -1055,7 +1067,7 @@
   function runSearch(q) {
     if (!searchGrid) return;
     if (!q || q.trim().length < 2) {
-      if (searchStatus) searchStatus.textContent = 'Showing popular picks — type any title above to search TMDB live.';
+      if (searchStatus) searchStatus.textContent = 'Showing popular picks · type any title above to search TMDB live.';
       tmdbFetch('/movie/popular').then(d => renderPosters(searchGrid, (d.results || []).slice(0, 6))).catch(() => {});
       return;
     }
@@ -1066,7 +1078,7 @@
       if (searchStatus) searchStatus.textContent = `${list.length} result(s) for “${q.trim()}”. Click any poster for details.`;
       renderPosters(searchGrid, list);
     }).catch(() => {
-      if (searchStatus) searchStatus.textContent = 'Search failed — please check your connection.';
+      if (searchStatus) searchStatus.textContent = 'Search failed · please check your connection.';
     });
   }
 

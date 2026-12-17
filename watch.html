@@ -5,11 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Moviebox — Cinematic Web Player</title>
-  <meta name="description" content="Moviebox Web Player — Stream movies and TV series free in your browser across 12 servers. No sign-in, no account, 100% local privacy." />
+  <title>Moviebox · Cinematic Web Player</title>
+  <meta name="description" content="Moviebox web player: stream movies and TV series in your browser across 12 sources. No sign-in, no account, history kept in your browser." />
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,9 +21,9 @@
 
   <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
     <p class="top-banner__text">
-      <span class="top-banner__pill">MOVIEBOX WEB</span>
-      12 streaming servers, TV episode drawer, zero sign-in, and 100% local history.
-      <a href="./">Get Android App</a>
+      <span class="top-banner__pill">WEB PLAYER</span>
+      12 streaming sources, TV episode drawer, no sign-in. History stays in this browser.
+      <a href="download.html">Get the native apps</a>
     </p>
     <button type="button" class="top-banner__close" id="top-banner-close" aria-label="Dismiss announcement">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -173,7 +172,7 @@
       <div class="player-info">
         <div class="player-info__head">
           <div>
-            <h1 class="serif" id="player-title">Loading…</h1>
+            <h2 class="serif" id="player-title">Loading…</h2>
             <p class="player-info__meta" id="player-meta"></p>
           </div>
           <div class="player-info__actions">
@@ -415,7 +414,7 @@
       </div>
     </div>
     <div class="wb-footer__bottom">
-      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>© 2026 Moviebox · Open Source by Arshit Gautam.</span>
       <span>Moviebox does not host any media files. Metadata provided by TMDB.</span>
     </div>
   </footer>

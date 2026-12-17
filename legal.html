@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Legal, DMCA &amp; Privacy — Moviebox</title>
+  <title>Legal, DMCA &amp; Privacy · Moviebox</title>
   <meta name="description" content="Moviebox DMCA Policy, Zero-Server Privacy Policy, Terms of Service, and Cookie &amp; Storage Preferences." />
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -51,7 +51,7 @@
         <span class="platform-card__tag">DMCA &amp; COPYRIGHT</span>
         <h2 class="serif">DMCA Policy &amp; Takedown Notice</h2>
         <p>Moviebox operates strictly as a metadata index and client-side embed aggregator. Moviebox does not host, upload, store, transcode, or distribute any video, audio, or subtitle files on any server.</p>
-        <p>All film and series metadata is retrieved directly from the public TMDB API, and playback is rendered via external third-party embed providers selected by the user.</p>
+        <p>All film and series metadata is retrieved from TMDB through Moviebox's serverless proxy, and playback is rendered via external third-party embed providers selected by the user.</p>
         <div>
           <button type="button" class="btn btn--ghost btn--small" id="copy-dmca">Copy DMCA Notice Template</button>
         </div>
@@ -60,7 +60,7 @@
       <article class="platform-card glass" id="privacy">
         <span class="platform-card__tag">ZERO-SERVER PRIVACY</span>
         <h2 class="serif">Privacy Policy</h2>
-        <p>Moviebox requires no sign-in, no account, and no email. Watchlist, Continue Watching, Default Server, and Theme preferences stay locally in your browser's <code>localStorage</code> (or <code>%APPDATA%\MovieboxJava\store.json</code> on PC).</p>
+        <p>Moviebox requires no sign-in, no account, and no email. Watchlist, Continue Watching, Default Server, and Theme preferences stay on your device: browser <code>localStorage</code> on the web, <code>%APPDATA%\MovieboxJava\store.json</code> on Windows, and <code>SharedPreferences</code> on Android. The website loads its two fonts from Google Fonts, catalogue data comes from TMDB, and the Android app checks GitHub Releases for updates. No first-party server receives your watch history.</p>
         <div>
           <button type="button" class="btn btn--primary btn--small" id="clear-local">Clear All Browser Data</button>
         </div>
@@ -113,7 +113,7 @@
       </div>
     </div>
     <div class="footer-enhanced__bottom">
-      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>© 2026 Moviebox · Open Source by Arshit Gautam.</span>
       <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
     </div>
   </footer>

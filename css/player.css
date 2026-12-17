@@ -473,7 +473,7 @@ body.is-theater .player-stage { height: min(76dvh, 780px); }
 .srv-pill__name { font-weight: 600; }
 .srv-pill__badge { font-size: 11px; color: var(--cyan); }
 
-.player-info__head h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; }
+  .player-info__head h1, .player-info__head h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; }
 .player-info__meta { font-size: 13px; color: var(--dim); margin-top: 2px; }
 .player-info__overview { color: var(--dim); max-width: 72ch; font-size: 13.5px; }
 .player-cast { display: flex; flex-wrap: wrap; gap: 6px; }

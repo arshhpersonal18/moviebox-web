@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Download Moviebox — Windows PC, Android &amp; Web Player</title>
+  <title>Download Moviebox · Windows PC, Android &amp; Web Player</title>
   <meta name="description" content="Download Moviebox for Windows PC (MovieboxInstaller.exe) and Android (APK), or stream instantly in the Web Player. 100% free and open source." />
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -43,59 +43,77 @@
   <main id="main">
     <section class="page-hero">
       <h1 class="serif">Moviebox on <em>every</em> screen.</h1>
-      <p>Choose your platform: install the native Windows PC client with a single installer, sideload the open-source Android APK, or stream instantly in your browser.</p>
+      <p>Install the native app for Android or Windows, or open the web player with no install. Every client uses the same TMDB catalogue and the same 12 streaming sources.</p>
     </section>
 
     <section class="page-wrap">
       <div class="platform-grid">
         <article class="platform-card glass" id="pc">
-          <span class="platform-card__tag">WINDOWS 10 / 11 (64-BIT)</span>
-          <h2 class="serif">Moviebox Desktop (Java PC)</h2>
-          <p>A dedicated Windows desktop client with a Netflix-grade dark cinema UI, embedded Java 21 runtime, System Tray integration, and 12 streaming servers. Zero sign-in.</p>
+          <span class="platform-card__tag">WINDOWS 10 / 11 · 64-BIT</span>
+          <h2 class="serif">Moviebox for Windows</h2>
+          <p>A desktop client in Java 21 with a bundled runtime, system tray controls and a local store. No Java install is needed, and there is no sign-in.</p>
           <div class="platform-card__specs">
             <div><span>Version</span><strong>v1.0.0</strong></div>
-            <div><span>Installer</span><strong>MovieboxInstaller.exe (~53 MB)</strong></div>
-            <div><span>Runtime</span><strong>Java 21 Bundled (No setup needed)</strong></div>
-            <div><span>Source</span><strong>100% Open Source (MIT)</strong></div>
+            <div><span>Installer</span><strong>MovieboxInstaller.exe · ~53 MB</strong></div>
+            <div><span>Runtime</span><strong>Java 21 bundled</strong></div>
+            <div><span>Install path</span><strong>%LocalAppData%\Programs\Moviebox</strong></div>
+            <div><span>Local store</span><strong>%APPDATA%\MovieboxJava\store.json</strong></div>
+            <div><span>Streaming sources</span><strong>12</strong></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn--primary" href="https://github.com/arshhpersonal18/moviebox-pc/releases/latest/download/MovieboxInstaller.exe" target="_blank" rel="noopener">Download PC Installer (.exe)</a>
-            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">View PC Source</a>
+            <a class="btn btn--primary" href="https://github.com/arshhpersonal18/moviebox-pc/releases/latest/download/MovieboxInstaller.exe" target="_blank" rel="noopener">Download Windows installer</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">View source</a>
+          </div>
+          <div class="checksum-row">
+            <span>SHA-256 (v1.0.0 build)</span>
+            <code class="mono">0112B036A57060ABDDC44E608C005568B1ED865846719CE0BD3F2C611F13722A</code>
+            <button class="btn btn--ghost btn--small" type="button" data-copy="0112B036A57060ABDDC44E608C005568B1ED865846719CE0BD3F2C611F13722A">Copy</button>
           </div>
         </article>
 
         <article class="platform-card glass" id="android">
-          <span class="platform-card__tag">ANDROID 8.0+ (API 26+)</span>
-          <h2 class="serif">Moviebox Android</h2>
-          <p>Native Kotlin &amp; Jetpack Compose mobile client with hardened WebView ad-blocking, Picture-in-Picture, landscape lock, and local-only SharedPreferences storage.</p>
+          <span class="platform-card__tag">ANDROID 8.0+ · API 26+</span>
+          <h2 class="serif">Moviebox for Android</h2>
+          <p>Native Kotlin and Jetpack Compose client with a hardened playback WebView, ad-popup blocking, landscape lock and local-only storage. Built for phones and tablets.</p>
           <div class="platform-card__specs">
             <div><span>Version</span><strong>v2.0.1</strong></div>
-            <div><span>Package</span><strong>app-release.apk (11.45 MB)</strong></div>
+            <div><span>Package</span><strong>app-release.apk · 11.45 MB</strong></div>
             <div><span>Architectures</span><strong>arm64-v8a · armeabi-v7a · x86_64</strong></div>
-            <div><span>Source</span><strong>100% Open Source</strong></div>
+            <div><span>Permission</span><strong>INTERNET only</strong></div>
+            <div><span>Storage</span><strong>SharedPreferences (local)</strong></div>
+            <div><span>Streaming sources</span><strong>12</strong></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn--primary" href="https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.0.1/app-release.apk" target="_blank" rel="noopener">Download Android APK</a>
-            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View Android Source</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View source</a>
+          </div>
+          <div class="checksum-row">
+            <span>SHA-256 (v2.0.1)</span>
+            <code class="mono">D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164</code>
+            <button class="btn btn--ghost btn--small" type="button" data-copy="D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164">Copy</button>
           </div>
         </article>
 
         <article class="platform-card glass" id="web">
-          <span class="platform-card__tag">ANY BROWSER · ZERO INSTALL</span>
-          <h2 class="serif">Moviebox Web Player</h2>
-          <p>Instant browser streaming with a floating glass UI, natural-language TMDB discovery, poster scanning effects, 12 servers, and local Continue Watching.</p>
+          <span class="platform-card__tag">ANY MODERN BROWSER · NO INSTALL</span>
+          <h2 class="serif">Moviebox web player</h2>
+          <p>Open the catalogue in a browser tab. Choose from 12 streaming sources, keep a watchlist and continue-watching progress in localStorage. No account, no install.</p>
           <div class="platform-card__specs">
-            <div><span>Servers</span><strong>12 Switchable Sources</strong></div>
-            <div><span>Account</span><strong>None Required</strong></div>
-            <div><span>Storage</span><strong>100% Browser localStorage</strong></div>
-            <div><span>Source</span><strong>100% Open Source</strong></div>
+            <div><span>Install</span><strong>None</strong></div>
+            <div><span>Streaming sources</span><strong>12</strong></div>
+            <div><span>Local storage</span><strong>Browser localStorage</strong></div>
+            <div><span>Account</span><strong>Not required</strong></div>
+            <div><span>Offline viewing</span><strong>Not supported</strong></div>
+            <div><span>Picture-in-Picture</span><strong>Browser-dependent</strong></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn--primary" href="watch.html">Launch Web Player</a>
-            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">View Web Source</a>
+            <a class="btn btn--primary" href="watch.html">Open web player</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">View source</a>
           </div>
         </article>
       </div>
+
+      <p class="download-note">Verify any download on the <a href="./#download">home page checksum tool</a>. It runs locally in your browser and never uploads the file.</p>
     </section>
   </main>
 
@@ -128,7 +146,7 @@
       </div>
     </div>
     <div class="footer-enhanced__bottom">
-      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>© 2026 Moviebox · Open Source by Arshit Gautam.</span>
       <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
     </div>
   </footer>
@@ -140,6 +158,14 @@
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       localStorage.setItem('mb_theme', next);
+    });
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.copy);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
     });
   </script>
 </body>

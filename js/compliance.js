@@ -99,15 +99,15 @@
         <div class="legal-doc__box">
           <h3>What Stays Locally on Your Device</h3>
           <ul>
-            <li><code>mb_watchlist</code> — Titles you save to your Watchlist.</li>
-            <li><code>mb_continue_v1</code> — Your last-watched movies, TV seasons, and episodes.</li>
-            <li><code>mb_default_server</code> — Your preferred embed server.</li>
-            <li><code>mb_cookie_consent_v1</code> &amp; <code>mb_theme</code> — Your consent and display preferences.</li>
+            <li><code>mb_watchlist</code> · Titles you save to your Watchlist.</li>
+            <li><code>mb_continue_v1</code> · Your last-watched movies, TV seasons, and episodes.</li>
+            <li><code>mb_default_server</code> · Your preferred embed server.</li>
+            <li><code>mb_cookie_consent_v1</code> &amp; <code>mb_theme</code> · Your consent and display preferences.</li>
           </ul>
         </div>
         <div class="legal-doc__box">
           <h3>Third-Party Connections</h3>
-          <p>When you browse or stream, your browser connects directly to <strong>api.themoviedb.org</strong> / <strong>image.tmdb.org</strong> for metadata and posters, and to whichever third-party embed provider you select in the player. Those external providers are governed by their own privacy policies.</p>
+          <p>When you browse or stream, your browser requests catalogue data and posters through Moviebox's serverless proxy, which forwards metadata lookups to <strong>TMDB</strong> and loads artwork from <strong>image.tmdb.org</strong>. Playback loads from whichever third-party embed provider you select in the player. Those external providers are governed by their own privacy policies.</p>
           <div class="legal-doc__actions">
             <button type="button" class="btn btn--primary btn--small" id="legal-clear-data">Clear All Local Data</button>
           </div>

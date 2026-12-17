@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Features &amp; Architecture — Moviebox</title>
+  <title>Features &amp; Architecture · Moviebox</title>
   <meta name="description" content="Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy." />
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -42,8 +42,8 @@
 
   <main id="main">
     <section class="page-hero">
-      <h1 class="serif">Built to be <em>faster</em> than streaming apps.</h1>
-      <p>Every Moviebox client shares the same 12-server embed architecture, live TMDB metadata, and strict zero-account privacy guarantee.</p>
+      <h1 class="serif">One catalogue, <em>three clients.</em></h1>
+      <p>Android, Windows and the browser share the same 12-source embed architecture, live TMDB metadata and zero-account privacy model. Here is where they differ.</p>
     </section>
 
     <section class="page-wrap">
@@ -52,55 +52,103 @@
           <thead>
             <tr>
               <th>Capability</th>
-              <th>Web Player</th>
-              <th>Windows PC (.exe)</th>
-              <th>Android (APK)</th>
+              <th>Web player</th>
+              <th>Windows client</th>
+              <th>Android app</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Sign-In / Account Required</td>
+              <td>Sign-in or account required</td>
               <td class="compare-yes">Never</td>
               <td class="compare-yes">Never</td>
               <td class="compare-yes">Never</td>
             </tr>
             <tr>
-              <td>Streaming Servers</td>
-              <td>12 Switchable Sources</td>
-              <td>12 Switchable Sources</td>
-              <td>12 Switchable Sources</td>
+              <td>Streaming sources</td>
+              <td>12 switchable</td>
+              <td>12 switchable</td>
+              <td>12 switchable</td>
             </tr>
             <tr>
-              <td>Continue Watching &amp; Watchlist</td>
+              <td>Catalogue metadata</td>
+              <td>TMDB (live)</td>
+              <td>TMDB (live)</td>
+              <td>TMDB (live)</td>
+            </tr>
+            <tr>
+              <td>Watchlist, history and progress</td>
               <td>Browser localStorage</td>
               <td>%APPDATA%\MovieboxJava\store.json</td>
-              <td>Android SharedPreferences</td>
+              <td>SharedPreferences</td>
             </tr>
             <tr>
-              <td>Natural-Language Discovery</td>
-              <td class="compare-yes">Included</td>
-              <td>Instant Search (Ctrl+K)</td>
-              <td>Debounced Multi-Search</td>
+              <td>Search</td>
+              <td>Instant TMDB search</td>
+              <td>Instant search</td>
+              <td>Debounced multi-search</td>
             </tr>
             <tr>
-              <td>TV Season &amp; Episode Drawer</td>
-              <td class="compare-yes">Included + Next/Prev</td>
-              <td class="compare-yes">Included + Next/Prev</td>
-              <td class="compare-yes">Included</td>
+              <td>TV season and episode selection</td>
+              <td>Included</td>
+              <td>Included</td>
+              <td>Included</td>
             </tr>
             <tr>
-              <td>System Tray &amp; App Mode</td>
-              <td>Browser Tab / Fullscreen</td>
-              <td class="compare-yes">Dedicated Window + Tray</td>
+              <td>Subtitles and closed captions</td>
+              <td class="compare-partial">From source</td>
+              <td class="compare-partial">From source</td>
+              <td class="compare-partial">From source</td>
+            </tr>
+            <tr>
+              <td>Audio track switching</td>
+              <td class="compare-partial">From source</td>
+              <td class="compare-partial">From source</td>
+              <td class="compare-partial">From source</td>
+            </tr>
+            <tr>
               <td>Picture-in-Picture</td>
+              <td class="compare-partial">Browser-dependent</td>
+              <td class="compare-no">Not supported</td>
+              <td class="compare-no">Not supported</td>
+            </tr>
+            <tr>
+              <td>Offline video downloads</td>
+              <td class="compare-no">Not supported</td>
+              <td class="compare-no">Not supported</td>
+              <td class="compare-no">Not supported</td>
+            </tr>
+            <tr>
+              <td>Chromecast / Android TV</td>
+              <td class="compare-no">Not supported</td>
+              <td class="compare-no">Not supported</td>
+              <td class="compare-no">Not supported</td>
+            </tr>
+            <tr>
+              <td>App updates</td>
+              <td class="compare-no">Reload the page</td>
+              <td class="compare-no">Manual download</td>
+              <td class="compare-yes">GitHub release check</td>
+            </tr>
+            <tr>
+              <td>Dedicated app window and system tray</td>
+              <td class="compare-no">Browser tab</td>
+              <td class="compare-yes">Included</td>
+              <td class="compare-no">Mobile app</td>
+            </tr>
+            <tr>
+              <td>Fullscreen orientation lock</td>
+              <td class="compare-no">Browser-dependent</td>
+              <td class="compare-unknown">Not verified</td>
+              <td class="compare-yes">Landscape</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <section style="display:grid;gap:14px">
-        <h2 class="serif" style="font-size:2rem">12-Server Redundancy Matrix</h2>
-        <p style="color:var(--dim);max-width:65ch">If one embed provider buffers or goes offline, Moviebox lets you switch servers mid-movie or mid-episode without losing your place.</p>
+        <h2 class="serif" style="font-size:2rem">12-source redundancy matrix</h2>
+        <p style="color:var(--dim);max-width:65ch">If one embed provider buffers or goes offline, Moviebox lets you switch sources mid-film or mid-episode without losing your place.</p>
         <div class="server-matrix" id="server-matrix"></div>
       </section>
     </section>
@@ -135,7 +183,7 @@
       </div>
     </div>
     <div class="footer-enhanced__bottom">
-      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>© 2026 Moviebox · Open Source by Arshit Gautam.</span>
       <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
     </div>
   </footer>
