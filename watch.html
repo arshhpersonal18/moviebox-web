@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Moviebox — Cinematic Web Player</title>
+  <meta name="description" content="Moviebox Web Player — Stream movies and TV series free in your browser across 12 servers. No sign-in, no account, 100% local privacy." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/player.css" />
+</head>
+
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
+    <p class="top-banner__text">
+      <span class="top-banner__pill">MOVIEBOX WEB</span>
+      12 streaming servers, TV episode drawer, zero sign-in, and 100% local history.
+      <a href="./">Get Android App</a>
+    </p>
+    <button type="button" class="top-banner__close" id="top-banner-close" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="wb-header" id="wb-header">
+    <div class="wb-header__left">
+      <a class="wb-brand" href="watch.html" aria-label="Moviebox Web Player Home">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+        <span>Moviebox</span>
+      </a>
+      <nav class="wb-nav" aria-label="Player Navigation">
+        <button type="button" class="wb-nav__btn is-active" id="wb-nav-browse">Discover</button>
+        <button type="button" class="wb-nav__btn" id="wb-nav-movies">Movies</button>
+        <button type="button" class="wb-nav__btn" id="wb-nav-tv">Series</button>
+        <button type="button" class="wb-nav__btn" id="wb-nav-watchlist">
+          Watchlist <span id="watchlist-count" class="wb-count">0</span>
+        </button>
+        <a class="wb-nav__link" href="features.html">Features</a>
+        <a class="wb-nav__link" href="download.html">Download</a>
+        <a class="wb-nav__link" href="./">Home</a>
+      </nav>
+    </div>
+
+    <div class="wb-header__right">
+      <button type="button" class="wb-search-trigger" id="wb-search-open" aria-label="Open Smart Search and Discovery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <span>Search or describe a mood…</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+      <button type="button" class="wb-icon-btn" id="wb-theme-btn" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+      <button type="button" class="wb-burger" id="wb-mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Compact Drawer -->
+  <div class="wb-mobile-nav glass" id="wb-mobile-nav" hidden>
+    <button type="button" data-m-nav="browse">Discover</button>
+    <button type="button" data-m-nav="movies">Movies</button>
+    <button type="button" data-m-nav="tv">Series</button>
+    <button type="button" data-m-nav="watchlist">Watchlist</button>
+    <button type="button" data-m-nav="search">Smart Search</button>
+    <a href="features.html">Features</a>
+    <a href="download.html">Download (PC &amp; Android)</a>
+    <a href="legal.html">Legal &amp; DMCA</a>
+    <a href="./">Home</a>
+  </div>
+
+  <!-- Expandable Glass Smart Search & Natural-Language Discovery Overlay -->
+  <dialog class="search-modal" id="search-modal" aria-label="Smart Search and Natural Language Discovery">
+    <div class="search-modal__box glass">
+      <div class="search-modal__top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="wb-search-input" placeholder="Search titles, or try “mind-blowing plot twists”, “similar to Interstellar”…" autocomplete="off" />
+        <button type="button" class="modal__close" id="search-modal-close" aria-label="Close search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="search-modal__filters">
+        <div class="filter-pills" id="search-type-pills" role="group" aria-label="Type filter">
+          <button type="button" class="filter-pill is-active" data-s-type="all">All</button>
+          <button type="button" class="filter-pill" data-s-type="movie">Films</button>
+          <button type="button" class="filter-pill" data-s-type="tv">Series</button>
+        </div>
+        <div class="search-prompts" id="search-prompts" aria-label="Natural language discovery prompts">
+          <button type="button" class="prompt-chip" data-prompt="Movies with mind-blowing plot twists">Mind-blowing plot twists</button>
+          <button type="button" class="prompt-chip" data-prompt="Something similar to Interstellar">Similar to Interstellar</button>
+          <button type="button" class="prompt-chip" data-prompt="A suspenseful series for tonight">Suspenseful series tonight</button>
+          <button type="button" class="prompt-chip" data-prompt="Movies with excellent cinematography">Stunning cinematography</button>
+        </div>
+      </div>
+
+      <div class="search-modal__recent" id="search-recent" hidden></div>
+      <p class="search-modal__intent" id="search-intent" hidden></p>
+      <div class="search-modal__results" id="search-results"></div>
+    </div>
+  </dialog>
+
+  <main class="wb-main" id="wb-main">
+    <!-- Dedicated Watch Player Stage -->
+    <section class="player-view" id="player-view" aria-label="Moviebox Stream Player" hidden>
+      <div class="player-bar">
+        <div class="player-bar__left">
+          <button type="button" class="btn btn--ghost btn--xs" id="player-back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Back
+          </button>
+          <span class="player-ep-badge" id="player-ep-badge" hidden>S1 · E1</span>
+        </div>
+        <div class="player-bar__controls">
+          <button type="button" class="btn btn--ghost btn--xs" id="player-prev-ep" hidden title="Previous episode (P)">Prev Ep</button>
+          <button type="button" class="btn btn--ghost btn--xs" id="player-next-ep" hidden title="Next episode (N)">Next Ep</button>
+          <button type="button" class="btn btn--ghost btn--xs" id="player-episodes-toggle" hidden title="Toggle episodes (E)">Episodes</button>
+          <button type="button" class="btn btn--ghost btn--xs player-shield" id="player-shield-btn" aria-pressed="false" title="Optional strict sandbox (keep OFF if a server asks to disable sandbox)">
+            <span class="shield-dot" aria-hidden="true"></span>
+            <span id="player-shield-label">Sandbox: OFF</span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--xs" id="player-theater-btn" aria-pressed="false" title="Theater mode (T)">Theater</button>
+          <button type="button" class="btn btn--primary btn--xs" id="player-fullscreen-btn" title="Fullscreen (F)">Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="player-workspace">
+        <div class="player-stage" id="player-stage">
+          <div class="player-loading" id="player-loading" aria-hidden="true">
+            <span class="player-spinner"></span>
+            <span>Connecting to stream…</span>
+          </div>
+          <iframe id="player-iframe" title="Moviebox Stream Player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+        </div>
+
+        <aside class="player-episodes" id="player-episodes-panel" aria-label="Seasons and Episodes" hidden>
+          <div class="player-episodes__head">
+            <select id="player-season-select" aria-label="Select Season"></select>
+          </div>
+          <div class="player-episodes__list" id="player-episode-list"></div>
+        </aside>
+      </div>
+
+      <div class="player-servers-bar">
+        <div class="player-servers-bar__head">
+          <span class="player-servers-bar__title">Servers (12 Sources)</span>
+          <div class="player-servers-bar__actions">
+            <button type="button" class="btn btn--ghost btn--xs" id="player-reload-btn">Reload</button>
+            <button type="button" class="btn btn--ghost btn--xs" id="player-set-default">Set Default</button>
+          </div>
+        </div>
+        <div class="player-servers" id="player-servers"></div>
+      </div>
+
+      <div class="player-info">
+        <div class="player-info__head">
+          <div>
+            <h1 class="serif" id="player-title">Loading…</h1>
+            <p class="player-info__meta" id="player-meta"></p>
+          </div>
+          <div class="player-info__actions">
+            <button type="button" class="btn btn--ghost btn--xs" id="player-wl-btn">Save</button>
+            <button type="button" class="btn btn--ghost btn--xs" id="player-share-btn">Share Link</button>
+          </div>
+        </div>
+        <p class="player-info__overview" id="player-overview"></p>
+        <div class="player-cast" id="player-cast"></div>
+        <div class="player-similar-wrap">
+          <h2>More Like This</h2>
+          <div class="player-similar" id="player-similar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic Browse Experience -->
+    <div class="wb-browse" id="wb-browse">
+      <!-- Featured Hero Section -->
+      <section class="cine-hero" id="cine-hero" aria-label="Featured Titles">
+        <div class="cine-hero__media" id="cine-hero-media"></div>
+        <div class="cine-hero__scrim" aria-hidden="true"></div>
+        <div class="cine-hero__vignette" aria-hidden="true"></div>
+
+        <div class="cine-hero__inner">
+          <div class="cine-hero__content" id="cine-hero-content">
+            <div class="cine-hero__meta" id="cine-hero-meta"></div>
+            <h1 class="cine-hero__title serif" id="cine-hero-title">Loading Cinema…</h1>
+            <p class="cine-hero__overview" id="cine-hero-overview"></p>
+            <div class="cine-hero__actions">
+              <button type="button" class="btn btn--primary btn--hero" id="hero-watch-btn" data-magnetic>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                Watch Now
+              </button>
+              <button type="button" class="btn btn--ghost btn--hero" id="hero-info-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+                More Info
+              </button>
+              <button type="button" class="btn-heart" id="hero-save-btn" aria-label="Save to Watchlist" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cine-hero__nav">
+            <div class="cine-hero__dots" id="cine-hero-dots" role="tablist" aria-label="Featured slides"></div>
+            <div class="cine-hero__arrows">
+              <button type="button" class="cine-arrow" id="hero-prev" aria-label="Previous featured title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="cine-arrow" id="hero-next" aria-label="Next featured title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtered View (Movies / Series) -->
+      <section class="cine-section cine-catalog-sec" id="wb-catalog-sec" hidden>
+        <div class="cine-section__head">
+          <h2 class="cine-section__title serif" id="wb-catalog-title">Films</h2>
+          <div class="filter-pills" id="catalog-genres"></div>
+        </div>
+        <div class="cine-grid" id="wb-catalog-grid"></div>
+        <div class="wb-more-wrap">
+          <button type="button" class="btn btn--ghost" id="wb-catalog-more">Load More</button>
+        </div>
+      </section>
+
+      <!-- Editorial Rails -->
+      <div class="cine-rails" id="cine-rails">
+        <section class="cine-section continue-sec" id="continue-watching" hidden>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Continue <em>Watching</em></h2>
+          </div>
+          <div class="continue-strip" id="continue-strip"></div>
+        </section>
+
+        <section class="cine-section" id="sec-recommended" data-reveal hidden>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif" id="recommended-title">Recommended <em>For You</em></h2>
+            <div class="rail-controls">
+              <button type="button" class="rail-btn" data-rail-prev="rail-recommended" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next="rail-recommended" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cine-rail" id="rail-recommended"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Trending <em>Now</em></h2>
+            <div class="rail-controls">
+              <button type="button" class="rail-btn" data-rail-prev="rail-trending" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next="rail-trending" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cine-rail cine-rail--large" id="rail-trending"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Popular <em>Movies</em></h2>
+            <div class="rail-controls">
+              <button type="button" class="rail-btn" data-rail-prev="rail-movies" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next="rail-movies" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cine-rail" id="rail-movies"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Popular <em>TV Shows</em></h2>
+            <div class="rail-controls">
+              <button type="button" class="rail-btn" data-rail-prev="rail-tv" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next="rail-tv" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cine-rail" id="rail-tv"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Top <em>Rated</em></h2>
+            <div class="rail-controls">
+              <button type="button" class="rail-btn" data-rail-prev="rail-top" aria-label="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next="rail-top" aria-label="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cine-rail cine-rail--ranked" id="rail-top"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Genre <em>Collections</em></h2>
+            <div class="filter-pills" id="home-genre-pills"></div>
+          </div>
+          <div class="cine-rail" id="rail-genre"></div>
+        </section>
+
+        <section class="cine-section" data-reveal>
+          <div class="cine-section__head">
+            <h2 class="cine-section__title serif">Upcoming <em>Releases</em></h2>
+          </div>
+          <div class="cine-grid" id="grid-upcoming"></div>
+          <div class="wb-more-wrap">
+            <button type="button" class="btn btn--ghost" id="wb-load-more">Load More Releases</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <aside class="drawer glass" id="watchlist-drawer" popover="manual" aria-label="Saved Watchlist">
+    <div class="drawer__head">
+      <div>
+        <h2 class="serif">Saved Watchlist</h2>
+        <p class="drawer__sub">Stored locally in your browser</p>
+      </div>
+      <button class="modal__close" type="button" id="watchlist-close" aria-label="Close watchlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="watchlist-items"></div>
+    <div class="drawer__foot">
+      <button class="btn btn--primary btn--xs" type="button" id="watchlist-share">Copy Share URL</button>
+      <button class="btn btn--ghost btn--xs" type="button" id="watchlist-clear">Clear</button>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__box glass">
+      <button class="modal__close" type="button" data-close-modal aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <div class="cookie-banner glass is-hidden" id="cookie-banner" role="dialog" aria-label="Cookie and local storage preferences" hidden>
+    <div class="cookie-banner__copy">
+      <strong>Local Storage &amp; Cookies</strong>
+      <p>Zero tracking cookies and no sign-in. Local storage is used only for Watchlist, Continue Watching, and theme. <a href="#" data-legal="privacy">Privacy</a> · <a href="#" data-legal="dmca">DMCA</a></p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--ghost btn--xs" id="cookie-manage">Manage</button>
+      <button type="button" class="btn btn--ghost btn--xs" id="cookie-essential">Essential Only</button>
+      <button type="button" class="btn btn--primary btn--xs" id="cookie-accept">Accept All</button>
+    </div>
+  </div>
+
+  <footer class="wb-footer">
+    <div class="wb-footer__top">
+      <div class="wb-footer__col">
+        <strong style="font-family:var(--font-serif);font-size:1.9rem;color:var(--paper);line-height:1">Moviebox</strong>
+        <p>Free, open-source cinema across Web, Windows PC, and Android. Zero sign-in, 12 servers, and 100% local privacy.</p>
+      </div>
+      <div class="wb-footer__col">
+        <h3>Platforms</h3>
+        <a href="./">Home</a>
+        <a href="download.html#pc">Windows PC (.exe)</a>
+        <a href="download.html#android">Android (APK)</a>
+        <a href="features.html">Features &amp; Servers</a>
+      </div>
+      <div class="wb-footer__col">
+        <h3>Legal &amp; Trust</h3>
+        <a href="legal.html#dmca">DMCA Notice</a>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <button type="button" data-legal="cookies">Cookie Preferences</button>
+      </div>
+      <div class="wb-footer__col">
+        <h3>Open Source</h3>
+        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+      </div>
+    </div>
+    <div class="wb-footer__bottom">
+      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>Moviebox does not host any media files. Metadata provided by TMDB.</span>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="js/servers.js" defer></script>
+  <script src="js/compliance.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/watch-app.js" defer></script>
+</body>
+
+</html>

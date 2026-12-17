@@ -125,6 +125,15 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
 
+  <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
+    <p class="top-banner__text">
+      <span class="top-banner__pill">WEB PLAYER LIVE</span>
+      Watch free in your browser — 12 streaming servers, TV episode drawer &amp; zero sign-in.
+      <a href="watch.html">Open Web Player</a>
+    </p>
+    <button type="button" class="top-banner__close" id="top-banner-close" aria-label="Dismiss announcement">✕</button>
+  </div>
+
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top" aria-label="Moviebox home">
       <span class="nav__mark" aria-hidden="true">
@@ -137,9 +146,10 @@
       <span class="nav__word">Moviebox</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#programme">Programme</a>
-      <a href="#showcase">App</a>
-      <a href="#download">Download</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="legal.html">Legal</a>
     </nav>
     <div class="nav__actions">
       <div class="tools-wrap">
@@ -155,11 +165,13 @@
           <a role="menuitem" href="#search-demo">Search Demo</a>
           <a role="menuitem" href="#features">Features</a>
           <a role="menuitem" href="#install">Install Guide</a>
-          <a role="menuitem" href="#privacy">Privacy</a>
+          <button type="button" role="menuitem" data-legal="dmca">DMCA Notice</button>
+          <button type="button" role="menuitem" data-legal="privacy">Privacy Policy</button>
+          <button type="button" role="menuitem" data-legal="cookies">Cookie Preferences</button>
           <a role="menuitem" href="#faq">FAQ</a>
         </div>
       </div>
-      <a class="btn btn--small nav__cta" href="#download" data-magnetic data-cursor="cta">Get the app</a>
+      <a class="btn btn--small nav__cta" href="watch.html" data-magnetic data-cursor="cta">Watch Now</a>
       <button class="burger" id="burger" type="button" commandfor="menu" command="toggle-popover" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <span></span><span></span>
       </button>
@@ -207,15 +219,11 @@
         <p class="hero__sub serif" data-hero>An entire cinema in your pocket — browse it, search it, play it. No
           account. No subscription. No ceremony.</p>
         <div class="hero__cta" data-hero>
-          <a class="btn btn--primary" href="#download" data-magnetic data-cursor="cta">
-            Download for Android
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5" />
-              <path d="M5 19.5h14" />
-            </svg>
+          <a class="btn btn--primary" href="watch.html" data-magnetic data-cursor="cta">
+            ▶ Open Web Player
           </a>
-          <a class="btn btn--ghost" href="#showcase">Preview the app</a>
+          <a class="btn btn--ghost" href="download.html#pc">Windows PC (.exe)</a>
+          <a class="btn btn--ghost" href="download.html#android">Android APK</a>
         </div>
         <p class="hero__meta" data-hero>Android 8.0+ · Open Source Kotlin · Free forever · Press <kbd>Ctrl</kbd>+<kbd>K</kbd></p>
         <div class="hero__status" data-hero>
@@ -268,9 +276,9 @@
           <p class="spotlight__lede" id="spotlight-overview">Browse thousands of live films and series with multi-source redundancy, OpenSubtitles support, and zero sign-ups — ready to stream in the Moviebox Android app.</p>
           <div class="spotlight__meta" id="spotlight-meta">Live TMDB Spotlight · Updated Daily</div>
           <div class="spotlight__actions">
-            <button class="btn btn--primary" type="button" id="spotlight-inspect" data-magnetic data-cursor="cta">Inspect Title</button>
+            <button class="btn btn--primary" type="button" id="spotlight-watch" data-magnetic data-cursor="cta">▶ Watch Now</button>
+            <button class="btn btn--ghost" type="button" id="spotlight-inspect">Inspect Title</button>
             <button class="btn btn--ghost" type="button" id="spotlight-save">♡ Save to Watchlist</button>
-            <a class="btn btn--ghost" href="#download">Get Moviebox APK</a>
           </div>
         </div>
       </div>
@@ -1010,35 +1018,53 @@
     <span>↑</span>
   </button>
 
-  <footer class="footer">
-    <div class="footer__top">
-      <p class="footer__word serif" aria-hidden="true">Moviebox</p>
-      <div class="footer__cols">
-        <nav aria-label="Footer">
-          <h3>On this page</h3>
-          <a href="#showcase">App Showcase</a>
-          <a href="#programme">The Programme</a>
-          <a href="#search-demo">Search Demo</a>
-          <a href="#download">Download</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <nav aria-label="Elsewhere">
-          <h3>Elsewhere</h3>
-          <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">App Repo — GitHub</a>
-          <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo — GitHub</a>
-          <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Instagram — @arshhispro</a>
-          <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Portfolio — arshit-gautam.de5.net</a>
-        </nav>
+  <footer class="footer-enhanced">
+    <div class="footer-enhanced__grid">
+      <div class="footer-enhanced__brand">
+        <p class="footer-enhanced__word serif">Moviebox</p>
+        <p>Free, open-source cinema across Web, Windows PC, and Android. No accounts, no subscriptions, and zero server-side tracking.</p>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Platforms</h3>
+        <a href="watch.html">Web Player</a>
+        <a href="download.html#pc">Windows PC (.exe)</a>
+        <a href="download.html#android">Android (APK)</a>
+        <a href="features.html">Features &amp; Architecture</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Legal &amp; Trust</h3>
+        <a href="legal.html#dmca">DMCA Notice</a>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <a href="legal.html#cookies">Cookie Preferences</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Open Source</h3>
+        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+        <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
       </div>
     </div>
-    <div class="footer__base">
-      <p>© <time datetime="2026">2026</time> Moviebox — made by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</p>
-      <p class="footer__tmdb">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <div class="footer-enhanced__bottom">
+      <span>© <time datetime="2026">2026</time> Moviebox — Open Source by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</span>
+      <span>Moviebox does not host any media files. Uses the TMDB API (not endorsed or certified by TMDB).</span>
     </div>
-    <p class="footer__legal">Moviebox does not host, upload, or store any media files on its servers. All content is pulled from freely available third-party services. TMDB metadata is used under fair use and TMDB API terms.</p>
   </footer>
 
+  <div class="cookie-banner glass is-hidden" id="cookie-banner" role="dialog" aria-label="Cookie and local storage preferences" hidden>
+    <div class="cookie-banner__copy">
+      <strong>Local Storage &amp; Cookies</strong>
+      <p>Moviebox uses zero tracking cookies and requires no sign-in. We use local browser storage only for your Watchlist, Continue Watching, and theme. <a href="#" data-legal="privacy">Privacy Policy</a> · <a href="#" data-legal="dmca">DMCA</a></p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--ghost btn--small" id="cookie-manage">Manage</button>
+      <button type="button" class="btn btn--ghost btn--small" id="cookie-essential">Essential Only</button>
+      <button type="button" class="btn btn--primary btn--small" id="cookie-accept">Accept All</button>
+    </div>
+  </div>
+
+  <script src="js/compliance.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 

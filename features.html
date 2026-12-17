@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Features &amp; Architecture — Moviebox</title>
+  <meta name="description" content="Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="./" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html" style="color:var(--cyan)">Features</a>
+      <a href="download.html">Download</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      <a class="btn btn--small nav__cta" href="watch.html">Watch Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <h1 class="serif">Built to be <em>faster</em> than streaming apps.</h1>
+      <p>Every Moviebox client shares the same 12-server embed architecture, live TMDB metadata, and strict zero-account privacy guarantee.</p>
+    </section>
+
+    <section class="page-wrap">
+      <div class="compare-wrap glass">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Web Player</th>
+              <th>Windows PC (.exe)</th>
+              <th>Android (APK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sign-In / Account Required</td>
+              <td class="compare-yes">Never</td>
+              <td class="compare-yes">Never</td>
+              <td class="compare-yes">Never</td>
+            </tr>
+            <tr>
+              <td>Streaming Servers</td>
+              <td>12 Switchable Sources</td>
+              <td>12 Switchable Sources</td>
+              <td>12 Switchable Sources</td>
+            </tr>
+            <tr>
+              <td>Continue Watching &amp; Watchlist</td>
+              <td>Browser localStorage</td>
+              <td>%APPDATA%\MovieboxJava\store.json</td>
+              <td>Android SharedPreferences</td>
+            </tr>
+            <tr>
+              <td>Natural-Language Discovery</td>
+              <td class="compare-yes">Included</td>
+              <td>Instant Search (Ctrl+K)</td>
+              <td>Debounced Multi-Search</td>
+            </tr>
+            <tr>
+              <td>TV Season &amp; Episode Drawer</td>
+              <td class="compare-yes">Included + Next/Prev</td>
+              <td class="compare-yes">Included + Next/Prev</td>
+              <td class="compare-yes">Included</td>
+            </tr>
+            <tr>
+              <td>System Tray &amp; App Mode</td>
+              <td>Browser Tab / Fullscreen</td>
+              <td class="compare-yes">Dedicated Window + Tray</td>
+              <td>Picture-in-Picture</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section style="display:grid;gap:14px">
+        <h2 class="serif" style="font-size:2rem">12-Server Redundancy Matrix</h2>
+        <p style="color:var(--dim);max-width:65ch">If one embed provider buffers or goes offline, Moviebox lets you switch servers mid-movie or mid-episode without losing your place.</p>
+        <div class="server-matrix" id="server-matrix"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer-enhanced">
+    <div class="footer-enhanced__grid">
+      <div class="footer-enhanced__brand">
+        <p class="footer-enhanced__word serif">Moviebox</p>
+        <p>Free, open-source cinema across Web, Windows PC, and Android. No accounts, no subscriptions, and zero server-side tracking.</p>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Platforms</h3>
+        <a href="watch.html">Web Player</a>
+        <a href="download.html#pc">Windows PC (.exe)</a>
+        <a href="download.html#android">Android (APK)</a>
+        <a href="features.html">Features &amp; Architecture</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Legal &amp; Trust</h3>
+        <a href="legal.html#dmca">DMCA Notice</a>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <a href="legal.html#cookies">Cookie Preferences</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Open Source</h3>
+        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+        <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+      </div>
+    </div>
+    <div class="footer-enhanced__bottom">
+      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </div>
+  </footer>
+
+  <script src="js/servers.js"></script>
+  <script>
+    const saved = localStorage.getItem('mb_theme') || 'dark';
+    document.documentElement.dataset.theme = saved;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('mb_theme', next);
+    });
+    const matrix = document.getElementById('server-matrix');
+    if (matrix && window.MovieboxServers) {
+      matrix.innerHTML = window.MovieboxServers.ALL.map(s =>
+        `<div class="server-tile glass"><strong>${s.name}</strong><span>${s.badge} · ${s.id}</span></div>`
+      ).join('');
+    }
+  </script>
+</body>
+
+</html>

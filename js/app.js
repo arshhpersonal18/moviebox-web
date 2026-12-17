@@ -79,6 +79,9 @@
 
   /* ---------- Dynamic Trending Now Spotlight ---------- */
   let spotlightItem = { id: 1061474, type: 'movie', title: 'The Odyssey', year: '2026', poster: null };
+  document.getElementById('spotlight-watch')?.addEventListener('click', () => {
+    location.href = `watch.html?watch=${spotlightItem.type}:${spotlightItem.id}`;
+  });
   document.getElementById('spotlight-inspect')?.addEventListener('click', () => {
     openMediaModal(spotlightItem.type, spotlightItem.id);
   });
@@ -785,6 +788,10 @@
     if (!modal.open) modal.showModal();
   }
 
+  function closeModal() {
+    if (modal.open) modal.close();
+  }
+
   modal.addEventListener('click', e => {
     if (e.target === modal || e.target.closest('[data-close-modal]')) modal.close();
   });
@@ -828,10 +835,7 @@
             ).join('')}</div>`
           : '';
 
-        const isAndroid = /Android/i.test(navigator.userAgent);
-        const primaryCta = isAndroid
-          ? `<a class="btn btn--primary btn--small" href="moviebox://title/${type}/${id}">Open in App</a>`
-          : `<a class="btn btn--primary btn--small" href="#download" data-close-modal>Watch on Android App</a>`;
+        const primaryCta = `<button class="btn btn--primary btn--small" type="button" id="modal-watch-btn">▶ Watch Now</button>`;
 
         modalContent.innerHTML =
           `<div class="modal__movie">` +
@@ -852,6 +856,12 @@
               `<div id="trailer-slot"></div>` +
             `</div>` +
           `</div>`;
+
+        let activeSeason = 1;
+        document.getElementById('modal-watch-btn')?.addEventListener('click', () => {
+          const watchParam = type === 'tv' ? `tv:${id}:${activeSeason}:1` : `movie:${id}`;
+          location.href = `watch.html?watch=${watchParam}`;
+        });
 
         document.getElementById('wl-toggle-btn')?.addEventListener('click', e => {
           const added = toggleWatchlist({ id: Number(id), type, title, year, poster: d.poster_path });
@@ -876,6 +886,7 @@
         document.getElementById('modal-seasons')?.addEventListener('click', e => {
           const btn = e.target.closest('[data-season]');
           if (!btn) return;
+          activeSeason = Number(btn.dataset.season) || 1;
           document.querySelectorAll('#modal-seasons button').forEach(b => b.classList.remove('is-active'));
           btn.classList.add('is-active');
         });
@@ -1180,4 +1191,20 @@
       history.replaceState(null, '', id);
     });
   });
+
+  document.querySelectorAll('a[href*="watch.html"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (CSS.supports('view-transition-name: none')) return;
+      e.preventDefault();
+      document.body.classList.add('is-leaving');
+      setTimeout(() => { location.href = a.href; }, 210);
+    });
+  });
+
+  window.MovieboxApp = {
+    TMDB_IMG, FALLBACK_POSTER, tmdbFetch, showToast, openModal, closeModal,
+    openMediaModal, toggleWatchlist, isInWatchlist, renderWatchlist, renderRecent, getStored, setStored
+  };
+  window.MovieboxCompliance?.init?.();
 })();

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Download Moviebox — Windows PC, Android &amp; Web Player</title>
+  <meta name="description" content="Download Moviebox for Windows PC (MovieboxInstaller.exe) and Android (APK), or stream instantly in the Web Player. 100% free and open source." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="./" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html">Features</a>
+      <a href="download.html" style="color:var(--cyan)">Download</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      <a class="btn btn--small nav__cta" href="watch.html">Watch Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <h1 class="serif">Moviebox on <em>every</em> screen.</h1>
+      <p>Choose your platform: install the native Windows PC client with a single installer, sideload the open-source Android APK, or stream instantly in your browser.</p>
+    </section>
+
+    <section class="page-wrap">
+      <div class="platform-grid">
+        <article class="platform-card glass" id="pc">
+          <span class="platform-card__tag">WINDOWS 10 / 11 (64-BIT)</span>
+          <h2 class="serif">Moviebox Desktop (Java PC)</h2>
+          <p>A dedicated Windows desktop client with a Netflix-grade dark cinema UI, embedded Java 21 runtime, System Tray integration, and 12 streaming servers. Zero sign-in.</p>
+          <div class="platform-card__specs">
+            <div><span>Version</span><strong>v1.0.0</strong></div>
+            <div><span>Installer</span><strong>MovieboxInstaller.exe (~53 MB)</strong></div>
+            <div><span>Runtime</span><strong>Java 21 Bundled (No setup needed)</strong></div>
+            <div><span>Source</span><strong>100% Open Source (MIT)</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="https://github.com/arshhpersonal18/moviebox-pc/releases/latest/download/MovieboxInstaller.exe" target="_blank" rel="noopener">Download PC Installer (.exe)</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">View PC Source</a>
+          </div>
+        </article>
+
+        <article class="platform-card glass" id="android">
+          <span class="platform-card__tag">ANDROID 8.0+ (API 26+)</span>
+          <h2 class="serif">Moviebox Android</h2>
+          <p>Native Kotlin &amp; Jetpack Compose mobile client with hardened WebView ad-blocking, Picture-in-Picture, landscape lock, and local-only SharedPreferences storage.</p>
+          <div class="platform-card__specs">
+            <div><span>Version</span><strong>v2.0.1</strong></div>
+            <div><span>Package</span><strong>app-release.apk (11.45 MB)</strong></div>
+            <div><span>Architectures</span><strong>arm64-v8a · armeabi-v7a · x86_64</strong></div>
+            <div><span>Source</span><strong>100% Open Source</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.0.1/app-release.apk" target="_blank" rel="noopener">Download Android APK</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View Android Source</a>
+          </div>
+        </article>
+
+        <article class="platform-card glass" id="web">
+          <span class="platform-card__tag">ANY BROWSER · ZERO INSTALL</span>
+          <h2 class="serif">Moviebox Web Player</h2>
+          <p>Instant browser streaming with a floating glass UI, natural-language TMDB discovery, poster scanning effects, 12 servers, and local Continue Watching.</p>
+          <div class="platform-card__specs">
+            <div><span>Servers</span><strong>12 Switchable Sources</strong></div>
+            <div><span>Account</span><strong>None Required</strong></div>
+            <div><span>Storage</span><strong>100% Browser localStorage</strong></div>
+            <div><span>Source</span><strong>100% Open Source</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="watch.html">Launch Web Player</a>
+            <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">View Web Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-enhanced">
+    <div class="footer-enhanced__grid">
+      <div class="footer-enhanced__brand">
+        <p class="footer-enhanced__word serif">Moviebox</p>
+        <p>Free, open-source cinema across Web, Windows PC, and Android. No accounts, no subscriptions, and zero server-side tracking.</p>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Platforms</h3>
+        <a href="watch.html">Web Player</a>
+        <a href="download.html#pc">Windows PC (.exe)</a>
+        <a href="download.html#android">Android (APK)</a>
+        <a href="features.html">Features &amp; Architecture</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Legal &amp; Trust</h3>
+        <a href="legal.html#dmca">DMCA Notice</a>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <a href="legal.html#cookies">Cookie Preferences</a>
+      </div>
+      <div class="footer-enhanced__col">
+        <h3>Open Source</h3>
+        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+        <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+      </div>
+    </div>
+    <div class="footer-enhanced__bottom">
+      <span>© 2026 Moviebox — Open Source by Arshit Gautam.</span>
+      <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </div>
+  </footer>
+
+  <script>
+    const saved = localStorage.getItem('mb_theme') || 'dark';
+    document.documentElement.dataset.theme = saved;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('mb_theme', next);
+    });
+  </script>
+</body>
+
+</html>
