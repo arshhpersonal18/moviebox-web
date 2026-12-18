@@ -9,7 +9,7 @@
   <meta name="description"
     content="Moviebox is a free, open-source cinema client for Android, Windows and the browser. Browse TMDB, switch between 12 streaming sources, and keep your watchlist on your own device. No account." />
   <meta name="keywords"
-    content="Moviebox, Moviebox APK, Moviebox Windows, Moviebox web player, free streaming app, open source streaming, Kotlin Jetpack Compose, Java desktop, TMDB catalogue, ad-free movie player" />
+    content="Moviebox, Moviebox APK, Moviebox Windows, Moviebox web player, free streaming app, open source streaming, Kotlin Jetpack Compose, Compose Multiplatform desktop, TMDB catalogue, ad-free movie player" />
   <meta name="author" content="Arshit Gautam" />
   <meta name="creator" content="Arshit Gautam" />
   <meta name="publisher" content="Moviebox" />
@@ -65,7 +65,7 @@
     "name": "Moviebox",
     "operatingSystem": "Android 8.0+, Windows 10/11, Web",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "2.0.1",
+    "softwareVersion": "2.1.0",
     "downloadUrl": "https://moviebox.vercel.app/download.html",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
@@ -115,7 +115,7 @@
 
     <div class="preloader__hint" aria-hidden="true">
       <span class="preloader__hint-dot"></span>
-      <span>Moviebox 2.0 · preparing the reel</span>
+      <span>Moviebox 2.1 · preparing the reel</span>
     </div>
   </div>
 
@@ -128,8 +128,8 @@
   <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
     <p class="top-banner__text">
       <span class="top-banner__pill">NEW</span>
-      Moviebox 2.0.1 for Android is out: 12 streaming sources, update checks and tablet grids.
-      <a href="download.html#android">Get the APK</a>
+      Moviebox 2.1 is out for Android and Windows: liquid-glass redesign, embedded Chromium playback, Discover &amp; Library, and 12 streaming sources.
+      <a href="download.html">Get the downloads</a>
     </p>
     <button type="button" class="top-banner__close" id="top-banner-close" aria-label="Dismiss announcement">✕</button>
   </div>
@@ -409,7 +409,7 @@
 
         <button class="screen-card glass" type="button" data-screen="settings" data-reveal style="--i:4">
           <div class="phone-mock">
-            <div class="phone-mock__statusbar"><span>9:41</span><span>v2.0.1</span></div>
+            <div class="phone-mock__statusbar"><span>9:41</span><span>v2.1.0</span></div>
             <div class="phone-mock__title-lg">Settings</div>
             <div class="phone-mock__label">DEFAULT MIRROR ROUTE</div>
             <div class="phone-mock__list">
@@ -419,7 +419,7 @@
             </div>
             <div class="phone-mock__label">APP UPDATES</div>
             <div class="phone-mock__list">
-              <span>↻ Check for Updates (v2.0.1)</span>
+              <span>↻ Check for Updates (v2.1.0)</span>
             </div>
             <div class="phone-mock__nav">
               <span>Home</span><span>Search</span><span>Saved</span><span class="active">Settings</span>
@@ -561,7 +561,7 @@
           <span class="row__num serif" aria-hidden="true">06</span>
           <div class="row__body">
             <h3>Native on Android and Windows</h3>
-            <p>Kotlin and Jetpack Compose on Android, Java 21 on Windows, and a hardened WebView engine for playback. Phones, tablets and desktops are all first-class.</p>
+            <p>Kotlin and Jetpack Compose on Android, Compose Multiplatform on Windows with embedded Chromium and LibVLC, and a hardened WebView engine for playback. Phones, tablets and desktops are all first-class.</p>
           </div>
           <img class="row__art" src="assets/posters/manbag.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
         </li>
@@ -634,7 +634,7 @@
       <div class="journey">
         <div class="journey__step glass" data-reveal style="--i:0">
           <h3>01 · Web to Native</h3>
-          <p>Started as a React single-page app, then grew into native clients: Kotlin &amp; Jetpack Compose on Android and a Java 21 desktop app on Windows. The browser player stayed as the no-install option.</p>
+          <p>Started as a React single-page app, then grew into native clients: Kotlin &amp; Jetpack Compose on Android and Compose Multiplatform desktop on Windows. The browser player stayed as the no-install option.</p>
         </div>
         <div class="journey__step glass" data-reveal style="--i:1">
           <h3>02 · Smart Catalogue</h3>
@@ -642,7 +642,7 @@
         </div>
         <div class="journey__step glass" data-reveal style="--i:2">
           <h3>03 · Hardened Player</h3>
-          <p>Playback runs in a popup-blocked, cookie-enabled WebView with landscape lock and 12-source decentralized mirror routing.</p>
+          <p>Playback runs in a popup-blocked WebView on Android and embedded Chromium (JCEF) on Windows, with landscape or fullscreen controls and 12-source decentralized mirror routing.</p>
         </div>
         <div class="journey__step glass" data-reveal style="--i:3">
           <h3>04 · Open &amp; Verifiable</h3>
@@ -700,27 +700,27 @@
 
       <div class="panel glass" data-reveal>
         <div class="panel__main">
-          <h3 class="panel__title" id="dl-title">Moviebox 2.0.1 for Android</h3>
+          <h3 class="panel__title" id="dl-title">Moviebox 2.1.0 for Android</h3>
           <p class="panel__lede serif">One-click signed APK download with local SHA-256 verification and built-in in-app update alerts.</p>
           <div class="panel__cta-row">
-            <a class="btn btn--primary btn--lg" id="dl-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.0.1/app-release.apk" download data-magnetic data-cursor="cta">
-              <span id="dl-btn-label">Download APK (v2.0.1 · 11.45 MB)</span>
+            <a class="btn btn--primary btn--lg" id="dl-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.1.0/app-release.apk" download data-magnetic data-cursor="cta">
+              <span id="dl-btn-label">Download APK (v2.1.0 · 11.05 MB)</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5" />
                 <path d="M5 19.5h14" />
               </svg>
             </a>
-            <a class="btn btn--ghost" id="dl-releases-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.0.1" target="_blank" rel="noopener">GitHub Releases</a>
+            <a class="btn btn--ghost" id="dl-releases-btn" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.1.0" target="_blank" rel="noopener">GitHub Releases</a>
             <a class="btn btn--ghost" href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">View Source</a>
           </div>
-          <p class="panel__note" id="dl-notes">Native Kotlin &amp; Jetpack Compose build with 12-source mirror routing, popup blocking, Check for Updates in Settings, and status-bar-free fullscreen UI.</p>
+          <p class="panel__note" id="dl-notes">Complete liquid-glass Android redesign with Discover &amp; Anime categories, Library (Watchlist &amp; History), Dark/Light/System themes, 12-source mirror routing, Check for Updates, and full-screen hardware-accelerated WebView playback.</p>
           <p class="panel__badge" id="dl-badge" hidden></p>
 
           <div class="panel__platforms">
             <a class="platform-pill" href="download.html#pc">
               <strong>Windows 10/11</strong>
-              <span>MovieboxInstaller.exe · ~53 MB · v1.0.0</span>
+              <span>Moviebox-Setup.exe · ~287 MB · v2.1.0</span>
             </a>
             <a class="platform-pill" href="watch.html">
               <strong>Web player</strong>
@@ -754,15 +754,15 @@
           <dl class="panel__specs">
             <div>
               <dt>Version</dt>
-              <dd id="dl-version">2.0.1</dd>
+              <dd id="dl-version">2.1.0</dd>
             </div>
             <div>
               <dt>Release Date</dt>
-              <dd id="dl-date">2026-12-11</dd>
+              <dd id="dl-date">2026-12-18</dd>
             </div>
             <div>
               <dt>APK Size</dt>
-              <dd id="dl-size">11.45 MB (Release)</dd>
+              <dd id="dl-size">11.05 MB (Release)</dd>
             </div>
             <div>
               <dt>Repository</dt>
@@ -770,7 +770,7 @@
             </div>
             <div class="panel__spec-full">
               <dt>SHA-256 Checksum</dt>
-              <dd class="mono" id="dl-sha" tabindex="0" role="button" title="Click to copy SHA-256">D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164</dd>
+              <dd class="mono" id="dl-sha" tabindex="0" role="button" title="Click to copy SHA-256">AF5CB30A49F83DF3DDE3CCE4165EB01746BC7F80B8D2BFADD8015429B6BAB8CF</dd>
             </div>
           </dl>
         </div>
@@ -783,7 +783,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow"><span class="eyebrow__num serif" aria-hidden="true">07</span>Install &amp; Specs</p>
         <h2 class="section__title serif">Install in <em>five steps.</em></h2>
-        <p class="section__lede">Android takes five steps below. Windows is a single installer: run <code>MovieboxInstaller.exe</code> and launch Moviebox from the Start menu or system tray.</p>
+        <p class="section__lede">Android takes five steps below. Windows is a single installer: run <code>Moviebox-Setup.exe</code> and launch Moviebox from the Start menu or desktop shortcut.</p>
       </header>
 
       <ol class="install__steps">
@@ -833,10 +833,11 @@
         <h3>Windows System Requirements</h3>
         <dl class="req-grid">
           <div><dt>Operating system</dt><dd>Windows 10 / 11 (64-bit)</dd></div>
-          <div><dt>Runtime</dt><dd>Java 21 bundled, nothing to install separately</dd></div>
-          <div><dt>Installer</dt><dd>MovieboxInstaller.exe · ~53 MB</dd></div>
+          <div><dt>Runtime</dt><dd>Compose Multiplatform · JCEF Chromium bundled</dd></div>
+          <div><dt>Installer</dt><dd>Moviebox-Setup.exe · ~287 MB</dd></div>
           <div><dt>Install location</dt><dd>%LocalAppData%\Programs\Moviebox</dd></div>
-          <div><dt>Local data</dt><dd>%APPDATA%\MovieboxJava\store.json</dd></div>
+          <div><dt>Local data</dt><dd>%LOCALAPPDATA%\Moviebox\data\moviebox.db</dd></div>
+          <div><dt>Local playback</dt><dd>VLC 64-bit required for LibVLC / Internet Archive</dd></div>
           <div><dt>Installer mode</dt><dd>Per-user install</dd></div>
         </dl>
       </div>
@@ -853,8 +854,38 @@
       <div class="timeline">
         <article class="release glass" data-reveal style="--i:0">
           <div class="release__head">
-            <h3>Moviebox 2.0.1</h3>
-            <span class="release__tag">Latest · 2026-12-11</span>
+            <h3>Moviebox 2.1.0 for Android</h3>
+            <span class="release__tag">Latest Android · 2026-12-18</span>
+          </div>
+          <p class="release__lead">Complete liquid-glass redesign with Discover &amp; Anime categories, Library, themes, and a full-screen WebView playback fix.</p>
+          <ul class="release__list">
+            <li>New liquid-glass interface across Home, Discover, Library and Profile with Dark, Light and System themes.</li>
+            <li>Added Discover and Anime categories, plus Library tabs for Watchlist and History.</li>
+            <li>Fixed the Upcoming date filter and full-screen hardware-accelerated WebView playback.</li>
+            <li>Signed <code>app-release.apk</code> (11.05 MB) with in-app GitHub update checks and 12 streaming sources.</li>
+          </ul>
+          <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.1.0" target="_blank" rel="noopener">View v2.1.0 on GitHub →</a>
+        </article>
+
+        <article class="release glass" data-reveal style="--i:1">
+          <div class="release__head">
+            <h3>Moviebox for Windows 2.1.0</h3>
+            <span class="release__tag">Desktop · v2.1.0</span>
+          </div>
+          <p class="release__lead">Embedded web player, bundled Chromium, startup preloader, and a corrected TMDB setup for the Compose Multiplatform desktop client.</p>
+          <ul class="release__list">
+            <li>One-click <strong>Watch Now</strong> with 12 switchable streaming sources inside embedded Chromium (JCEF), TV episode navigation, default-source preference, Retry and Open in Browser.</li>
+            <li>Animated startup preloader and smoother route transitions across Home, Discover, Search and Library.</li>
+            <li>Fixed bundled TMDB API key and startup hang; improved LibVLC discovery for local and Internet Archive playback.</li>
+            <li>Bundled <code>Moviebox-Setup.exe</code> (~287 MB) installs per user; watchlist and history stay in <code>%LOCALAPPDATA%\Moviebox\data\moviebox.db</code>. VLC 64-bit is required for local playback.</li>
+          </ul>
+          <a class="release__link" href="download.html#pc" target="_blank" rel="noopener">Download for Windows →</a>
+        </article>
+
+        <article class="release glass" data-reveal style="--i:2">
+          <div class="release__head">
+            <h3>Moviebox 2.0.1 for Android</h3>
+            <span class="release__tag">Android · v2.0.1 · 2026-12-11</span>
           </div>
           <p class="release__lead">First official GitHub Release with hardened in-app streaming, deep links, logo &amp; icons, and fullscreen UI.</p>
           <ul class="release__list">
@@ -866,10 +897,10 @@
           <a class="release__link" href="https://github.com/arshhpersonal18/moviebox-app/releases/tag/v2.0.1" target="_blank" rel="noopener">View v2.0.1 on GitHub →</a>
         </article>
 
-        <article class="release glass" data-reveal style="--i:1">
+        <article class="release glass" data-reveal style="--i:3">
           <div class="release__head">
             <h3>Moviebox for Windows 1.0.0</h3>
-            <span class="release__tag">Desktop · v1.0.0</span>
+            <span class="release__tag">Legacy Desktop · v1.0.0</span>
           </div>
           <p class="release__lead">Standalone Java 21 desktop client with a bundled runtime, system tray controls and its own local store.</p>
           <ul class="release__list">
@@ -880,7 +911,7 @@
           <a class="release__link" href="download.html#pc" target="_blank" rel="noopener">Download for Windows →</a>
         </article>
 
-        <article class="release glass" data-reveal style="--i:2">
+        <article class="release glass" data-reveal style="--i:4">
           <div class="release__head">
             <h3>Moviebox Web 1.0</h3>
             <span class="release__tag">Legacy Web Prototype</span>
@@ -907,7 +938,7 @@
       <div class="highlights">
         <article class="highlight glass" data-reveal style="--i:0">
           <h3>Stored locally only</h3>
-          <p>Favourites, watch history, recent searches and your default server stay on your device: Android <code>SharedPreferences</code>, <code>%APPDATA%\MovieboxJava\store.json</code> on Windows, or browser <code>localStorage</code>. Nothing is uploaded.</p>
+          <p>Favourites, watch history, recent searches and your default server stay on your device: Android <code>SharedPreferences</code>, <code>%LOCALAPPDATA%\Moviebox\data\moviebox.db</code> on Windows, or browser <code>localStorage</code>. Nothing is uploaded.</p>
         </article>
         <article class="highlight glass" data-reveal style="--i:1">
           <h3>Zero first-party analytics</h3>
@@ -919,7 +950,7 @@
         </article>
         <article class="highlight glass" data-reveal style="--i:3">
           <h3>Third-party embed providers</h3>
-          <p>Video streams load inside WebView from external embed hosts. Those third-party sites operate under their own privacy and cookie policies. Clear local data anytime in Settings.</p>
+          <p>Video streams load inside Android WebView or embedded Chromium (JCEF) on Windows from external embed hosts. Those third-party sites operate under their own privacy and cookie policies. Clear local data anytime in Settings.</p>
         </article>
       </div>
     </section>
@@ -993,7 +1024,7 @@
             <span class="qa__icon" aria-hidden="true"></span>
           </summary>
           <div class="qa__a">
-            <p>Yes. The Windows client ships as a single <code>MovieboxInstaller.exe</code> with Java 21 bundled (Windows 10/11, 64-bit). The web player runs in any modern browser with no install. All three use the same 12 streaming sources and TMDB catalogue.</p>
+            <p>Yes. The Windows client ships as a single <code>Moviebox-Setup.exe</code> with its runtime and JCEF Chromium bundled (Windows 10/11, 64-bit); VLC 64-bit is required for local and Internet Archive playback. The web player runs in any modern browser with no install. All three use the same 12 streaming sources and TMDB catalogue.</p>
           </div>
         </details>
         <details class="qa" data-reveal>

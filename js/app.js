@@ -6,23 +6,23 @@
   const FALLBACK_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23101216'/%3E%3Crect x='65' y='115' width='70' height='70' rx='12' fill='none' stroke='%2300D2FF' stroke-width='4'/%3E%3Cpath d='M92 135v30l24-15z' fill='%2300D2FF'/%3E%3C/svg%3E";
 
   const APP_CONFIG = {
-    version: '2.0.1',
-    releaseDate: '2026-12-11',
-    apkSize: '11.45 MB (Release)',
-    directApkUrl: 'https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.0.1/app-release.apk',
-    sha256: 'D48D552E0A37BEF35203DF0F139F6DAFB56AD5713B4723990138B83EAB374164',
+    version: '2.1.0',
+    releaseDate: '2026-12-18',
+    apkSize: '11.05 MB (Release)',
+    directApkUrl: 'https://github.com/arshhpersonal18/moviebox-app/releases/download/v2.1.0/app-release.apk',
+    sha256: 'AF5CB30A49F83DF3DDE3CCE4165EB01746BC7F80B8D2BFADD8015429B6BAB8CF',
     requirements: [
       { label: 'Minimum Android', value: 'Android 8.0 Oreo (API 26)+' },
       { label: 'Architecture', value: 'arm64-v8a · armeabi-v7a · x86_64' },
-      { label: 'APK Size', value: '11.45 MB (Release APK)' },
+      { label: 'APK Size', value: '11.05 MB (Release APK)' },
       { label: 'Permissions', value: 'android.permission.INTERNET only' },
       { label: 'Connectivity', value: 'Active Wi-Fi or mobile data' },
       { label: 'Free Storage', value: '~35 MB (app + image cache)' }
     ],
     windows: {
-      version: '1.0.0',
-      installerSize: '~53 MB',
-      sha256: '0112B036A57060ABDDC44E608C005568B1ED865846719CE0BD3F2C611F13722A'
+      version: '2.1.0',
+      installerSize: '~287 MB',
+      sha256: '322D611A31CE6B7F2D190E07F3DDC21BF55EFD4D50095D7AB468ADE5D0381D09'
     }
   };
 

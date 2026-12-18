@@ -71,6 +71,12 @@
               <td>12 switchable</td>
             </tr>
             <tr>
+              <td>Playback engine</td>
+              <td>Browser embeds</td>
+              <td>Embedded Chromium (JCEF) + LibVLC for local cinema</td>
+              <td>Hardened WebView</td>
+            </tr>
+            <tr>
               <td>Catalogue metadata</td>
               <td>TMDB (live)</td>
               <td>TMDB (live)</td>
@@ -79,7 +85,7 @@
             <tr>
               <td>Watchlist, history and progress</td>
               <td>Browser localStorage</td>
-              <td>%APPDATA%\MovieboxJava\store.json</td>
+              <td>SQLite at %LOCALAPPDATA%\Moviebox\data\moviebox.db</td>
               <td>SharedPreferences</td>
             </tr>
             <tr>
@@ -131,16 +137,16 @@
               <td class="compare-yes">GitHub release check</td>
             </tr>
             <tr>
-              <td>Dedicated app window and system tray</td>
+              <td>Dedicated app window and desktop controls</td>
               <td class="compare-no">Browser tab</td>
               <td class="compare-yes">Included</td>
               <td class="compare-no">Mobile app</td>
             </tr>
             <tr>
-              <td>Fullscreen orientation lock</td>
+              <td>Fullscreen playback</td>
               <td class="compare-no">Browser-dependent</td>
-              <td class="compare-unknown">Not verified</td>
-              <td class="compare-yes">Landscape</td>
+              <td class="compare-yes">Fullscreen (F)</td>
+              <td class="compare-yes">Landscape lock</td>
             </tr>
           </tbody>
         </table>

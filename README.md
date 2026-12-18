@@ -12,8 +12,8 @@ Official site for Moviebox, a free and open-source cinema client for Android, Wi
 
 ## Facts used on the site
 
-- Android 2.0.1: Kotlin and Jetpack Compose, minSdk 26, INTERNET permission only, 12 streaming sources. The `app-release.apk` is 11.45 MB.
-- Windows 1.0.0: Java 21 desktop client, 12 streaming sources, bundled `MovieboxInstaller.exe` (~53 MB). Installs to `%LocalAppData%\Programs\Moviebox` and stores data in `%APPDATA%\MovieboxJava\store.json`.
+- Android 2.1.0: Kotlin and Jetpack Compose, minSdk 26, INTERNET permission only, 12 streaming sources, liquid-glass redesign, Discover & Anime, Library, and themes. The `app-release.apk` is 11.05 MB.
+- Windows 2.1.0: Kotlin and Compose Multiplatform desktop client, 12 streaming sources in embedded Chromium (JCEF), bundled `Moviebox-Setup.exe` (~287 MB), and LibVLC playback requiring VLC 64-bit. Installs to `%LocalAppData%\Programs\Moviebox` and stores data in `%LOCALAPPDATA%\Moviebox\data\moviebox.db`.
 - Web player: no install, 12 streaming sources, browser localStorage.
 - Subtitles and audio tracks come from whichever third-party provider is selected. Picture-in-Picture is not implemented.
 
