@@ -1,0 +1,312 @@
+/* ---------- Site Footer (curved, animated) ---------- */
+.mb-footer {
+  --footer-bg: color-mix(in oklch, var(--surface) 58%, var(--ink));
+  position: relative;
+  margin-top: clamp(48px, 7vw, 96px);
+  isolation: isolate;
+}
+
+.mb-footer__curve {
+  display: block;
+  width: 100%;
+  height: clamp(42px, 6.5vw, 96px);
+  fill: var(--footer-bg);
+  overflow: visible;
+}
+.mb-footer__curve-line {
+  fill: none;
+  stroke: color-mix(in oklch, var(--cyan) 45%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.mb-footer--anim .mb-footer__curve-line {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--ease-out) 0.1s;
+}
+.mb-footer--anim.is-in .mb-footer__curve-line {
+  stroke-dashoffset: 0;
+}
+
+.mb-footer__body {
+  overflow: hidden;
+  padding: clamp(4px, 1.4vw, 18px) var(--gutter) clamp(30px, 4.5vw, 48px);
+  background:
+    radial-gradient(60% 70% at 50% 100%, color-mix(in oklch, var(--cyan) 8%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--footer-bg) 0%, color-mix(in oklch, var(--footer-bg) 55%, var(--ink)) 100%);
+}
+
+.mb-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mb-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 64px);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.mb-footer__col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: center;
+}
+.mb-footer__col h3 {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+.mb-footer__col a,
+.mb-footer__col button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: clamp(12.5px, 1.1vw, 13.5px);
+  line-height: 1.55;
+  color: var(--dim);
+  transition: color 0.25s var(--ease-out), transform 0.3s var(--ease-out), text-shadow 0.3s var(--ease-out);
+}
+.mb-footer__col a:hover,
+.mb-footer__col button:hover {
+  color: var(--paper);
+  transform: translateY(-2px);
+  text-shadow: 0 0 18px color-mix(in oklch, var(--cyan) 50%, transparent);
+}
+
+.mb-footer__word {
+  margin: clamp(16px, 2.8vw, 34px) 0 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(3.9rem, 17.5vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  color: color-mix(in oklch, var(--paper) 21%, transparent);
+  text-shadow: 0 0 90px color-mix(in oklch, var(--cyan) 12%, transparent);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mb-footer__made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 18px);
+  row-gap: 10px;
+  margin: clamp(20px, 2.8vw, 34px) auto 0;
+  font-size: clamp(11.5px, 1.15vw, 13px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.mb-footer__follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86em;
+  letter-spacing: 0.13em;
+  color: var(--dim);
+}
+.mb-footer__follow-sep {
+  width: 1px;
+  height: 1.15em;
+  margin-right: 3px;
+  background: var(--line);
+}
+.mb-footer__follow-text {
+  color: color-mix(in oklch, var(--dim) 82%, transparent);
+  white-space: nowrap;
+}
+.mb-footer__insta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  transition: color 0.25s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.mb-footer__insta-icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(214, 41, 118, 0.35));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s var(--ease-out);
+}
+.mb-footer__insta-handle {
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  text-underline-offset: 3px;
+  transition: color 0.25s var(--ease-out), text-shadow 0.25s var(--ease-out);
+}
+.mb-footer__insta:hover {
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+.mb-footer__insta:hover .mb-footer__insta-icon {
+  transform: scale(1.12) rotate(-6deg);
+  filter: drop-shadow(0 0 10px rgba(214, 41, 118, 0.65));
+}
+.mb-footer__insta:hover .mb-footer__insta-handle {
+  color: var(--paper);
+  text-decoration: underline;
+  text-shadow: 0 0 14px color-mix(in oklch, var(--cyan) 55%, transparent);
+}
+.mb-footer__made-rule {
+  height: 1px;
+  width: clamp(28px, 8vw, 96px);
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.mb-footer__made-rule:last-child {
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.mb-footer__name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 0.1em 0;
+  isolation: isolate;
+}
+.mb-footer__name-text {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  animation: mbNameGlow 2.6s ease-in-out infinite;
+}
+@keyframes mbNameGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 6px color-mix(in oklch, var(--cyan) 55%, transparent),
+      0 0 18px color-mix(in oklch, var(--cyan) 32%, transparent);
+  }
+  50% {
+    text-shadow:
+      0 0 10px color-mix(in oklch, var(--cyan) 85%, transparent),
+      0 0 30px color-mix(in oklch, var(--cyan) 58%, transparent),
+      0 0 54px color-mix(in oklch, var(--cyan) 32%, transparent);
+  }
+}
+
+.mb-footer__crown {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.12em);
+  width: 1.8em;
+  height: auto;
+  translate: -50% 0;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 205, 86, 0.6));
+  animation: mbCrownFloat 3.4s ease-in-out infinite;
+}
+.mb-footer__crown svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@keyframes mbCrownFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.mb-footer__name::before,
+.mb-footer__name::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffe7a3;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  pointer-events: none;
+  animation: mbSparkle 3.4s ease-in-out infinite;
+}
+.mb-footer__name::before {
+  top: -0.05em;
+  right: -0.85em;
+}
+.mb-footer__name::after {
+  top: 0.12em;
+  left: -0.8em;
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+  animation-delay: 1.3s;
+}
+@keyframes mbSparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  45%, 55% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+/* ---------- Scroll-in choreography ---------- */
+.mb-footer--anim .mb-footer__col,
+.mb-footer--anim .mb-footer__word,
+.mb-footer--anim .mb-footer__made {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.mb-footer--anim .mb-footer__col {
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 110ms + 60ms);
+}
+.mb-footer--anim .mb-footer__word {
+  transform: translateY(48px) scale(0.9);
+  transition: opacity 1s ease, transform 1.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: 0.38s;
+}
+.mb-footer--anim .mb-footer__made {
+  transform: translateY(22px) scale(0.94);
+  transition: opacity 0.8s ease, transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: 0.62s;
+}
+.mb-footer--anim.is-in .mb-footer__col,
+.mb-footer--anim.is-in .mb-footer__word,
+.mb-footer--anim.is-in .mb-footer__made {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .mb-footer__cols {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .mb-footer__word {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-footer--anim .mb-footer__col,
+  .mb-footer--anim .mb-footer__word,
+  .mb-footer--anim .mb-footer__made {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mb-footer--anim .mb-footer__curve-line {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .mb-footer__name-text,
+  .mb-footer__crown,
+  .mb-footer__name::before,
+  .mb-footer__name::after {
+    animation: none !important;
+  }
+}

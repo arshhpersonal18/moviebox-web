@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Privacy Policy · Moviebox</title>
+  <meta name="description" content="Moviebox Privacy Policy: no accounts, no tracking cookies, local-only watch history, transparent third-party connections and full user controls." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/legal.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="./" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="legal.html" style="color:var(--cyan)">Legal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      <a class="btn btn--small nav__cta" href="watch.html">Watch Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <h1 class="serif">Privacy, by <em>design</em>.</h1>
+      <p>Moviebox needs no account, no email, and no tracking. Your watchlist, history, and preferences live on your own device and never reach a first-party server.</p>
+    </section>
+
+    <div class="legal-shell">
+      <aside class="legal-toc glass" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#summary">1. Summary</a>
+        <a href="#no-accounts">2. No accounts or email</a>
+        <a href="#local-data">3. Data stored locally</a>
+        <a href="#not-collected">4. What we do not collect</a>
+        <a href="#serverless">5. Serverless proxy requests</a>
+        <a href="#third-parties">6. Third-party services</a>
+        <a href="#cookies">7. Cookies</a>
+        <a href="#your-controls">8. Your controls</a>
+        <a href="#children">9. Children's privacy</a>
+        <a href="#international">10. International users</a>
+        <a href="#security">11. Data security</a>
+        <a href="#changes">12. Changes to this policy</a>
+        <a href="#contact">13. Contact</a>
+      </aside>
+
+      <article class="legal-doc-page">
+        <div class="legal-meta">
+          <span>Last updated: 19 December 2026</span>
+          <span>Applies to: Web Player, Windows PC, Android</span>
+        </div>
+
+        <div class="legal-paper glass">
+          <section id="summary">
+            <span class="legal-sec__num">SECTION 01</span>
+            <h2>Summary</h2>
+            <div class="legal-callout"><strong>Zero-server privacy:</strong> Moviebox does not operate a user database, does not require sign-in, and does not receive your watch history, watchlist, or search activity.</div>
+            <ul>
+              <li>No account, email address, or phone number is required to use any Moviebox platform.</li>
+              <li>Watchlist, Continue Watching, recent searches, default server, and theme are stored only on your device.</li>
+              <li>We use no advertising cookies, analytics scripts, tracking pixels, or fingerprinting.</li>
+              <li>Network requests are limited to what is needed to fetch catalogue data, artwork, fonts, and app updates.</li>
+            </ul>
+          </section>
+
+          <section id="no-accounts">
+            <span class="legal-sec__num">SECTION 02</span>
+            <h2>No Accounts or Email</h2>
+            <ul>
+              <li>Moviebox has no registration, login, password, or profile system.</li>
+              <li>We never ask for your name, email address, phone number, payment details, or government ID.</li>
+              <li>Because there is no account, there is no first-party profile about you to sell, share, or leak.</li>
+              <li>Any optional third-party links (for example GitHub or Instagram) are visited at your own choice under those services' own policies.</li>
+            </ul>
+          </section>
+
+          <section id="local-data">
+            <span class="legal-sec__num">SECTION 03</span>
+            <h2>Data Stored Locally on Your Device</h2>
+            <p>To make the app useful, Moviebox remembers a small amount of information on your device. On the web this lives in browser <code>localStorage</code>; on Windows it lives in <code>%LOCALAPPDATA%\Moviebox\data\moviebox.db</code>; on Android it lives in app <code>SharedPreferences</code> and local app storage.</p>
+            <ul>
+              <li><code>mb_theme</code> — your selected light or dark appearance.</li>
+              <li><code>mb_cookie_consent_v1</code> — whether you allowed preference storage.</li>
+              <li><code>mb_banner_v1_dismissed</code> — whether you dismissed the announcement banner.</li>
+              <li><code>mb_watchlist</code> — titles you saved to your Watchlist.</li>
+              <li><code>mb_continue_v1</code> — movies, seasons, and episodes you last watched.</li>
+              <li><code>mb_recent</code> — recent searches or recently viewed titles used for convenience.</li>
+              <li><code>mb_default_server</code> — the streaming source you prefer to try first.</li>
+            </ul>
+            <p>You can erase this data at any time using the button below, your browser settings, or by clearing the app's data on Windows or Android.</p>
+            <div class="legal-actions">
+              <button type="button" class="btn btn--primary btn--small" id="clear-local">Clear All Browser Data</button>
+              <span class="legal-status" id="clear-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+
+          <section id="not-collected">
+            <span class="legal-sec__num">SECTION 04</span>
+            <h2>What We Do Not Collect</h2>
+            <ul>
+              <li><strong>No analytics:</strong> we do not run Google Analytics, Plausible, or any first-party usage analytics.</li>
+              <li><strong>No advertising IDs:</strong> we do not embed ad SDKs or sell audience data.</li>
+              <li><strong>No tracking pixels or beacons:</strong> emails and pages do not contain tracking pixels because we do not run mailing lists.</li>
+              <li><strong>No fingerprinting:</strong> we do not collect device fingerprints, canvas hashes, or cross-site identifiers.</li>
+              <li><strong>No watch history on servers:</strong> what you watch is never transmitted to or stored by a Moviebox-operated backend.</li>
+              <li><strong>No location tracking:</strong> we do not request GPS or precise location permissions.</li>
+              <li><strong>No contacts or files access:</strong> the apps do not read your contacts, photos, or unrelated files.</li>
+            </ul>
+          </section>
+
+          <section id="serverless">
+            <span class="legal-sec__num">SECTION 05</span>
+            <h2>Serverless Proxy Requests</h2>
+            <p>To keep API keys private and the site fast, the Moviebox website uses serverless functions to forward specific requests. These functions do not build user profiles.</p>
+            <ul>
+              <li><strong>TMDB metadata:</strong> search, trending, details, and catalogue requests are forwarded to the TMDB API. The query (such as a title or TMDB ID) is sent, but not your identity.</li>
+              <li><strong>Release lookups:</strong> the download page may query GitHub Releases to display the latest Windows and Android versions.</li>
+              <li><strong>Infrastructure logs:</strong> like most hosting providers, Vercel or GitHub may transiently log technical request data such as IP address, user agent, and timestamp for security and delivery. Moviebox does not combine or use this data to identify you.</li>
+              <li><strong>No media proxying:</strong> playback streams do not pass through Moviebox servers.</li>
+            </ul>
+          </section>
+
+          <section id="third-parties">
+            <span class="legal-sec__num">SECTION 06</span>
+            <h2>Third-Party Services &amp; Connections</h2>
+            <ul>
+              <li><strong>TMDB:</strong> provides catalogue metadata, posters, and images. Requests go through the Moviebox proxy or load artwork from <code>image.tmdb.org</code>.</li>
+              <li><strong>Google Fonts:</strong> the website loads the Inter and Instrument Serif font files from Google's font servers.</li>
+              <li><strong>Embed providers:</strong> when you press play, your browser or app loads the stream from the third-party provider you select. That provider can see your IP address, browser details, and what you play, under its own privacy policy.</li>
+              <li><strong>GitHub Releases:</strong> the Android app may check GitHub for available updates; the website's download page may query release metadata.</li>
+              <li><strong>Hosting &amp; repositories:</strong> Vercel serves the website and GitHub hosts the source code and releases.</li>
+              <li><strong>External links:</strong> links to Instagram, GitHub, or personal sites are governed by the destination's policies.</li>
+            </ul>
+            <div class="legal-callout">We do not control third-party embed providers. We recommend reviewing their practices and using browser privacy features, content blockers, or a VPN if you have concerns about which third parties see your connection.</div>
+          </section>
+
+          <section id="cookies">
+            <span class="legal-sec__num">SECTION 07</span>
+            <h2>Cookies</h2>
+            <ul>
+              <li>Moviebox sets <strong>no first-party tracking or advertising cookies</strong>.</li>
+              <li>We use local storage rather than cookies for theme, consent, watchlist, and history.</li>
+              <li>Third-party embed frames may set their own cookies or similar storage when you load them; those are controlled by the third party.</li>
+              <li>The optional Google Fonts stylesheet does not require a Moviebox cookie.</li>
+              <li>See the <a href="cookies.html">Cookie &amp; Storage page</a> for the full list of keys and controls.</li>
+            </ul>
+          </section>
+
+          <section id="your-controls">
+            <span class="legal-sec__num">SECTION 08</span>
+            <h2>Your Controls &amp; Rights</h2>
+            <ul>
+              <li><strong>Clear browser data:</strong> use the button on this page or remove site data in your browser settings to erase all Moviebox local storage.</li>
+              <li><strong>Manage preferences:</strong> the cookie banner and <a href="cookies.html">Cookie &amp; Storage page</a> let you enable or disable preference storage.</li>
+              <li><strong>App data:</strong> on Windows you can delete <code>%LOCALAPPDATA%\Moviebox</code>; on Android you can clear app storage or uninstall the app.</li>
+              <li><strong>Decline third-party embeds:</strong> you can choose not to press play on a source, or block third-party frames in your browser or network.</li>
+              <li><strong>No sale of data:</strong> we do not sell personal information because we do not collect it.</li>
+              <li><strong>Requests:</strong> because no account data exists, we cannot export or delete a server-side profile — there is none to delete.</li>
+            </ul>
+          </section>
+
+          <section id="children">
+            <span class="legal-sec__num">SECTION 09</span>
+            <h2>Children's Privacy</h2>
+            <ul>
+              <li>Moviebox is a general-purpose cinema client and is not directed at children under the age required by local law for independent consent.</li>
+              <li>We do not knowingly collect personal information from anyone, including children.</li>
+              <li>Third-party content providers may have age ratings or restrictions; parents and guardians should supervise use.</li>
+              <li>If you believe a child has provided personal information to a third-party provider through an embed, contact that provider directly.</li>
+            </ul>
+          </section>
+
+          <section id="international">
+            <span class="legal-sec__num">SECTION 10</span>
+            <h2>International Users</h2>
+            <ul>
+              <li>Moviebox is accessible worldwide, and local data remains in your own browser or device regardless of where you are.</li>
+              <li>Requests to third-party services such as TMDB, Google Fonts, GitHub, Vercel, and embed hosts may be processed in other countries under their safeguards.</li>
+              <li>You are responsible for confirming that using third-party streaming providers is lawful in your jurisdiction.</li>
+              <li>Nothing in this policy limits mandatory privacy rights granted by your local law.</li>
+            </ul>
+          </section>
+
+          <section id="security">
+            <span class="legal-sec__num">SECTION 11</span>
+            <h2>Data Security</h2>
+            <ul>
+              <li>We minimize risk by not collecting or storing personal data on first-party servers.</li>
+              <li>Local browser data is protected by your browser's origin isolation and device security.</li>
+              <li>Website traffic is served over HTTPS.</li>
+              <li>No system is completely secure; please keep your device and browser updated and avoid running untrusted modified builds.</li>
+              <li>If we ever become aware of a security incident affecting first-party infrastructure, we will address it promptly and post relevant information on this site.</li>
+            </ul>
+          </section>
+
+          <section id="changes">
+            <span class="legal-sec__num">SECTION 12</span>
+            <h2>Changes to This Policy</h2>
+            <ul>
+              <li>We may revise this Privacy Policy when features, third-party services, or laws change.</li>
+              <li>The latest version is always available on this page with the update date shown above.</li>
+              <li>Significant changes will be linked from the site footer and highlighted where practical.</li>
+              <li>Continued use of Moviebox after an update constitutes acceptance of the revised policy.</li>
+            </ul>
+          </section>
+
+          <section id="contact">
+            <span class="legal-sec__num">SECTION 13</span>
+            <h2>Contact</h2>
+            <p>Questions about privacy can be sent via <a href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">Instagram @arshhispro_</a> or raised on the <a href="https://github.com/arshhpersonal18/moviebox-web/issues" target="_blank" rel="noopener">Moviebox Web repository</a>. Please avoid including sensitive personal information in public issues.</p>
+            <div class="legal-next">
+              <a class="btn btn--ghost btn--small" href="dmca.html">← DMCA Policy</a>
+              <a class="btn btn--primary btn--small" href="terms.html">Next: Terms of Service →</a>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mb-footer" aria-label="Site footer">
+    <svg class="mb-footer__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52 L1440,120 Z" />
+      <path class="mb-footer__curve-line" pathLength="1" d="M0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52" />
+    </svg>
+    <div class="mb-footer__body">
+      <div class="mb-footer__inner">
+        <nav class="mb-footer__cols" aria-label="Footer navigation">
+          <div class="mb-footer__col" style="--i: 0">
+            <h3>Platforms</h3>
+            <a href="watch.html">Web Player</a>
+            <a href="download.html#pc">Windows PC (.exe)</a>
+            <a href="download.html#android">Android (APK)</a>
+            <a href="features.html">Features &amp; Architecture</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 1">
+            <h3>Legal</h3>
+            <a href="dmca.html">DMCA Notice</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookies.html">Cookie Preferences</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 2">
+            <h3>Open Source</h3>
+            <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+          </div>
+        </nav>
+        <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
+        <p class="mb-footer__made">
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+          <span class="mb-footer__made-text">made by</span>
+          <span class="mb-footer__name">
+            <span class="mb-footer__crown" aria-hidden="true">
+              <svg viewBox="0 0 64 44" fill="none">
+                <defs>
+                  <linearGradient id="mbCrownGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF2B2" />
+                    <stop offset="0.5" stop-color="#FFD15C" />
+                    <stop offset="1" stop-color="#F5A623" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 33 L2 11 L18 21 L32 4 L46 21 L62 11 L58 33 Z" fill="url(#mbCrownGrad)" stroke="url(#mbCrownGrad)" stroke-width="2" stroke-linejoin="round" />
+                <rect x="6" y="36" width="52" height="6" rx="3" fill="url(#mbCrownGrad)" />
+                <circle cx="32" cy="4" r="3" fill="#FFF8D6" />
+              </svg>
+            </span>
+            <span class="mb-footer__name-text">Arshh</span>
+          </span>
+          <span class="mb-footer__follow">
+            <span class="mb-footer__follow-sep" aria-hidden="true"></span>
+            <span class="mb-footer__follow-text">follow on</span>
+            <a class="mb-footer__insta" href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">
+              <svg class="mb-footer__insta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mbInstaGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FEDA75" />
+                    <stop offset="0.3" stop-color="#FA7E1E" />
+                    <stop offset="0.6" stop-color="#D62976" />
+                    <stop offset="0.85" stop-color="#962FBF" />
+                    <stop offset="1" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="4" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="url(#mbInstaGrad)" />
+              </svg>
+              <span class="mb-footer__insta-label">instagram</span>
+              <span class="mb-footer__insta-handle">@arshhispro_</span>
+            </a>
+          </span>
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/footer.js" defer></script>
+  <script>
+    const saved = localStorage.getItem('mb_theme') || 'dark';
+    document.documentElement.dataset.theme = saved;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('mb_theme', next);
+    });
+    document.getElementById('clear-local')?.addEventListener('click', e => {
+      localStorage.clear();
+      const status = document.getElementById('clear-status');
+      if (status) status.textContent = 'All Moviebox browser data cleared ✓';
+      e.currentTarget.textContent = 'Cleared ✓';
+      setTimeout(() => { e.currentTarget.textContent = 'Clear All Browser Data'; }, 1800);
+    });
+  </script>
+</body>
+
+</html>

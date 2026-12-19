@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Cookie &amp; Local Storage Policy · Moviebox</title>
+  <meta name="description" content="Moviebox uses zero tracking cookies. Learn which local storage keys we use, why, how long they stay, and how to manage or clear them." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/legal.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="./" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="legal.html" style="color:var(--cyan)">Legal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      <a class="btn btn--small nav__cta" href="watch.html">Watch Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <h1 class="serif">Cookies &amp; <em>local</em> storage.</h1>
+      <p>No tracking cookies, no advertising IDs. Moviebox only stores what it needs to remember your preferences on your own device.</p>
+    </section>
+
+    <div class="legal-shell">
+      <aside class="legal-toc glass" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#overview">1. Overview</a>
+        <a href="#essential">2. Essential storage</a>
+        <a href="#preferences">3. Preference storage</a>
+        <a href="#no-tracking">4. No tracking cookies</a>
+        <a href="#third-party">5. Third-party storage</a>
+        <a href="#banner">6. Consent banner</a>
+        <a href="#manage">7. Manage your storage</a>
+        <a href="#browser">8. Clear via browser</a>
+        <a href="#dnt">9. Do Not Track / GPC</a>
+        <a href="#changes">10. Changes to this policy</a>
+        <a href="#contact">11. Contact</a>
+      </aside>
+
+      <article class="legal-doc-page">
+        <div class="legal-meta">
+          <span>Last updated: 19 December 2026</span>
+          <span>Applies to: Web Player &amp; website</span>
+        </div>
+
+        <div class="legal-paper glass">
+          <section id="overview">
+            <span class="legal-sec__num">SECTION 01</span>
+            <h2>Overview</h2>
+            <p>Moviebox's website uses your browser's <code>localStorage</code> instead of cookies. Local storage stays on your device, is never sent with HTTP requests to our servers, and can be cleared at any time.</p>
+            <div class="legal-callout"><strong>Zero tracking cookies:</strong> we do not use advertising cookies, analytics cookies, social media pixels, or cross-site identifiers.</div>
+            <ul>
+              <li>All keys are stored per-origin in your browser for this site.</li>
+              <li>No Moviebox server receives or reads these values.</li>
+              <li>Data remains until you clear it or your browser evicts it.</li>
+              <li>On Windows and Android apps, equivalent settings live in local app storage instead of the browser.</li>
+            </ul>
+          </section>
+
+          <section id="essential">
+            <span class="legal-sec__num">SECTION 02</span>
+            <h2>Essential Storage</h2>
+            <p>Essential keys are required for the site to work as expected and cannot be disabled through the on-site controls.</p>
+            <ul>
+              <li><code>mb_theme</code> — remembers whether you selected dark or light mode.</li>
+              <li><code>mb_cookie_consent_v1</code> — remembers your storage choice and when it was saved.</li>
+              <li><code>mb_banner_v1_dismissed</code> — remembers that you dismissed the top announcement banner.</li>
+              <li>These values contain no personal information and are used only for interface behaviour.</li>
+            </ul>
+          </section>
+
+          <section id="preferences">
+            <span class="legal-sec__num">SECTION 03</span>
+            <h2>Preference &amp; Activity Storage</h2>
+            <p>These optional keys power convenience features. If you choose "Essential Only", the player will not persist this information in local storage.</p>
+            <ul>
+              <li><code>mb_watchlist</code> — titles you saved to your Watchlist.</li>
+              <li><code>mb_continue_v1</code> — Continue Watching progress, including movies, seasons, and episodes.</li>
+              <li><code>mb_recent</code> — recently viewed or searched titles for convenience.</li>
+              <li><code>mb_default_server</code> — the preferred streaming source for playback.</li>
+              <li>This data never leaves your browser unless you choose to share your device or export it yourself.</li>
+            </ul>
+          </section>
+
+          <section id="no-tracking">
+            <span class="legal-sec__num">SECTION 04</span>
+            <h2>No Tracking Cookies</h2>
+            <ul>
+              <li>Moviebox does not set cookies for advertising or remarketing.</li>
+              <li>We do not integrate third-party analytics or session recording scripts.</li>
+              <li>We do not track you across other websites.</li>
+              <li>We do not sell or share local storage contents because we cannot access them from our servers.</li>
+              <li>Clearing your browser storage resets Watchlist, Continue Watching, theme, and consent.</li>
+            </ul>
+          </section>
+
+          <section id="third-party">
+            <span class="legal-sec__num">SECTION 05</span>
+            <h2>Third-Party Storage</h2>
+            <ul>
+              <li>When you load a third-party embed provider to watch something, that provider's frame may set its own cookies or local storage.</li>
+              <li>Those cookies are controlled by the third party and are not visible to Moviebox.</li>
+              <li>Google Fonts serves stylesheet and font files; Moviebox does not set cookies for fonts.</li>
+              <li>TMDB artwork is loaded from <code>image.tmdb.org</code> as images and does not require Moviebox cookies.</li>
+              <li>Links to GitHub or Instagram take you to external sites with their own storage practices.</li>
+            </ul>
+          </section>
+
+          <section id="banner">
+            <span class="legal-sec__num">SECTION 06</span>
+            <h2>Consent Banner</h2>
+            <ul>
+              <li>On your first visit, a banner explains local storage and asks you to choose.</li>
+              <li><strong>Accept All</strong> — enables essential storage plus preference storage (Watchlist, Continue Watching, default server).</li>
+              <li><strong>Essential Only</strong> — keeps only theme, consent, and banner state.</li>
+              <li><strong>Manage</strong> — lets you review and toggle preference storage in detail.</li>
+              <li>Your choice is saved as <code>mb_cookie_consent_v1</code> in your browser.</li>
+            </ul>
+          </section>
+
+          <section id="manage">
+            <span class="legal-sec__num">SECTION 07</span>
+            <h2>Manage Your Storage</h2>
+            <p>Use the controls below on this device. They update the same keys used by the home page and web player.</p>
+            <div class="legal-actions">
+              <button type="button" class="btn btn--primary btn--small" id="pref-all">Enable All Local Storage</button>
+              <button type="button" class="btn btn--ghost btn--small" id="pref-ess">Essential Only</button>
+              <button type="button" class="btn btn--ghost btn--small" id="clear-local">Clear All Browser Data</button>
+            </div>
+            <p class="legal-status" id="storage-status" role="status" aria-live="polite"></p>
+            <ul>
+              <li>Enabling all storage allows Moviebox to remember Watchlist, Continue Watching, recent items, and your default server.</li>
+              <li>Essential Only keeps theme, consent, and banner dismissal, and stops saving preference data.</li>
+              <li>Clearing data removes the keys listed above from this browser. It does not affect other websites.</li>
+              <li>These controls affect only the current browser and device.</li>
+            </ul>
+          </section>
+
+          <section id="browser">
+            <span class="legal-sec__num">SECTION 08</span>
+            <h2>Clearing Data via Your Browser</h2>
+            <ul>
+              <li><strong>Chrome / Edge:</strong> open Site settings for this page and choose "Delete data" or clear browsing data for the site.</li>
+              <li><strong>Firefox:</strong> open Settings → Privacy &amp; Security → Cookies and Site Data → Manage Data, then remove this site.</li>
+              <li><strong>Safari:</strong> open Settings → Privacy → Manage Website Data, then remove this site.</li>
+              <li><strong>Private / Incognito windows:</strong> local storage is typically cleared automatically when the session ends.</li>
+              <li><strong>Windows app:</strong> delete the Moviebox data folder in <code>%LOCALAPPDATA%\Moviebox</code>.</li>
+              <li><strong>Android app:</strong> use Settings → Apps → Moviebox → Storage → Clear storage, or uninstall the app.</li>
+            </ul>
+          </section>
+
+          <section id="dnt">
+            <span class="legal-sec__num">SECTION 09</span>
+            <h2>Do Not Track &amp; Global Privacy Control</h2>
+            <ul>
+              <li>Because Moviebox does not track users, there is no tracking to disable when your browser sends Do Not Track or Global Privacy Control signals.</li>
+              <li>We honour the spirit of these signals by design: no analytics, no ad tech, and no cross-site profiling.</li>
+              <li>Essential local storage is still used for theme and consent so the interface functions correctly.</li>
+            </ul>
+          </section>
+
+          <section id="changes">
+            <span class="legal-sec__num">SECTION 10</span>
+            <h2>Changes to This Policy</h2>
+            <ul>
+              <li>We may update this policy if we add, remove, or rename storage keys.</li>
+              <li>The "Last updated" date at the top reflects the latest revision.</li>
+              <li>New keys will be documented here before or when they are introduced.</li>
+              <li>Continued use of Moviebox after changes means you accept the updated policy.</li>
+            </ul>
+          </section>
+
+          <section id="contact">
+            <span class="legal-sec__num">SECTION 11</span>
+            <h2>Contact</h2>
+            <p>Questions about cookies or local storage can be sent via <a href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">Instagram @arshhispro_</a> or raised on the <a href="https://github.com/arshhpersonal18/moviebox-web/issues" target="_blank" rel="noopener">Moviebox Web repository</a>.</p>
+            <div class="legal-next">
+              <a class="btn btn--ghost btn--small" href="terms.html">← Terms of Service</a>
+              <a class="btn btn--primary btn--small" href="legal.html">All legal documents →</a>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mb-footer" aria-label="Site footer">
+    <svg class="mb-footer__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52 L1440,120 Z" />
+      <path class="mb-footer__curve-line" pathLength="1" d="M0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52" />
+    </svg>
+    <div class="mb-footer__body">
+      <div class="mb-footer__inner">
+        <nav class="mb-footer__cols" aria-label="Footer navigation">
+          <div class="mb-footer__col" style="--i: 0">
+            <h3>Platforms</h3>
+            <a href="watch.html">Web Player</a>
+            <a href="download.html#pc">Windows PC (.exe)</a>
+            <a href="download.html#android">Android (APK)</a>
+            <a href="features.html">Features &amp; Architecture</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 1">
+            <h3>Legal</h3>
+            <a href="dmca.html">DMCA Notice</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookies.html">Cookie Preferences</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 2">
+            <h3>Open Source</h3>
+            <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+          </div>
+        </nav>
+        <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
+        <p class="mb-footer__made">
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+          <span class="mb-footer__made-text">made by</span>
+          <span class="mb-footer__name">
+            <span class="mb-footer__crown" aria-hidden="true">
+              <svg viewBox="0 0 64 44" fill="none">
+                <defs>
+                  <linearGradient id="mbCrownGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF2B2" />
+                    <stop offset="0.5" stop-color="#FFD15C" />
+                    <stop offset="1" stop-color="#F5A623" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 33 L2 11 L18 21 L32 4 L46 21 L62 11 L58 33 Z" fill="url(#mbCrownGrad)" stroke="url(#mbCrownGrad)" stroke-width="2" stroke-linejoin="round" />
+                <rect x="6" y="36" width="52" height="6" rx="3" fill="url(#mbCrownGrad)" />
+                <circle cx="32" cy="4" r="3" fill="#FFF8D6" />
+              </svg>
+            </span>
+            <span class="mb-footer__name-text">Arshh</span>
+          </span>
+          <span class="mb-footer__follow">
+            <span class="mb-footer__follow-sep" aria-hidden="true"></span>
+            <span class="mb-footer__follow-text">follow on</span>
+            <a class="mb-footer__insta" href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">
+              <svg class="mb-footer__insta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mbInstaGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FEDA75" />
+                    <stop offset="0.3" stop-color="#FA7E1E" />
+                    <stop offset="0.6" stop-color="#D62976" />
+                    <stop offset="0.85" stop-color="#962FBF" />
+                    <stop offset="1" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="4" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="url(#mbInstaGrad)" />
+              </svg>
+              <span class="mb-footer__insta-label">instagram</span>
+              <span class="mb-footer__insta-handle">@arshhispro_</span>
+            </a>
+          </span>
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/footer.js" defer></script>
+  <script>
+    const saved = localStorage.getItem('mb_theme') || 'dark';
+    document.documentElement.dataset.theme = saved;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('mb_theme', next);
+    });
+    const status = document.getElementById('storage-status');
+    const say = msg => { if (status) status.textContent = msg; };
+    document.getElementById('pref-all')?.addEventListener('click', e => {
+      localStorage.setItem('mb_cookie_consent_v1', JSON.stringify({ essential: true, preferences: true, updatedAt: new Date().toISOString() }));
+      say('All local storage enabled ✓');
+      e.currentTarget.textContent = 'Enabled ✓';
+      setTimeout(() => { e.currentTarget.textContent = 'Enable All Local Storage'; }, 1800);
+    });
+    document.getElementById('pref-ess')?.addEventListener('click', e => {
+      localStorage.setItem('mb_cookie_consent_v1', JSON.stringify({ essential: true, preferences: false, updatedAt: new Date().toISOString() }));
+      say('Essential-only storage enabled ✓');
+      e.currentTarget.textContent = 'Enabled ✓';
+      setTimeout(() => { e.currentTarget.textContent = 'Essential Only'; }, 1800);
+    });
+    document.getElementById('clear-local')?.addEventListener('click', e => {
+      localStorage.clear();
+      say('All Moviebox browser data cleared ✓');
+      e.currentTarget.textContent = 'Cleared ✓';
+      setTimeout(() => { e.currentTarget.textContent = 'Clear All Browser Data'; }, 1800);
+    });
+  </script>
+</body>
+
+</html>

@@ -47,12 +47,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap"
     crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/interactions.css" />
   <script type="speculationrules">
   {
     "prerender": [{ "source": "list", "urls": ["./"] }]
@@ -1103,44 +1105,89 @@
     <span>↑</span>
   </button>
 
-  <footer class="footer-enhanced">
-    <div class="footer-enhanced__grid">
-      <div class="footer-enhanced__brand">
-        <p class="footer-enhanced__word serif">Moviebox</p>
-        <p>Free, open-source cinema across Web, Windows PC, and Android. No accounts, no subscriptions, and zero server-side tracking.</p>
+  <footer class="mb-footer" aria-label="Site footer">
+    <svg class="mb-footer__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52 L1440,120 Z" />
+      <path class="mb-footer__curve-line" pathLength="1" d="M0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52" />
+    </svg>
+    <div class="mb-footer__body">
+      <div class="mb-footer__inner">
+        <nav class="mb-footer__cols" aria-label="Footer navigation">
+          <div class="mb-footer__col" style="--i: 0">
+            <h3>Platforms</h3>
+            <a href="watch.html">Web Player</a>
+            <a href="download.html#pc">Windows PC (.exe)</a>
+            <a href="download.html#android">Android (APK)</a>
+            <a href="features.html">Features &amp; Architecture</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 1">
+            <h3>Legal</h3>
+            <a href="dmca.html">DMCA Notice</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookies.html">Cookie Preferences</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 2">
+            <h3>Open Source</h3>
+            <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+          </div>
+        </nav>
+        <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
+        <p class="mb-footer__made">
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+          <span class="mb-footer__made-text">made by</span>
+          <span class="mb-footer__name">
+            <span class="mb-footer__crown" aria-hidden="true">
+              <svg viewBox="0 0 64 44" fill="none">
+                <defs>
+                  <linearGradient id="mbCrownGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF2B2" />
+                    <stop offset="0.5" stop-color="#FFD15C" />
+                    <stop offset="1" stop-color="#F5A623" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 33 L2 11 L18 21 L32 4 L46 21 L62 11 L58 33 Z" fill="url(#mbCrownGrad)" stroke="url(#mbCrownGrad)" stroke-width="2" stroke-linejoin="round" />
+                <rect x="6" y="36" width="52" height="6" rx="3" fill="url(#mbCrownGrad)" />
+                <circle cx="32" cy="4" r="3" fill="#FFF8D6" />
+              </svg>
+            </span>
+            <span class="mb-footer__name-text">Arshh</span>
+          </span>
+          <span class="mb-footer__follow">
+            <span class="mb-footer__follow-sep" aria-hidden="true"></span>
+            <span class="mb-footer__follow-text">follow on</span>
+            <a class="mb-footer__insta" href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">
+              <svg class="mb-footer__insta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mbInstaGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FEDA75" />
+                    <stop offset="0.3" stop-color="#FA7E1E" />
+                    <stop offset="0.6" stop-color="#D62976" />
+                    <stop offset="0.85" stop-color="#962FBF" />
+                    <stop offset="1" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="4" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="url(#mbInstaGrad)" />
+              </svg>
+              <span class="mb-footer__insta-label">instagram</span>
+              <span class="mb-footer__insta-handle">@arshhispro_</span>
+            </a>
+          </span>
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+        </p>
       </div>
-      <div class="footer-enhanced__col">
-        <h3>Platforms</h3>
-        <a href="watch.html">Web Player</a>
-        <a href="download.html#pc">Windows PC (.exe)</a>
-        <a href="download.html#android">Android (APK)</a>
-        <a href="features.html">Features &amp; Architecture</a>
-      </div>
-      <div class="footer-enhanced__col">
-        <h3>Legal &amp; Trust</h3>
-        <a href="legal.html#dmca">DMCA Notice</a>
-        <a href="legal.html#privacy">Privacy Policy</a>
-        <a href="legal.html#terms">Terms of Service</a>
-        <a href="legal.html#cookies">Cookie Preferences</a>
-      </div>
-      <div class="footer-enhanced__col">
-        <h3>Open Source</h3>
-        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
-        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
-        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
-        <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
-      </div>
-    </div>
-    <div class="footer-enhanced__bottom">
-      <span>© <time datetime="2026">2026</time> Moviebox · Open Source by <a href="https://www.instagram.com/arshhispro/" target="_blank" rel="noopener">Arshit Gautam</a>.</span>
-      <span>Moviebox does not host any media files. Uses the TMDB API (not endorsed or certified by TMDB).</span>
     </div>
   </footer>
 
   <div class="cookie-banner glass is-hidden" id="cookie-banner" role="dialog" aria-label="Cookie and local storage preferences" hidden>
     <div class="cookie-banner__copy">
       <strong>Local Storage &amp; Cookies</strong>
-      <p>Moviebox uses zero tracking cookies and requires no sign-in. We use local browser storage only for your Watchlist, Continue Watching, and theme. <a href="#" data-legal="privacy">Privacy Policy</a> · <a href="#" data-legal="dmca">DMCA</a></p>
+      <p>Moviebox uses zero tracking cookies and requires no sign-in. We use local browser storage only for your Watchlist, Continue Watching, and theme. <a href="privacy.html">Privacy Policy</a> · <a href="dmca.html">DMCA</a></p>
     </div>
     <div class="cookie-banner__actions">
       <button type="button" class="btn btn--ghost btn--small" id="cookie-manage">Manage</button>
@@ -1149,6 +1196,7 @@
     </div>
   </div>
 
+  <script src="js/footer.js" defer></script>
   <script src="js/compliance.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>

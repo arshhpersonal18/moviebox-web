@@ -1,0 +1,31 @@
+/* ---------- Micro-interaction: animated blue hover ring on buttons ---------- */
+:is(button, .btn, [role="button"], input[type="button"], input[type="submit"]) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+:is(button, .btn, [role="button"], input[type="button"], input[type="submit"]):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(button, .btn, [role="button"], input[type="button"], input[type="submit"]):hover {
+    outline-color: var(--cyan);
+    animation: uiHoverRing 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+  }
+}
+
+@keyframes uiHoverRing {
+  from { outline-color: transparent; outline-offset: 6px; }
+  to { outline-color: var(--cyan); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (hover: hover) and (pointer: fine) {
+    :is(button, .btn, [role="button"], input[type="button"], input[type="submit"]):hover {
+      animation: none;
+      outline-color: var(--cyan);
+      outline-offset: 2px;
+    }
+  }
+}

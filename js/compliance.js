@@ -88,6 +88,7 @@
           </ol>
           <div class="legal-doc__actions">
             <button type="button" class="btn btn--ghost btn--small" id="copy-dmca-template">Copy DMCA Notice Template</button>
+            <a class="btn btn--primary btn--small" href="dmca.html">Open full DMCA page →</a>
           </div>
         </div>
       </div>`,
@@ -110,6 +111,7 @@
           <p>When you browse or stream, your browser requests catalogue data and posters through Moviebox's serverless proxy, which forwards metadata lookups to <strong>TMDB</strong> and loads artwork from <strong>image.tmdb.org</strong>. Playback loads from whichever third-party embed provider you select in the player. Those external providers are governed by their own privacy policies.</p>
           <div class="legal-doc__actions">
             <button type="button" class="btn btn--primary btn--small" id="legal-clear-data">Clear All Local Data</button>
+            <a class="btn btn--ghost btn--small" href="privacy.html">Open full Privacy Policy →</a>
           </div>
         </div>
       </div>`,
@@ -125,6 +127,9 @@
             <li><strong>As-Is Software:</strong> Moviebox is provided free of charge without warranties of availability or uptime for external embed servers.</li>
             <li><strong>TMDB Attribution:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
           </ul>
+        </div>
+        <div class="legal-doc__actions">
+          <a class="btn btn--ghost btn--small" href="terms.html">Open full Terms of Service →</a>
         </div>
       </div>`,
 
@@ -154,6 +159,7 @@
           <div class="legal-doc__actions">
             <button type="button" class="btn btn--primary btn--small" id="save-cookie-prefs">Save Preferences</button>
             <button type="button" class="btn btn--ghost btn--small" id="legal-clear-data">Clear All Data</button>
+            <a class="btn btn--ghost btn--small" href="cookies.html">Open full Cookie &amp; Storage page →</a>
           </div>
         </div>`;
     }

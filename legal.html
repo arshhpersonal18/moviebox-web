@@ -11,8 +11,11 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/legal.css" />
 </head>
 
 <body>
@@ -43,81 +46,146 @@
   <main id="main">
     <section class="page-hero">
       <h1 class="serif">Transparency, <em>DMCA</em> &amp; Privacy.</h1>
-      <p>Moviebox is an open-source client that stores your preferences locally on your own device and hosts zero media files.</p>
+      <p>Moviebox is an open-source client that stores your preferences locally on your own device and hosts zero media files. Choose a document below to read the full policy.</p>
     </section>
 
     <section class="page-wrap">
-      <article class="platform-card glass" id="dmca">
-        <span class="platform-card__tag">DMCA &amp; COPYRIGHT</span>
-        <h2 class="serif">DMCA Policy &amp; Takedown Notice</h2>
-        <p>Moviebox operates strictly as a metadata index and client-side embed aggregator. Moviebox does not host, upload, store, transcode, or distribute any video, audio, or subtitle files on any server.</p>
-        <p>All film and series metadata is retrieved from TMDB through Moviebox's serverless proxy, and playback is rendered via external third-party embed providers selected by the user.</p>
-        <div>
-          <button type="button" class="btn btn--ghost btn--small" id="copy-dmca">Copy DMCA Notice Template</button>
-        </div>
-      </article>
+      <div class="legal-hub-grid">
+        <article class="legal-hub-card glass" id="dmca">
+          <span class="platform-card__tag">DMCA &amp; COPYRIGHT</span>
+          <h2 class="serif">DMCA Policy &amp; Takedown Notice</h2>
+          <p>How Moviebox handles copyright complaints as a metadata client with no hosted media, plus the full notice and counter-notice process.</p>
+          <div class="legal-hub-card__list">
+            <span>No hosting of media files</span>
+            <span>Requirements for a valid DMCA notice</span>
+            <span>Counter-notifications &amp; repeat infringers</span>
+            <span>Copy-ready notice template</span>
+          </div>
+          <a class="legal-hub-card__cta" href="dmca.html">Read full DMCA policy <span aria-hidden="true">→</span></a>
+        </article>
 
-      <article class="platform-card glass" id="privacy">
-        <span class="platform-card__tag">ZERO-SERVER PRIVACY</span>
-        <h2 class="serif">Privacy Policy</h2>
-        <p>Moviebox requires no sign-in, no account, and no email. Watchlist, Continue Watching, Default Server, and Theme preferences stay on your device: browser <code>localStorage</code> on the web, <code>%LOCALAPPDATA%\Moviebox\data\moviebox.db</code> on Windows, and <code>SharedPreferences</code> on Android. The website loads its two fonts from Google Fonts, catalogue data comes from TMDB, embedded streams load in Android WebView or Windows Chromium (JCEF), and the Android app checks GitHub Releases for updates. No first-party server receives your watch history.</p>
-        <div>
-          <button type="button" class="btn btn--primary btn--small" id="clear-local">Clear All Browser Data</button>
-        </div>
-      </article>
+        <article class="legal-hub-card glass" id="privacy">
+          <span class="platform-card__tag">ZERO-SERVER PRIVACY</span>
+          <h2 class="serif">Privacy Policy</h2>
+          <p>No sign-in, no account, no email, and no tracking. Everything Moviebox remembers stays in local storage on your device.</p>
+          <div class="legal-hub-card__list">
+            <span>Local-only Watchlist &amp; history</span>
+            <span>What we never collect</span>
+            <span>Third-party connections explained</span>
+            <span>Clear your data at any time</span>
+          </div>
+          <a class="legal-hub-card__cta" href="privacy.html">Read full privacy policy <span aria-hidden="true">→</span></a>
+        </article>
 
-      <article class="platform-card glass" id="terms">
-        <span class="platform-card__tag">USAGE AGREEMENT</span>
-        <h2 class="serif">Terms of Service</h2>
-        <p>Moviebox is provided free of charge under open-source terms with no warranties of uptime for third-party embed servers. Users are responsible for complying with local laws in their jurisdiction.</p>
-      </article>
+        <article class="legal-hub-card glass" id="terms">
+          <span class="platform-card__tag">USAGE AGREEMENT</span>
+          <h2 class="serif">Terms of Service</h2>
+          <p>The rules for using Moviebox across web, Windows, and Android, including acceptable use, warranties, and liability.</p>
+          <div class="legal-hub-card__list">
+            <span>Acceptable use &amp; user responsibilities</span>
+            <span>Open-source licensing &amp; TMDB attribution</span>
+            <span>Warranty disclaimers &amp; liability limits</span>
+            <span>Service changes &amp; termination</span>
+          </div>
+          <a class="legal-hub-card__cta" href="terms.html">Read full terms of service <span aria-hidden="true">→</span></a>
+        </article>
 
-      <article class="platform-card glass" id="cookies">
-        <span class="platform-card__tag">STORAGE &amp; COOKIES</span>
-        <h2 class="serif">Cookie &amp; Local Storage Preferences</h2>
-        <p>We use zero advertising or tracking cookies. Essential storage keeps your theme and consent choice; Preferences storage keeps your Watchlist and Continue Watching progress.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button type="button" class="btn btn--primary btn--small" id="pref-all">Enable All Local Storage</button>
-          <button type="button" class="btn btn--ghost btn--small" id="pref-ess">Essential Only</button>
-        </div>
-      </article>
+        <article class="legal-hub-card glass" id="cookies">
+          <span class="platform-card__tag">STORAGE &amp; COOKIES</span>
+          <h2 class="serif">Cookie &amp; Local Storage Policy</h2>
+          <p>Zero advertising or tracking cookies. See every local storage key, why it exists, and manage your preferences on this device.</p>
+          <div class="legal-hub-card__list">
+            <span>Essential vs. preference storage keys</span>
+            <span>No tracking or analytics cookies</span>
+            <span>Consent banner options explained</span>
+            <span>Manage or clear storage instantly</span>
+          </div>
+          <a class="legal-hub-card__cta" href="cookies.html">Read full cookie policy <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer class="footer-enhanced">
-    <div class="footer-enhanced__grid">
-      <div class="footer-enhanced__brand">
-        <p class="footer-enhanced__word serif">Moviebox</p>
-        <p>Free, open-source cinema across Web, Windows PC, and Android. No accounts, no subscriptions, and zero server-side tracking.</p>
+  <footer class="mb-footer" aria-label="Site footer">
+    <svg class="mb-footer__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52 L1440,120 Z" />
+      <path class="mb-footer__curve-line" pathLength="1" d="M0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52" />
+    </svg>
+    <div class="mb-footer__body">
+      <div class="mb-footer__inner">
+        <nav class="mb-footer__cols" aria-label="Footer navigation">
+          <div class="mb-footer__col" style="--i: 0">
+            <h3>Platforms</h3>
+            <a href="watch.html">Web Player</a>
+            <a href="download.html#pc">Windows PC (.exe)</a>
+            <a href="download.html#android">Android (APK)</a>
+            <a href="features.html">Features &amp; Architecture</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 1">
+            <h3>Legal</h3>
+            <a href="dmca.html">DMCA Notice</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookies.html">Cookie Preferences</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 2">
+            <h3>Open Source</h3>
+            <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+          </div>
+        </nav>
+        <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
+        <p class="mb-footer__made">
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+          <span class="mb-footer__made-text">made by</span>
+          <span class="mb-footer__name">
+            <span class="mb-footer__crown" aria-hidden="true">
+              <svg viewBox="0 0 64 44" fill="none">
+                <defs>
+                  <linearGradient id="mbCrownGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF2B2" />
+                    <stop offset="0.5" stop-color="#FFD15C" />
+                    <stop offset="1" stop-color="#F5A623" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 33 L2 11 L18 21 L32 4 L46 21 L62 11 L58 33 Z" fill="url(#mbCrownGrad)" stroke="url(#mbCrownGrad)" stroke-width="2" stroke-linejoin="round" />
+                <rect x="6" y="36" width="52" height="6" rx="3" fill="url(#mbCrownGrad)" />
+                <circle cx="32" cy="4" r="3" fill="#FFF8D6" />
+              </svg>
+            </span>
+            <span class="mb-footer__name-text">Arshh</span>
+          </span>
+          <span class="mb-footer__follow">
+            <span class="mb-footer__follow-sep" aria-hidden="true"></span>
+            <span class="mb-footer__follow-text">follow on</span>
+            <a class="mb-footer__insta" href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">
+              <svg class="mb-footer__insta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mbInstaGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FEDA75" />
+                    <stop offset="0.3" stop-color="#FA7E1E" />
+                    <stop offset="0.6" stop-color="#D62976" />
+                    <stop offset="0.85" stop-color="#962FBF" />
+                    <stop offset="1" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="4" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="url(#mbInstaGrad)" />
+              </svg>
+              <span class="mb-footer__insta-label">instagram</span>
+              <span class="mb-footer__insta-handle">@arshhispro_</span>
+            </a>
+          </span>
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+        </p>
       </div>
-      <div class="footer-enhanced__col">
-        <h3>Platforms</h3>
-        <a href="watch.html">Web Player</a>
-        <a href="download.html#pc">Windows PC (.exe)</a>
-        <a href="download.html#android">Android (APK)</a>
-        <a href="features.html">Features &amp; Architecture</a>
-      </div>
-      <div class="footer-enhanced__col">
-        <h3>Legal &amp; Trust</h3>
-        <a href="legal.html#dmca">DMCA Notice</a>
-        <a href="legal.html#privacy">Privacy Policy</a>
-        <a href="legal.html#terms">Terms of Service</a>
-        <a href="legal.html#cookies">Cookie Preferences</a>
-      </div>
-      <div class="footer-enhanced__col">
-        <h3>Open Source</h3>
-        <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
-        <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
-        <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
-        <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
-      </div>
-    </div>
-    <div class="footer-enhanced__bottom">
-      <span>© 2026 Moviebox · Open Source by Arshit Gautam.</span>
-      <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
     </div>
   </footer>
 
+  <script src="js/footer.js" defer></script>
   <script>
     const saved = localStorage.getItem('mb_theme') || 'dark';
     document.documentElement.dataset.theme = saved;
@@ -125,22 +193,6 @@
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       localStorage.setItem('mb_theme', next);
-    });
-    document.getElementById('copy-dmca')?.addEventListener('click', e => {
-      navigator.clipboard?.writeText('DMCA TAKEDOWN NOTICE\n1. Copyrighted Work: [Title & Official URL]\n2. Reference on Moviebox: [URL / TMDB ID]\n3. Contact: [Name, Email]');
-      e.currentTarget.textContent = 'Copied ✓';
-    });
-    document.getElementById('clear-local')?.addEventListener('click', e => {
-      localStorage.clear();
-      e.currentTarget.textContent = 'All Browser Data Cleared ✓';
-    });
-    document.getElementById('pref-all')?.addEventListener('click', e => {
-      localStorage.setItem('mb_cookie_consent_v1', JSON.stringify({ essential: true, preferences: true }));
-      e.currentTarget.textContent = 'Enabled ✓';
-    });
-    document.getElementById('pref-ess')?.addEventListener('click', e => {
-      localStorage.setItem('mb_cookie_consent_v1', JSON.stringify({ essential: true, preferences: false }));
-      e.currentTarget.textContent = 'Essential Only ✓';
     });
   </script>
 </body>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>DMCA Policy &amp; Takedown Notice · Moviebox</title>
+  <meta name="description" content="Moviebox DMCA Policy: how our open-source client handles copyright notices, third-party embeds, TMDB metadata, counter-notices and repeat infringers." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/legal.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="./" aria-label="Moviebox home">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L42 13.5 L42 34.5 L24 44 L6 34.5 L6 13.5 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M14 31 V17 L24 26 L34 17 V31" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 11.5 L27 15 L24 18.5 L21 15 Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="nav__word">Moviebox</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="watch.html">Web Player</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="legal.html" style="color:var(--cyan)">Legal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      <a class="btn btn--small nav__cta" href="watch.html">Watch Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <h1 class="serif">DMCA &amp; <em>Takedown</em> Policy.</h1>
+      <p>How Moviebox responds to copyright concerns as an open-source interface that hosts no media files and relies on third-party embeds and TMDB metadata.</p>
+    </section>
+
+    <div class="legal-shell">
+      <aside class="legal-toc glass" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#overview">1. Overview</a>
+        <a href="#no-hosting">2. No hosting of media</a>
+        <a href="#how-content-works">3. How content works</a>
+        <a href="#filing-notice">4. Filing a notice</a>
+        <a href="#where-to-send">5. Where to send notices</a>
+        <a href="#our-process">6. How we process requests</a>
+        <a href="#counter-notice">7. Counter-notifications</a>
+        <a href="#repeat-infringers">8. Repeat infringers</a>
+        <a href="#misrepresentation">9. Misrepresentation warning</a>
+        <a href="#third-party-apps">10. Forks &amp; third-party builds</a>
+        <a href="#metadata-removal">11. Metadata removal</a>
+        <a href="#changes">12. Changes to this policy</a>
+        <a href="#contact">13. Contact</a>
+      </aside>
+
+      <article class="legal-doc-page">
+        <div class="legal-meta">
+          <span>Last updated: 19 December 2026</span>
+          <span>Applies to: Web Player, Windows PC, Android</span>
+        </div>
+
+        <div class="legal-paper glass">
+          <section id="overview">
+            <span class="legal-sec__num">SECTION 01</span>
+            <h2>Overview &amp; Our Role</h2>
+            <p>Moviebox is a free, open-source cinema client available for the web, Windows PC and Android. It displays catalogue information and lets you choose from publicly available third-party embed providers to play content.</p>
+            <div class="legal-callout"><strong>In short:</strong> Moviebox does not host, upload, store, transcode, record, or distribute any video, audio, or subtitle files. We only provide an interface.</div>
+            <ul>
+              <li>Moviebox is an <strong>interface and metadata client</strong>, not a streaming service or content host.</li>
+              <li>We have no server that stores or serves media files.</li>
+              <li>We do not operate, control, or maintain the third-party embed providers you select.</li>
+              <li>We respect the rights of copyright owners and will act on valid notices that concern anything within our control.</li>
+            </ul>
+          </section>
+
+          <section id="no-hosting">
+            <span class="legal-sec__num">SECTION 02</span>
+            <h2>No Hosting of Media Files</h2>
+            <p>Every request to play a title is resolved by your device directly against an external embed provider that you choose in the player. Moviebox's own code and hosting infrastructure never carry the video stream itself.</p>
+            <ul>
+              <li>No video files, audio tracks, subtitle files, or torrents are stored on Moviebox infrastructure.</li>
+              <li>No proxy or CDN owned by Moviebox caches or relays playback streams.</li>
+              <li>The website's serverless functions only forward <strong>TMDB metadata requests</strong> and <strong>GitHub release lookups</strong>; they do not fetch or forward media.</li>
+              <li>Playback happens inside your browser, Android WebView, or Windows Chromium view, loading directly from the third-party source.</li>
+            </ul>
+          </section>
+
+          <section id="how-content-works">
+            <span class="legal-sec__num">SECTION 03</span>
+            <h2>How Content &amp; Metadata Work</h2>
+            <ul>
+              <li><strong>Metadata:</strong> Titles, descriptions, posters, ratings, and cast lists come from the public TMDB API through Moviebox's serverless proxy. Artwork loads from <code>image.tmdb.org</code>.</li>
+              <li><strong>Sources:</strong> Playback is rendered by third-party embed providers that are publicly accessible and independently operated.</li>
+              <li><strong>No endorsement:</strong> Listing a source or a title in search results is not an endorsement of that source or proof of licensing.</li>
+              <li><strong>No control:</strong> Moviebox cannot remove, alter, or block content on an external provider's own domain.</li>
+            </ul>
+          </section>
+
+          <section id="filing-notice">
+            <span class="legal-sec__num">SECTION 04</span>
+            <h2>Filing a DMCA Takedown Notice</h2>
+            <p>If you believe material accessible through Moviebox infringes your copyright, you may send a written notice to us. Please understand that we can only act on elements we control (for example, a TMDB reference shown in the client or a link configured in the Moviebox code).</p>
+            <h3>A complete notice should include:</h3>
+            <ol>
+              <li><strong>Identification of the copyrighted work</strong> claimed to have been infringed, including the title and official URL or registration details where available.</li>
+              <li><strong>Identification of the material</strong> you say is infringing, with enough detail for us to locate it: the exact Moviebox URL, TMDB ID, title, season/episode, and the source name shown in the player if applicable.</li>
+              <li><strong>Your contact information:</strong> full legal name, organization (if any), mailing address, telephone number, and a valid email address.</li>
+              <li><strong>A good-faith statement:</strong> a statement that you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law.</li>
+              <li><strong>An accuracy and authority statement:</strong> a statement that the information in your notice is accurate and, under penalty of perjury, that you are the copyright owner or authorized to act on the owner's behalf.</li>
+              <li><strong>Your physical or electronic signature</strong> (typing your full legal name in the notice is acceptable for email submissions).</li>
+            </ol>
+            <div class="legal-actions">
+              <button type="button" class="btn btn--ghost btn--small" id="copy-dmca">Copy DMCA Notice Template</button>
+              <span class="legal-status" id="dmca-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+
+          <section id="where-to-send">
+            <span class="legal-sec__num">SECTION 05</span>
+            <h2>Where to Send Notices</h2>
+            <ul>
+              <li><strong>Streams &amp; hosted files:</strong> Notices about the actual video or audio stream must be sent to the third-party embed provider hosting it. We do not control those servers and cannot remove their content.</li>
+              <li><strong>Moviebox client &amp; site:</strong> Send notices about Moviebox's interface, source configuration, or TMDB references to us through the public repository issues or direct contact on <a href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">Instagram @arshhispro_</a>, or open a confidential issue request via <a href="https://github.com/arshhpersonal18/moviebox-web/issues" target="_blank" rel="noopener">GitHub</a>.</li>
+              <li><strong>TMDB data:</strong> Metadata and images are supplied by TMDB. Requests to correct or remove TMDB catalogue data can also be raised directly with TMDB.</li>
+            </ul>
+          </section>
+
+          <section id="our-process">
+            <span class="legal-sec__num">SECTION 06</span>
+            <h2>How We Process Requests</h2>
+            <ol>
+              <li><strong>Review:</strong> We check that the notice is complete and concerns material or configuration within Moviebox's control.</li>
+              <li><strong>Acknowledge:</strong> We aim to acknowledge valid, complete notices within a reasonable period, typically 3–5 business days.</li>
+              <li><strong>Action:</strong> Where a notice is valid, we may remove or disable the referenced link, source entry, or interface reference.</li>
+              <li><strong>Notify:</strong> Where appropriate and lawful, we may inform the affected contributor or source operator and provide a copy of the notice.</li>
+              <li><strong>Out of scope:</strong> If a notice concerns content on a third-party domain, we will explain that it must be directed to that host.</li>
+              <li><strong>Incomplete notices:</strong> We may ask for missing information before taking action. No action is guaranteed until a notice is complete and verified.</li>
+            </ol>
+          </section>
+
+          <section id="counter-notice">
+            <span class="legal-sec__num">SECTION 07</span>
+            <h2>Counter-Notifications</h2>
+            <p>If material or a reference was removed because of a notice and you believe the removal was a mistake or misidentification, you may send a counter-notification. It should include:</p>
+            <ul>
+              <li>Your full name, address, telephone number, and email address.</li>
+              <li>Identification of the material or reference that was removed and where it appeared before removal.</li>
+              <li>A statement, under penalty of perjury, that you have a good-faith belief the material was removed as a result of mistake or misidentification.</li>
+              <li>A statement that you consent to the jurisdiction of the appropriate court and will accept service of process from the original claimant.</li>
+              <li>Your physical or electronic signature.</li>
+            </ul>
+            <p>We may forward a valid counter-notification to the original claimant and restore the reference after the legally required waiting period if no court action is reported.</p>
+          </section>
+
+          <section id="repeat-infringers">
+            <span class="legal-sec__num">SECTION 08</span>
+            <h2>Repeat Infringer Policy</h2>
+            <ul>
+              <li>We maintain a policy of terminating, in appropriate circumstances, access for contributors or accounts that repeatedly submit infringing material or repeatedly trigger valid notices.</li>
+              <li>Because Moviebox is open source and requires no account, enforcement may include removing source entries, blocking contributed references, or rejecting pull requests from repeat infringers.</li>
+              <li>We may also restrict access to repository resources or issue-tracking features where abuse is repeated.</li>
+              <li>Determinations are made in good faith based on the information reasonably available to us.</li>
+            </ul>
+          </section>
+
+          <section id="misrepresentation">
+            <span class="legal-sec__num">SECTION 09</span>
+            <h2>Misrepresentation Warning</h2>
+            <div class="legal-callout"><strong>Important:</strong> Under applicable copyright laws, any person who knowingly and materially misrepresents that material is infringing, or that material was removed by mistake, may be liable for damages, costs, and attorneys' fees.</div>
+            <ul>
+              <li>Please verify your rights and the accuracy of the information before submitting a notice.</li>
+              <li>Do not submit notices for content you do not own or are not authorized to represent.</li>
+              <li>Automated or bulk notices should be carefully reviewed to avoid false claims.</li>
+              <li>We may decline to act on notices that appear abusive, fraudulent, or manifestly incomplete.</li>
+            </ul>
+          </section>
+
+          <section id="third-party-apps">
+            <span class="legal-sec__num">SECTION 10</span>
+            <h2>Open-Source Forks &amp; Third-Party Builds</h2>
+            <ul>
+              <li>Moviebox is open source. Copies, forks, and modified builds are operated by their respective maintainers, not by the Moviebox project.</li>
+              <li>If you encounter infringing behavior in a fork or third-party build, the notice should be directed to that fork's maintainer and, for hosted streams, to the relevant embed provider.</li>
+              <li>We are not responsible for changes made by third parties to the source code or for content they add.</li>
+              <li>Official repositories linked from this site are the canonical sources for the project.</li>
+            </ul>
+          </section>
+
+          <section id="metadata-removal">
+            <span class="legal-sec__num">SECTION 11</span>
+            <h2>TMDB Metadata &amp; Reference Removal</h2>
+            <ul>
+              <li>If you want a specific TMDB reference hidden from the official Moviebox web client, include the TMDB ID and URL in your request.</li>
+              <li>Removing an interface reference does not delete the underlying third-party stream; you must contact that host separately.</li>
+              <li>We cannot alter TMDB's own database; TMDB provides its own processes for catalogue corrections.</li>
+              <li>We may keep records of notices and actions taken for legal compliance and abuse prevention.</li>
+            </ul>
+          </section>
+
+          <section id="changes">
+            <span class="legal-sec__num">SECTION 12</span>
+            <h2>Changes to This Policy</h2>
+            <ul>
+              <li>We may update this DMCA Policy to reflect changes in the service, applicable law, or our practices.</li>
+              <li>The "Last updated" date at the top of this page reflects the latest revision.</li>
+              <li>Material changes will be published on this page and linked from the site footer.</li>
+              <li>Continued use of Moviebox after an update means you accept the revised policy.</li>
+            </ul>
+          </section>
+
+          <section id="contact">
+            <span class="legal-sec__num">SECTION 13</span>
+            <h2>Contact</h2>
+            <p>For DMCA notices or questions about this policy, reach out via <a href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">Instagram @arshhispro_</a> or the <a href="https://github.com/arshhpersonal18/moviebox-web/issues" target="_blank" rel="noopener">Moviebox Web repository</a>. Please include "DMCA Notice" in the subject so it is handled promptly.</p>
+            <div class="legal-next">
+              <a class="btn btn--ghost btn--small" href="legal.html">← All legal documents</a>
+              <a class="btn btn--primary btn--small" href="privacy.html">Next: Privacy Policy →</a>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mb-footer" aria-label="Site footer">
+    <svg class="mb-footer__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52 L1440,120 Z" />
+      <path class="mb-footer__curve-line" pathLength="1" d="M0,86 C220,86 300,22 560,18 C840,14 980,96 1220,88 C1320,85 1390,70 1440,52" />
+    </svg>
+    <div class="mb-footer__body">
+      <div class="mb-footer__inner">
+        <nav class="mb-footer__cols" aria-label="Footer navigation">
+          <div class="mb-footer__col" style="--i: 0">
+            <h3>Platforms</h3>
+            <a href="watch.html">Web Player</a>
+            <a href="download.html#pc">Windows PC (.exe)</a>
+            <a href="download.html#android">Android (APK)</a>
+            <a href="features.html">Features &amp; Architecture</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 1">
+            <h3>Legal</h3>
+            <a href="dmca.html">DMCA Notice</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="cookies.html">Cookie Preferences</a>
+          </div>
+          <div class="mb-footer__col" style="--i: 2">
+            <h3>Open Source</h3>
+            <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
+            <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+          </div>
+        </nav>
+        <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
+        <p class="mb-footer__made">
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+          <span class="mb-footer__made-text">made by</span>
+          <span class="mb-footer__name">
+            <span class="mb-footer__crown" aria-hidden="true">
+              <svg viewBox="0 0 64 44" fill="none">
+                <defs>
+                  <linearGradient id="mbCrownGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF2B2" />
+                    <stop offset="0.5" stop-color="#FFD15C" />
+                    <stop offset="1" stop-color="#F5A623" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 33 L2 11 L18 21 L32 4 L46 21 L62 11 L58 33 Z" fill="url(#mbCrownGrad)" stroke="url(#mbCrownGrad)" stroke-width="2" stroke-linejoin="round" />
+                <rect x="6" y="36" width="52" height="6" rx="3" fill="url(#mbCrownGrad)" />
+                <circle cx="32" cy="4" r="3" fill="#FFF8D6" />
+              </svg>
+            </span>
+            <span class="mb-footer__name-text">Arshh</span>
+          </span>
+          <span class="mb-footer__follow">
+            <span class="mb-footer__follow-sep" aria-hidden="true"></span>
+            <span class="mb-footer__follow-text">follow on</span>
+            <a class="mb-footer__insta" href="https://www.instagram.com/arshhispro_/" target="_blank" rel="noopener">
+              <svg class="mb-footer__insta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mbInstaGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FEDA75" />
+                    <stop offset="0.3" stop-color="#FA7E1E" />
+                    <stop offset="0.6" stop-color="#D62976" />
+                    <stop offset="0.85" stop-color="#962FBF" />
+                    <stop offset="1" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="4" stroke="url(#mbInstaGrad)" stroke-width="1.9" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="url(#mbInstaGrad)" />
+              </svg>
+              <span class="mb-footer__insta-label">instagram</span>
+              <span class="mb-footer__insta-handle">@arshhispro_</span>
+            </a>
+          </span>
+          <span class="mb-footer__made-rule" aria-hidden="true"></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/footer.js" defer></script>
+  <script>
+    const saved = localStorage.getItem('mb_theme') || 'dark';
+    document.documentElement.dataset.theme = saved;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('mb_theme', next);
+    });
+    document.getElementById('copy-dmca')?.addEventListener('click', async () => {
+      const tpl = [
+        'DMCA TAKEDOWN NOTICE',
+        '1. Copyrighted Work: [Title & Official URL]',
+        '2. Reference on Moviebox: [URL / TMDB ID / Source name]',
+        '3. Contact: [Full legal name, Organization, Address, Phone, Email]',
+        '4. Good-faith statement: I have a good faith belief that use of the material is not authorized by the copyright owner, its agent, or the law.',
+        '5. Accuracy statement: I certify under penalty of perjury that the information in this notice is accurate and that I am the copyright owner or authorized to act on the owner\'s behalf.',
+        '6. Signature: [Full legal name]'
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(tpl);
+        const status = document.getElementById('dmca-status');
+        if (status) status.textContent = 'Template copied to clipboard ✓';
+        const btn = document.getElementById('copy-dmca');
+        if (btn) { const prev = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = prev; }, 1600); }
+      } catch {}
+    });
+  </script>
+</body>
+
+</html>
