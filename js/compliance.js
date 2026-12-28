@@ -19,6 +19,15 @@
     }
   }
 
+  const OPTIONAL_KEYS = [KEYS.watchlist, KEYS.recent, KEYS.continueWatching, KEYS.defaultServer, 'mb_recent_searches'];
+
+  function clearOptionalStorage() {
+    try { OPTIONAL_KEYS.forEach(k => localStorage.removeItem(k)); } catch {}
+    window.MovieboxApp?.renderWatchlist?.();
+    window.MovieboxApp?.renderRecent?.();
+    window.MovieboxPlayer?.renderContinueWatching?.();
+  }
+
   function saveConsent(prefs) {
     const payload = {
       essential: true,
@@ -28,9 +37,11 @@
     try {
       localStorage.setItem(KEYS.cookieConsent, JSON.stringify(payload));
     } catch {}
+    // Turning preferences off removes what was already saved, so the choice matches behavior.
+    if (!payload.preferences) clearOptionalStorage();
     hideCookieBanner();
     window.MovieboxApp?.showToast?.(
-      payload.preferences ? 'Preferences saved (all local storage enabled)' : 'Essential-only storage enabled'
+      payload.preferences ? 'Preferences saved (all local storage enabled)' : 'Essential-only storage enabled: saved watchlist, recents and progress cleared'
     );
   }
 
@@ -228,6 +239,7 @@
     init,
     openLegalModal,
     canStorePreferences,
-    clearAllLocalData
+    clearAllLocalData,
+    clearOptionalStorage
   };
 })();

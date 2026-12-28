@@ -7,6 +7,36 @@
   <meta name="color-scheme" content="dark light" />
   <title>Features &amp; Architecture · Moviebox</title>
   <meta name="description" content="Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy." />
+
+  <link rel="canonical" href="https://moviebox-2.vercel.app/features" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moviebox" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://moviebox-2.vercel.app/features" />
+  <meta property="og:title" content="Features & Architecture · Moviebox" />
+  <meta property="og:description" content="Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy." />
+  <meta property="og:image" content="https://moviebox-2.vercel.app/assets/og.jpg" />
+  <meta property="og:image:alt" content="Moviebox ? open-source cinema for Android, Windows and the web" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Features & Architecture · Moviebox" />
+  <meta name="twitter:description" content="Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy." />
+  <meta name="twitter:image" content="https://moviebox-2.vercel.app/assets/og.jpg" />
+  <meta name="twitter:image:alt" content="Moviebox ? open-source cinema for Android, Windows and the web" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Features & Architecture · Moviebox",
+    "description": "Explore Moviebox features across Web, Windows PC, and Android: 12 streaming servers, natural-language TMDB discovery, and local-only privacy.",
+    "url": "https://moviebox-2.vercel.app/features",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Moviebox",
+      "url": "https://moviebox-2.vercel.app/"
+    }
+  }
+  </script>
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,10 +44,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/footer.css" />
-  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/premium.css" />
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="nav">
     <a class="nav__brand" href="./" aria-label="Moviebox home">
       <span class="nav__mark" aria-hidden="true">
@@ -159,6 +190,64 @@
         <p style="color:var(--dim);max-width:65ch">If one embed provider buffers or goes offline, Moviebox lets you switch sources mid-film or mid-episode without losing your place.</p>
         <div class="server-matrix" id="server-matrix"></div>
       </section>
+
+      <section class="credits" aria-labelledby="credits-title">
+        <h2 class="serif" id="credits-title" style="font-size:2rem">Credits and what powers it</h2>
+        <p style="color:var(--dim);max-width:65ch">Moviebox is designed and maintained by one person. These services and libraries do the heavy lifting, and each one is named where it runs.</p>
+        <div class="compare-wrap glass">
+          <table class="compare-table" aria-labelledby="credits-title">
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">What it does here</th>
+                <th scope="col">Where it is used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TMDB API</strong></td>
+                <td>Film and series metadata, posters, cast and episode lists. Moviebox uses the TMDB API but is not endorsed or certified by TMDB.</td>
+                <td>Web player, Windows client, Android app</td>
+              </tr>
+              <tr>
+                <td><strong>Third-party embed sources</strong></td>
+                <td>Playback itself: 12 switchable embed providers. Moviebox does not host or transcode video files.</td>
+                <td>Web player, Windows client, Android app</td>
+              </tr>
+              <tr>
+                <td><strong>LibVLC</strong></td>
+                <td>Local playback engine for video files that are already on the PC.</td>
+                <td>Windows client</td>
+              </tr>
+              <tr>
+                <td><strong>JCEF (embedded Chromium)</strong></td>
+                <td>Renders the embed player and web surfaces inside the desktop window.</td>
+                <td>Windows client</td>
+              </tr>
+              <tr>
+                <td><strong>Hardened Android WebView</strong></td>
+                <td>Runs the embed player inside the Android app with restricted navigation.</td>
+                <td>Android app</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Releases and API</strong></td>
+                <td>Signed APK and EXE downloads, SHA-256 checksums, and the release, download, star and fork numbers on this site.</td>
+                <td>Android, Windows, this website</td>
+              </tr>
+              <tr>
+                <td><strong>Vercel</strong></td>
+                <td>Static hosting plus two serverless proxies (<code>/api/tmdb</code> and <code>/api/release</code>) that keep credentials server-side.</td>
+                <td>This website</td>
+              </tr>
+              <tr>
+                <td><strong>Arshh</strong></td>
+                <td>Design, Android, Windows and web development, and release maintenance.</td>
+                <td>Everything</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -189,7 +278,7 @@
             <a href="https://github.com/arshhpersonal18/moviebox-pc" target="_blank" rel="noopener">PC Repo (GitHub)</a>
             <a href="https://github.com/arshhpersonal18/moviebox-app" target="_blank" rel="noopener">Android Repo (GitHub)</a>
             <a href="https://github.com/arshhpersonal18/moviebox-web" target="_blank" rel="noopener">Web Repo (GitHub)</a>
-            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshit Gautam</a>
+            <a href="https://arshit-gautam.de5.net" target="_blank" rel="noopener">Arshh</a>
           </div>
         </nav>
         <p class="mb-footer__word" aria-hidden="true">Moviebox</p>
@@ -242,6 +331,8 @@
   </footer>
 
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-fx.js" defer></script>
+  <script src="js/prefs.js" defer></script>
   <script src="js/servers.js"></script>
   <script>
     const saved = localStorage.getItem('mb_theme') || 'dark';

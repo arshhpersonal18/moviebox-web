@@ -68,8 +68,14 @@
   function getStored(key) {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
   }
+  const PREF_KEYS = new Set(['mb_watchlist', 'mb_recent', 'mb_recent_searches']);
+  function preferencesAllowed() {
+    return !window.MovieboxCompliance || window.MovieboxCompliance.canStorePreferences();
+  }
   function setStored(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    const clearing = Array.isArray(val) && val.length === 0;
+    if (PREF_KEYS.has(key) && !preferencesAllowed() && !clearing) return false;
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { return false; }
   }
 
   function isInWatchlist(type, id) {
@@ -83,6 +89,11 @@
       list.splice(idx, 1);
       showToast('Removed from watchlist');
     } else {
+      if (!preferencesAllowed()) {
+        showToast('Preferences are off. Allow them in Cookie Preferences to save titles.');
+        window.MovieboxCompliance?.openLegalModal?.('cookies');
+        return false;
+      }
       list.unshift(item);
       showToast(`Saved “${item.title}” to watchlist`);
     }

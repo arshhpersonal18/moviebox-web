@@ -46,6 +46,15 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
+.skip {
+  position: fixed; top: -100px; left: 16px; z-index: 400;
+  background: var(--cyan, #00D2FF); color: #041014;
+  padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 14px;
+  transform: translateY(-12px);
+  transition: top 0.25s ease, transform 0.3s ease;
+}
+.skip:focus { top: 14px; transform: none; }
+
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
 .serif { font-family: var(--font-serif); font-weight: 400; }
 
@@ -602,4 +611,25 @@ body.is-theater .player-stage { height: min(76dvh, 780px); }
   .cine-card:hover .cine-card__poster::after,
   .cine-card:hover .cine-card__poster::before { animation: none !important; display: none; }
   .cine-section[data-reveal] { opacity: 1; }
+}
+
+/* ---------- Performance Mode (web player) ---------- */
+html[data-perf="on"] *,
+html[data-perf="on"] *::before,
+html[data-perf="on"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-perf="on"] .wb-aurora,
+html[data-perf="on"] .wb-noise,
+html[data-perf="on"] .wb-progress {
+  display: none !important;
+}
+
+/* ---------- Performance Mode toggle state (web player) ---------- */
+html[data-perf="on"] #perf-toggle {
+  color: var(--cyan);
+  border-color: color-mix(in oklch, var(--cyan) 55%, var(--line-soft));
 }

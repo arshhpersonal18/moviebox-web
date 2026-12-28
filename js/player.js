@@ -28,6 +28,10 @@
   }
 
   function setDefaultServer(id) {
+    if (window.MovieboxCompliance && !window.MovieboxCompliance.canStorePreferences()) {
+      window.MovieboxApp?.showToast?.('Preferences are off. Allow them in Cookie Preferences to change the default server.');
+      return;
+    }
     try {
       localStorage.setItem(DEFAULT_SERVER_KEY, id);
     } catch {}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moviebox.vercel.app/sitemap.xml
+Sitemap: https://moviebox-v2.vercel.app/sitemap.xml

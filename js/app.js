@@ -653,22 +653,44 @@
   const qrEl = document.getElementById('dl-qr');
   renderQrSvg(APP_CONFIG.directApkUrl, qrEl);
 
-  fetch('/api/release')
+  function applyLiveRelease(rel) {
+    if (!rel?.tag_name) return null;
+    const ver = rel.tag_name.replace(/^v/, '');
+    const setAll = (key, text) => document.querySelectorAll(`[data-live="${key}"]`).forEach(el => { el.textContent = text; });
+    setAll('release', ver);
+    const fmt = n => Number(n).toLocaleString('en-US');
+    if (Number.isFinite(Number(rel.downloads))) setAll('downloads', fmt(rel.downloads));
+    if (Number.isFinite(Number(rel.stars))) setAll('stars', fmt(rel.stars));
+    if (Number.isFinite(Number(rel.forks))) setAll('forks', fmt(rel.forks));
+    const apk = rel.assets?.find(a => a.name?.endsWith('.apk'));
+    if (apk?.size) setAll('apk-size', (apk.size / (1024 * 1024)).toFixed(2));
+    if (rel.html_url) document.querySelectorAll('[data-live-href="release"]').forEach(link => { link.href = rel.html_url; });
+    if (rel.repoUrl) document.querySelectorAll('[data-live-href="repo"]').forEach(link => { link.href = rel.repoUrl; });
+    return { ver, apk };
+  }
+
+  fetch('/api/release', { headers: { Accept: 'application/json' } })
     .then(r => r.ok ? r.json() : null)
     .then(rel => {
-      if (!rel?.tag_name) return;
-      const ver = rel.tag_name.replace(/^v/, '');
-      document.getElementById('dl-version').textContent = ver;
-      document.getElementById('dl-title').textContent = `Moviebox ${ver} for Android`;
-      if (rel.published_at) document.getElementById('dl-date').textContent = rel.published_at.slice(0, 10);
+      const live = applyLiveRelease(rel);
+      if (!live) return;
+      const { ver, apk } = live;
+      const dlVer = document.getElementById('dl-version');
+      if (dlVer) dlVer.textContent = ver;
+      const dlTitle = document.getElementById('dl-title');
+      if (dlTitle) dlTitle.textContent = `Moviebox ${ver} for Android`;
+      if (rel.published_at) {
+        const dlDate = document.getElementById('dl-date');
+        if (dlDate) dlDate.textContent = rel.published_at.slice(0, 10);
+      }
       const btn = document.getElementById('dl-btn');
       const btnLabel = document.getElementById('dl-btn-label');
       const relBtn = document.getElementById('dl-releases-btn');
       if (relBtn && rel.html_url) relBtn.href = rel.html_url;
-      const apk = rel.assets?.find(a => a.name?.endsWith('.apk'));
       if (apk) {
         const sizeMb = (apk.size / (1024 * 1024)).toFixed(2);
-        document.getElementById('dl-size').textContent = `${sizeMb} MB`;
+        const dlSize = document.getElementById('dl-size');
+        if (dlSize) dlSize.textContent = `${sizeMb} MB`;
         if (btn && apk.browser_download_url) {
           btn.href = apk.browser_download_url;
           renderQrSvg(apk.browser_download_url, qrEl);
@@ -678,12 +700,13 @@
         btn.href = rel.html_url;
       }
       const badge = document.getElementById('dl-badge');
-      const prevSeen = localStorage.getItem('mb_last_ver');
+      let prevSeen = null;
+      try { prevSeen = localStorage.getItem('mb_last_ver'); } catch {}
       if (badge) {
         badge.hidden = false;
         badge.textContent = prevSeen && prevSeen !== ver ? `Update available: v${ver}` : `Latest verified release: v${ver}`;
       }
-      localStorage.setItem('mb_last_ver', ver);
+      try { localStorage.setItem('mb_last_ver', ver); } catch {}
     }).catch(() => {});
 
   /* ---------- TMDB Fetch + Request Counter ---------- */
@@ -711,8 +734,15 @@
   function getStored(key) {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
   }
+  const PREF_KEYS = new Set(['mb_watchlist', 'mb_recent', 'mb_recent_searches']);
+  function preferencesAllowed() {
+    return !window.MovieboxCompliance || window.MovieboxCompliance.canStorePreferences();
+  }
   function setStored(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    // Removing data is always allowed; saving new preference data needs consent.
+    const clearing = Array.isArray(val) && val.length === 0;
+    if (PREF_KEYS.has(key) && !preferencesAllowed() && !clearing) return false;
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { return false; }
   }
 
   function renderWatchlist() {
@@ -749,6 +779,11 @@
       list.splice(idx, 1);
       showToast('Removed from watchlist');
     } else {
+      if (!preferencesAllowed()) {
+        showToast('Preferences are off. Allow them in Cookie Preferences to save titles.');
+        window.MovieboxCompliance?.openLegalModal?.('cookies');
+        return false;
+      }
       list.unshift(item);
       showToast(`Saved “${item.title}” to watchlist`);
     }
@@ -776,6 +811,7 @@
   renderWatchlist();
 
   function addRecent(item) {
+    if (!preferencesAllowed()) return;
     const rec = getStored('mb_recent').filter(x => !(x.type === item.type && Number(x.id) === Number(item.id)));
     rec.unshift(item);
     setStored('mb_recent', rec.slice(0, 8));

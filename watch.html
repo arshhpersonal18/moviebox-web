@@ -7,6 +7,36 @@
   <meta name="color-scheme" content="dark light" />
   <title>Moviebox · Cinematic Web Player</title>
   <meta name="description" content="Moviebox web player: stream movies and TV series in your browser across 12 sources. No sign-in, no account, history kept in your browser." />
+
+  <link rel="canonical" href="https://moviebox-2.vercel.app/watch" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moviebox" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://moviebox-2.vercel.app/watch" />
+  <meta property="og:title" content="Moviebox · Cinematic Web Player" />
+  <meta property="og:description" content="Moviebox web player: stream movies and TV series in your browser across 12 sources. No sign-in, no account, history kept in your browser." />
+  <meta property="og:image" content="https://moviebox-2.vercel.app/assets/og.jpg" />
+  <meta property="og:image:alt" content="Moviebox ? open-source cinema for Android, Windows and the web" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moviebox · Cinematic Web Player" />
+  <meta name="twitter:description" content="Moviebox web player: stream movies and TV series in your browser across 12 sources. No sign-in, no account, history kept in your browser." />
+  <meta name="twitter:image" content="https://moviebox-2.vercel.app/assets/og.jpg" />
+  <meta name="twitter:image:alt" content="Moviebox ? open-source cinema for Android, Windows and the web" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Moviebox · Cinematic Web Player",
+    "description": "Moviebox web player: stream movies and TV series in your browser across 12 sources. No sign-in, no account, history kept in your browser.",
+    "url": "https://moviebox-2.vercel.app/watch",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Moviebox",
+      "url": "https://moviebox-2.vercel.app/"
+    }
+  }
+  </script>
   <meta name="theme-color" content="#07080A" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
@@ -15,10 +45,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/player.css" />
   <link rel="stylesheet" href="css/footer.css" />
-  <link rel="stylesheet" href="css/interactions.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/help-widget.css" />
 </head>
 
 <body>
+  <a class="skip" href="#wb-main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <div class="top-banner" id="top-banner" role="region" aria-label="Announcement" hidden>
@@ -174,7 +206,7 @@
       <div class="player-info">
         <div class="player-info__head">
           <div>
-            <h2 class="serif" id="player-title">Loading…</h2>
+            <h2 class="serif" id="player-title">Playback details</h2>
             <p class="player-info__meta" id="player-meta"></p>
           </div>
           <div class="player-info__actions">
@@ -202,7 +234,7 @@
         <div class="cine-hero__inner">
           <div class="cine-hero__content" id="cine-hero-content">
             <div class="cine-hero__meta" id="cine-hero-meta"></div>
-            <h1 class="cine-hero__title serif" id="cine-hero-title">Loading Cinema…</h1>
+            <h1 class="cine-hero__title serif" id="cine-hero-title">Watch films and series online</h1>
             <p class="cine-hero__overview" id="cine-hero-overview"></p>
             <div class="cine-hero__actions">
               <button type="button" class="btn btn--primary btn--hero" id="hero-watch-btn" data-magnetic>
@@ -469,10 +501,13 @@
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-fx.js" defer></script>
+  <script src="js/prefs.js" defer></script>
   <script src="js/servers.js" defer></script>
   <script src="js/compliance.js" defer></script>
   <script src="js/player.js" defer></script>
   <script src="js/watch-app.js" defer></script>
+  <script src="js/help-widget.js" defer></script>
 </body>
 
 </html>
