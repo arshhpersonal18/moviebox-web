@@ -5,15 +5,7 @@
   const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isQuiet = () => root.dataset.perf === 'on' || mqReduce.matches;
 
-  /* 1. Subtle masked grid backdrop (inspired by beat-wave) */
-  if (!document.querySelector('.mb-grid-bg')) {
-    const grid = document.createElement('div');
-    grid.className = 'mb-grid-bg';
-    grid.setAttribute('aria-hidden', 'true');
-    document.body.prepend(grid);
-  }
-
-  /* 2. GPU scroll-linked progress rail + hero parallax + back-to-top ring */
+  /* 1. GPU scroll-linked progress rail + back-to-top ring */
   let rail = document.querySelector('.mb-scroll-rail');
   if (!rail) {
     rail = document.createElement('div');
@@ -57,7 +49,49 @@
   addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
-  /* 3. Circular View Transition theme ripple (inspired by beat-wave) */
+  /* 2. Hero MOVIEBOX poster-wrap interaction (parallax + touch/keyboard toggle) */
+  function initHeroWordmark() {
+    const wrap = document.getElementById('hero-wordmark-wrap');
+    const target = document.getElementById('hero-wordmark');
+    if (!wrap || !target) return;
+
+    const resetParallax = () => {
+      wrap.style.setProperty('--wm-px', '0');
+      wrap.style.setProperty('--wm-py', '0');
+    };
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      target.addEventListener('pointermove', (e) => {
+        if (isQuiet()) return;
+        const r = target.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1));
+        wrap.style.setProperty('--wm-px', nx.toFixed(3));
+        wrap.style.setProperty('--wm-py', ny.toFixed(3));
+      }, { passive: true });
+      target.addEventListener('pointerleave', resetParallax, { passive: true });
+    }
+
+    target.addEventListener('click', (e) => {
+      if (window.matchMedia('(hover: none)').matches) {
+        wrap.classList.toggle('is-wrapped');
+        e.preventDefault();
+      }
+    });
+    target.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        wrap.classList.toggle('is-wrapped');
+      } else if (e.key === 'Escape') {
+        wrap.classList.remove('is-wrapped');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) wrap.classList.remove('is-wrapped');
+    }, { passive: true });
+  }
+
+  /* 3. Circular View Transition theme ripple */
   document.addEventListener('click', (e) => {
     const btn = e.target.closest?.('#theme-toggle, #wb-theme-btn, [data-theme-toggle]');
     if (!btn) return;
@@ -78,24 +112,7 @@
     setTimeout(() => root.classList.remove('theme-ripple'), 700);
   }, { passive: true });
 
-  /* 4. Pointer-tracking spotlight sheen on cards */
-  const SPOT_SEL = [
-    '.screen-card', '.cap-card', '.panel', '.req-box', '.highlight',
-    '.platform-card', '.feature-card', '.download-card', '.legal-hub-card',
-    '.dev-stage', '.spotlight__card'
-  ].join(',');
-
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.addEventListener('pointermove', (e) => {
-      if (isQuiet()) return;
-      const card = e.target.closest?.(SPOT_SEL);
-      if (!card) return;
-      if (!card.classList.contains('mb-spot')) card.classList.add('mb-spot');
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
-      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
-    }, { passive: true });
-  }
+  /* 4. Card hover highlight skipped in favor of hairline borders */
 
   /* 5. Staggered scroll reveals + odometer counters */
   const AUTO = [
@@ -167,13 +184,13 @@
     document.querySelectorAll('.live-proof__grid dd, [data-count-up]').forEach(el => counterIO.observe(el));
   }
 
-  /* 6. Interactive particle canvas footer wordmark (inspired by beat-wave) */
+  /* 6. Interactive particle canvas footer wordmark (inside footer, above "made by Arshh") */
   function initWordmark(text) {
     if (document.getElementById('mb-wordmark')) return;
     const footer = document.querySelector('.mb-footer, footer');
     if (!footer) return;
 
-    const band = document.createElement('section');
+    const band = document.createElement('div');
     band.id = 'mb-wordmark';
     band.setAttribute('aria-hidden', 'true');
     band.innerHTML =
@@ -181,7 +198,13 @@
       '<canvas class="mb-wm-canvas"></canvas>' +
       `<span class="mb-wm-fallback">${text}</span>` +
       '</div>';
-    footer.after(band);
+
+    const made = footer.querySelector('.mb-footer__made');
+    if (made && made.parentNode) {
+      made.parentNode.insertBefore(band, made);
+    } else {
+      footer.appendChild(band);
+    }
 
     const stage = band.querySelector('.mb-wm-stage');
     const canvas = band.querySelector('.mb-wm-canvas');
@@ -288,9 +311,13 @@
     build();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initWordmark('MOVIEBOX'), { once: true });
-  } else {
+  const startAll = () => {
+    initHeroWordmark();
     initWordmark('MOVIEBOX');
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startAll, { once: true });
+  } else {
+    startAll();
   }
 })();
